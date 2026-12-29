@@ -151,6 +151,16 @@
       <path d="M40 46 Q50 52 60 46" fill="none" stroke="#1e1b4b" stroke-width="2"/>
       <polygon points="43,46 45,54 47,46" fill="#fff"/>
       <polygon points="53,46 55,54 57,46" fill="#fff"/>
+    </svg>`,
+    nullbot: `<svg viewBox="0 0 100 106" width="86" height="92" aria-hidden="true">
+      <ellipse cx="50" cy="96" rx="24" ry="6" fill="rgba(0,0,0,0.45)"/>
+      <ellipse class="null-ring" cx="50" cy="52" rx="40" ry="14" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <rect x="26" y="34" width="48" height="50" rx="14" fill="#18181b" stroke="#a855f7" stroke-width="2.6"/>
+      <path d="M26 36 L14 20 L34 26 Z" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.8"/>
+      <path d="M74 36 L86 20 L66 26 Z" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.8"/>
+      <circle cx="50" cy="52" r="14" fill="#09090b" stroke="#ef4444" stroke-width="2.5"/>
+      <line x1="40" y1="62" x2="60" y2="42" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round"/>
+      <rect x="36" y="72" width="28" height="7" rx="3" fill="#c084fc"/>
     </svg>`
   };
 
@@ -179,8 +189,26 @@
     heal: { ico: "💉", name: "Heal Gremlin", hp: 40, cls: "mini-heal", interval: 6500 },
     frost: { ico: "❄️", name: "Frost Gremlin", hp: 50, cls: "mini-frost", interval: 6600 },
     bomber: { ico: "💣", name: "Popup Bomber", hp: 45, cls: "mini-bomber", interval: 7000 },
-    vamp: { ico: "🧛", name: "Equity Vampire", hp: 55, cls: "mini-vamp", interval: 6400 }
+    vamp: { ico: "🧛", name: "Equity Vampire", hp: 55, cls: "mini-vamp", interval: 6400 },
+    nullbot: { ico: "🚫", name: "Pork Nullifier", hp: 65, cls: "mini-nullbot", interval: 6200 }
   };
+
+  let gregBarrierCharges = 0;
+  let gregMirrorUntil = 0;
+
+  function getMaxMinions(wave) {
+    if (wave >= 10) return 5;
+    if (wave >= 8) return 4;
+    if (wave >= 7) return 3;
+    return 2;
+  }
+
+  function syncGregAuraClasses() {
+    const gel = API.getGregEl ? API.getGregEl() : null;
+    if (!gel) return;
+    gel.classList.toggle("greg-barrier-on", gregBarrierCharges > 0);
+    gel.classList.toggle("greg-mirror-on", Date.now() < gregMirrorUntil);
+  }
 
   function destroyMinion(m, defeated = true) {
     if (m.dead) return;
@@ -192,12 +220,13 @@
     removeItem(activeMinions, m);
     updateThreatHud();
     if (defeated && r.width > 0) {
+      const reward = m.elite ? 35 : 20;
       API.spawnExplosion(r.left + r.width / 2, r.top + r.height / 2, 22, ["#facc15", "#a8ff35", "#38bdf8", "#ffffff"]);
-      API.spawnFloatPop(r.left + r.width / 2, Math.max(80, r.top), "💥 +20 🪙!", "#a8ff35");
+      API.spawnFloatPop(r.left + r.width / 2, Math.max(80, r.top), `💥 +${reward} 🪙!`, m.elite ? "#facc15" : "#a8ff35");
       API.playSound("boom");
-      if (WALLET) WALLET.add("coins", 20);
-      if (API.addGameScore) API.addGameScore(60);
-      window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "minion_defeated", kind: m.kind } }));
+      if (WALLET) WALLET.add("coins", reward);
+      if (API.addGameScore) API.addGameScore(m.elite ? 110 : 60);
+      window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "minion_defeated", kind: m.kind, elite: !!m.elite } }));
     }
   }
 
@@ -214,23 +243,26 @@
     return true;
   }
 
-  function spawnMinion(kind = "pyro") {
-    const maxM = API.getGameWave() >= 7 ? 3 : 2;
+  function spawnMinion(kind = "pyro", elite = false) {
+    const wave = API.getGameWave();
+    const maxM = getMaxMinions(wave);
     if (!minionLayer || !API.isGameActive() || activeMinions.length >= maxM) return null;
     const def = MINION_DEFS[kind] || MINION_DEFS.pyro;
+    const isElite = elite || (wave >= 8 && Math.random() < 0.45);
+    const maxHp = Math.round(def.hp * (isElite ? 1.45 : 1));
     const el = document.createElement("button");
-    el.className = `greg-minion ${def.cls}`;
+    el.className = `greg-minion ${def.cls}${isElite ? " minion-elite" : ""}`;
     const startX = 60 + Math.random() * Math.max(120, window.innerWidth - 220);
     const startY = 120 + Math.random() * Math.max(120, window.innerHeight - 280);
     el.style.left = `${startX}px`;
     el.style.top = `${startY}px`;
     el.innerHTML = `
       <span class="minion-svg-wrap">${MINION_SVGS[kind] || MINION_SVGS.pyro}</span>
-      <span class="minion-name">${def.name}</span>
+      <span class="minion-name">${isElite ? "👑 " : ""}${def.name}</span>
       <div class="minion-hp"><div class="minion-hp-fill" style="width:100%"></div></div>
     `;
 
-    const m = { kind, hp: def.hp, maxHp: def.hp, el, dead: false, alt: false, timer: null, moveTimer: null };
+    const m = { kind, elite: isElite, hp: maxHp, maxHp, el, dead: false, alt: false, timer: null, moveTimer: null };
     el.addEventListener("click", (e) => {
       e.stopPropagation();
       if (!API.isGameActive()) return;
@@ -376,6 +408,22 @@
           }
           if (API.damageSite) API.damageSite(4);
           if (API.healGreg) API.healGreg(m.alt ? 10 : 14, "DRAINED!");
+        }
+      } else if (kind === "nullbot") {
+        if (m.alt) {
+          gregBarrierCharges = Math.min(3, Math.max(gregBarrierCharges, 2));
+          syncGregAuraClasses();
+          const gr = API.getGregRect();
+          API.spawnShockwave(gr.left + gr.width / 2, gr.top + gr.height / 2, "#c084fc");
+          API.spawnFloatPop(gr.left + gr.width / 2, Math.max(75, gr.top), "🛡️ CHAOS BARRIER!", "#c084fc");
+          API.playSound("levelup");
+        } else if (pbActive && window.GoonPorkBoy) {
+          const pr = window.GoonPorkBoy.getRect();
+          API.drawLightning(mx, my, pr.left + pr.width / 2, pr.top + pr.height / 2, "#ef4444");
+          if (window.GoonPorkBoy.damagePorkBoy) window.GoonPorkBoy.damagePorkBoy(16, "🚫 JAMMED!");
+          if (window.GoonPorkBoy.stun) window.GoonPorkBoy.stun(2600);
+        } else if (API.damageSite) {
+          API.damageSite(4);
         }
       }
     }, def.interval);
@@ -641,21 +689,165 @@
   }
 
   // ==========================================
-  // 5. TACTICAL STRATEGY BRAIN
+  // 5. HIGH-WAVE BOSS ABILITIES & PORK COUNTERS
+  // ==========================================
+  function clearFakeLures() {
+    document.querySelectorAll(".fake-brisket-lure").forEach((el) => el.remove());
+  }
+
+  function porkEmpSnare() {
+    if (!window.GoonPorkBoy || !window.GoonPorkBoy.isActive()) return false;
+    const gr = API.getGregRect();
+    const pr = window.GoonPorkBoy.getRect();
+    API.drawLightning(gr.left + gr.width / 2, gr.top + gr.height / 2, pr.left + pr.width / 2, pr.top + pr.height / 2, "#ef4444");
+    API.drawLightning(gr.left + gr.width / 2 + 12, gr.top + gr.height / 2, pr.left + pr.width / 2 - 10, pr.top + pr.height / 2, "#c084fc");
+    if (window.GoonPorkBoy.damagePorkBoy) window.GoonPorkBoy.damagePorkBoy(22, "⚡ EMP SNARE!");
+    if (window.GoonPorkBoy.stun) window.GoonPorkBoy.stun(2800);
+    API.setGregBubble("⚡ SIT DOWN, PORK BOY!");
+    postSlack("Greg (Boss)", "GR", "#9333ea", "Just EMP-snared Pork Boy. Nice spatula though.");
+    API.playSound("laser");
+    return true;
+  }
+
+  function spawnFakeBrisketLure() {
+    if (!trapLayer || !API.isGameActive()) return;
+    if (document.querySelector(".fake-brisket-lure")) return;
+    const lure = document.createElement("button");
+    lure.className = "fake-brisket-lure";
+    lure.textContent = "🥩 A5 WAGYU BRISKET? (CLICK TO SMASH!)";
+    lure.style.left = `${Math.max(40, Math.min(window.innerWidth - 270, 90 + Math.random() * Math.max(80, window.innerWidth - 360)))}px`;
+    lure.style.top = `${Math.max(120, Math.min(window.innerHeight - 150, 140 + Math.random() * Math.max(80, window.innerHeight - 300)))}px`;
+    let defused = false;
+    const timer = setTimeout(() => {
+      if (defused || !document.body.contains(lure)) return;
+      lure.remove();
+      if (!API.isGameActive()) return;
+      if (window.GoonPorkBoy && window.GoonPorkBoy.isActive()) {
+        if (window.GoonPorkBoy.damagePorkBoy) window.GoonPorkBoy.damagePorkBoy(15, "🤡 FAKE BRISKET!");
+        if (window.GoonPorkBoy.stun) window.GoonPorkBoy.stun(2200);
+      }
+      API.playSound("trombone");
+    }, 2400);
+    lure.addEventListener("click", (e) => {
+      e.stopPropagation();
+      defused = true;
+      clearTimeout(timer);
+      lure.remove();
+      if (WALLET) WALLET.add("coins", 20);
+      API.hitGreg(25, "💥 SMASHED DECOY!", "#38bdf8");
+      API.playSound("chaching");
+    });
+    trapLayer.appendChild(lure);
+    API.setGregBubble("🥩 HEY PORK BOY, FREE WAGYU!!");
+  }
+
+  function activateGregMirror() {
+    gregMirrorUntil = Date.now() + 5000;
+    syncGregAuraClasses();
+    const gr = API.getGregRect();
+    API.spawnShockwave(gr.left + gr.width / 2, gr.top + gr.height / 2, "#f472b6");
+    API.setGregBubble("🪞 MIRROR AURA ON! BONK ME TO BREAK IT!");
+    API.playSound("siren");
+    setTimeout(syncGregAuraClasses, 5100);
+  }
+
+  function interceptGregHit(dmg, label = "") {
+    if (Date.now() < gregMirrorUntil) {
+      if (/BONK|TITANIUM/i.test(label)) {
+        gregMirrorUntil = 0;
+        syncGregAuraClasses();
+        window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "mirror_broken" } }));
+        return { dmg: dmg + 30, label: "🪞 MIRROR SHATTERED!", color: "#38bdf8" };
+      }
+      if (/PORK|SPATULA|ULTIMATE|NOVA|STORM|ARC|SLAM|PARRIED|AEGIS/i.test(label)) {
+        if (window.GoonPorkBoy && window.GoonPorkBoy.damagePorkBoy) {
+          window.GoonPorkBoy.damagePorkBoy(14, "🪞 MIRRORED!");
+        }
+        return { dmg: Math.max(5, Math.round(dmg * 0.5)), label: "🪞 REFLECTED!", color: "#f472b6" };
+      }
+    }
+    if (gregBarrierCharges > 0) {
+      gregBarrierCharges -= 1;
+      syncGregAuraClasses();
+      return { dmg: Math.max(5, Math.round(dmg * 0.5)), label: "🛡️ BARRIER!", color: "#c084fc" };
+    }
+    return null;
+  }
+
+  function meteorMinionPod(wave) {
+    const pool = ["pyro", "sab", "frost", "bomber", "vamp", "nullbot"];
+    const k1 = pool[Math.floor(Math.random() * pool.length)];
+    const k2 = pool[Math.floor(Math.random() * pool.length)];
+    API.spawnShockwave(window.innerWidth * 0.5, window.innerHeight * 0.45, "#f97316");
+    API.triggerQuake();
+    API.playSound("boom");
+    spawnMinion(k1, wave >= 8);
+    spawnMinion(k2, false);
+    API.setGregBubble("☄️ MINION DROP POD INBOUND!!");
+  }
+
+  function overlordRally() {
+    activeMinions.forEach((m) => {
+      if (m.dead) return;
+      m.hp = Math.min(m.maxHp, m.hp + 20);
+      const f = m.el.querySelector(".minion-hp-fill");
+      if (f) f.style.width = `${(m.hp / m.maxHp) * 100}%`;
+      const r = m.el.getBoundingClientRect();
+      API.spawnFloatPop(r.left + r.width / 2, Math.max(75, r.top), "+20 👑 RALLY!", "#facc15");
+    });
+    const gr = API.getGregRect();
+    API.spawnShockwave(gr.left + gr.width / 2, gr.top + gr.height / 2, "#facc15");
+    API.setGregBubble("👑 RALLY THE TROOPS!!");
+    API.playSound("levelup");
+  }
+
+  function voidSurge() {
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
+    [0, 140, 280].forEach((d) => setTimeout(() => API.spawnShockwave(cx, cy, "#a855f7"), d));
+    const cards = API.getVisibleTargetCards().slice(0, 2);
+    cards.forEach((c) => c.classList.add("glitch-card"));
+    spawnIllusions(1);
+    if (API.healGreg) API.healGreg(20, "🌌 VOID!");
+    API.setGregBubble("🌌 VOID SURGE!!");
+    API.playSound("siren");
+    API.triggerQuake();
+  }
+
+  // ==========================================
+  // 5b. TACTICAL STRATEGY BRAIN
   // ==========================================
   function pickNextPlan(ctx) {
     let name = "";
     let queue = [];
+    const hasNull = activeMinions.some((m) => m.kind === "nullbot" && !m.dead);
+    const hasInjured = activeMinions.some((m) => !m.dead && m.hp < m.maxHp * 0.75);
 
-    if (ctx.wave >= 6 && activeMinions.length < 2) {
+    if (ctx.wave >= 7 && ctx.porkBoyActive && Math.random() < 0.65) {
+      name = "🚫 Counter Pork Boy";
+      queue = hasNull
+        ? ["pork_mirror", "pork_lure", "pork_snare"]
+        : ["spawn_nullifier", "pork_mirror", "pork_snare"];
+    } else if (ctx.wave >= 6 && activeMinions.length < getMaxMinions(ctx.wave)) {
       name = "👑 Minion Overlord";
-      queue = ["spawn_minion", "trap", "teleport_strike"];
+      if (ctx.wave >= 8 && Math.random() < 0.45) {
+        queue = ["minion_pod", "void_surge", "trap"];
+      } else {
+        queue = [
+          hasInjured ? "overlord_rally" : "spawn_minion",
+          ctx.wave >= 7 ? "greg_barrier" : "trap",
+          "teleport_strike"
+        ];
+      }
+    } else if (ctx.wave >= 8 && Math.random() < 0.4) {
+      name = "🌌 Void Emperor";
+      queue = ["void_surge", "pork_snare", "shatter"];
     } else if (ctx.shieldActive) {
       name = "🎭 Bait & Switch";
       queue = ["illusions", "trap"];
-    } else if (ctx.porkBoyActive && Math.random() < 0.48) {
+    } else if (ctx.porkBoyActive && Math.random() < 0.5) {
       name = "🛡️ Anti-Pork Boy Protocol";
-      queue = ["throw", "trap", "freeze"];
+      queue = [ctx.wave >= 5 ? "pork_lure" : "throw", ctx.wave >= 4 ? "pork_snare" : "trap", "freeze"];
     } else if (ctx.fireproofMode && Math.random() < 0.45) {
       name = "💥 Anti-Fireproof Pivot";
       API.setGregBubble("FIREPROOF?! SWITCHING TO SHATTER!");
@@ -684,12 +876,32 @@
     updateThreatHud();
 
     if (step === "spawn_minion") {
-      const pool = ["pyro", "sab", "frost", "bomber", "vamp"];
+      const pool = ctx.wave >= 7 ? ["pyro", "sab", "frost", "bomber", "vamp", "nullbot"] : ["pyro", "sab", "frost", "bomber", "vamp"];
       const kind = ctx.gregHp < ctx.gregMaxHp * 0.65 ? "heal" : pool[Math.floor(Math.random() * pool.length)];
       spawnMinion(kind);
       API.setGregBubble(`ARISE, ${MINION_DEFS[kind].name.toUpperCase()}!`);
       return { handled: true, siteDmg: 0 };
     }
+    if (step === "spawn_nullifier") {
+      spawnMinion("nullbot", ctx.wave >= 8);
+      API.setGregBubble("🚫 DEPLOYING PORK NULLIFIER!");
+      return { handled: true, siteDmg: 0 };
+    }
+    if (step === "minion_pod") { meteorMinionPod(ctx.wave); return { handled: true, siteDmg: 2 }; }
+    if (step === "overlord_rally") { overlordRally(); return { handled: true, siteDmg: 0 }; }
+    if (step === "greg_barrier") {
+      gregBarrierCharges = 2;
+      syncGregAuraClasses();
+      API.setGregBubble("🛡️ CHAOS BARRIER ENGAGED!");
+      return { handled: true, siteDmg: 0 };
+    }
+    if (step === "pork_mirror") { activateGregMirror(); return { handled: true, siteDmg: 0 }; }
+    if (step === "pork_lure") { spawnFakeBrisketLure(); return { handled: true, siteDmg: 0 }; }
+    if (step === "pork_snare") {
+      if (porkEmpSnare()) return { handled: true, siteDmg: 2 };
+      return { handled: false, attackType: "lightning" };
+    }
+    if (step === "void_surge") { voidSurge(); return { handled: true, siteDmg: 6 }; }
     if (step === "illusions") {
       spawnIllusions(2);
       API.setGregBubble("👻 TRY FINDING THE REAL ME!");
@@ -758,23 +970,39 @@
     clearAllMinions();
     clearAllIllusions();
     clearAllTraps();
+    clearFakeLures();
     sabotagedRacks.clear();
+    gregBarrierCharges = 0;
+    gregMirrorUntil = 0;
+    syncGregAuraClasses();
     planQueue = [];
     plansUsed = 0;
-    currentPlan = wave >= 6 ? "👑 Minion Overlord" : "Assessing Target…";
+    currentPlan = wave >= 8 ? "🌌 Void Emperor" : wave >= 7 ? "🚫 Counter Pork Boy" : wave >= 6 ? "👑 Minion Overlord" : "Assessing Target…";
     updateThreatHud();
 
     if (wave >= 6) {
       window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "wave6_reached", wave } }));
-      postSlack("Greg (Boss)", "GR", "#9333ea", `WAVE ${wave} STARTED. Summoning my Minion Army!!`);
-      API.showToast(`👑 WAVE ${wave}: Greg summoned his Minion Army!`);
+      if (wave >= 8) window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "wave8_reached", wave } }));
+      postSlack("Greg (Boss)", "GR", "#9333ea", `WAVE ${wave} STARTED. Deploying ${wave >= 8 ? "ELITE " : ""}Minion Army!!`);
+      API.showToast(`👑 WAVE ${wave}: Greg summoned his ${wave >= 8 ? "Elite " : ""}Minion Army!`);
       const starters = ["pyro", "frost", "bomber", "vamp"];
       const pick1 = starters[Math.floor(Math.random() * starters.length)];
-      spawnMinion("heal");
-      spawnMinion(pick1);
-      if (wave >= 7) {
-        const rest = starters.filter((k) => k !== pick1);
-        spawnMinion(rest[Math.floor(Math.random() * rest.length)]);
+      if (wave >= 10) {
+        spawnMinion(pick1, true);
+        spawnMinion("vamp", true);
+        spawnMinion("nullbot", false);
+        spawnMinion("heal", false);
+      } else if (wave >= 8) {
+        spawnMinion(pick1, true);
+        spawnMinion("nullbot", false);
+        spawnMinion("heal", false);
+      } else if (wave >= 7) {
+        spawnMinion("nullbot", false);
+        spawnMinion("heal", false);
+        spawnMinion(pick1, false);
+      } else {
+        spawnMinion("heal", false);
+        spawnMinion(pick1, false);
       }
     }
   }
@@ -784,7 +1012,11 @@
     clearAllMinions();
     clearAllIllusions();
     clearAllTraps();
+    clearFakeLures();
     sabotagedRacks.clear();
+    gregBarrierCharges = 0;
+    gregMirrorUntil = 0;
+    syncGregAuraClasses();
     document.body.classList.remove("tilt-mode", "drunk-mode");
     planQueue = [];
     currentPlan = "Standing By";
@@ -796,6 +1028,7 @@
 
   window.GoonGregAI = {
     chooseStrategicAction,
+    interceptGregHit,
     onWaveStart,
     onBattleEnd,
     damageFirstMinion: (dmg, label = "VISOR!", color = "#38bdf8") => {

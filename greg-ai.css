@@ -114,6 +114,55 @@
   filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.8));
 }
 
+.greg-minion.mini-nullbot .minion-svg-wrap {
+  filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.85)) drop-shadow(0 0 18px rgba(168, 85, 247, 0.65));
+}
+
+.null-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nullPulse 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes nullPulse {
+  from { opacity: 0.45; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1.06); }
+}
+
+.greg-minion.minion-elite .minion-svg-wrap {
+  filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 26px rgba(249, 115, 22, 0.7)) !important;
+}
+
+.greg-minion.minion-elite .minion-name {
+  border-color: #facc15 !important;
+  color: #fef08a !important;
+  background: rgba(120, 53, 15, 0.94);
+}
+
+.greg-char.greg-mirror-on .greg-svg {
+  filter: drop-shadow(0 0 20px rgba(244, 114, 182, 0.95)) drop-shadow(0 0 34px rgba(56, 189, 248, 0.85)) !important;
+}
+
+.greg-char.greg-barrier-on .greg-svg {
+  filter: drop-shadow(0 0 22px rgba(192, 132, 252, 0.95)) drop-shadow(0 0 34px rgba(126, 34, 206, 0.85)) !important;
+}
+
+.fake-brisket-lure {
+  position: fixed;
+  pointer-events: auto;
+  z-index: 932;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 2px solid #facc15;
+  background: linear-gradient(135deg, #7f1d1d, #b45309);
+  color: #fef08a;
+  font-size: 0.82rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 0 28px rgba(239, 68, 68, 0.75);
+  animation: bombBlink 0.38s ease-in-out infinite alternate;
+}
+
 .vamp-wing-l,
 .vamp-wing-r {
   transform-box: fill-box;
@@ -186,6 +235,7 @@
 .greg-minion.mini-frost .minion-name { border-color: #7dd3fc; color: #e0f2fe; }
 .greg-minion.mini-bomber .minion-name { border-color: #facc15; color: #fef08a; }
 .greg-minion.mini-vamp .minion-name { border-color: #ef4444; color: #fecaca; }
+.greg-minion.mini-nullbot .minion-name { border-color: #a855f7; color: #f3e8ff; }
 
 .minion-hp {
   width: 82%;
@@ -220,6 +270,10 @@
 
 .greg-minion.mini-vamp .minion-hp-fill {
   background: linear-gradient(90deg, #7f1d1d, #f472b6);
+}
+
+.greg-minion.mini-nullbot .minion-hp-fill {
+  background: linear-gradient(90deg, #a855f7, #ef4444);
 }
 
 .minion-hit .minion-svg-wrap {

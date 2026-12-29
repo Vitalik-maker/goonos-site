@@ -189,7 +189,9 @@
     { id: "buddy_squad", icon: "🤝", name: "Dream Team", desc: "Hired all 4 Animated Desktop Helper Buddies." },
     { id: "net_surfer", icon: "🌐", name: "Chronically Online", desc: "Visited 3 parody websites inside GoonNet.exe." },
     { id: "minion_collector", icon: "🧬", name: "Bestiary Slayer", desc: "Defeated 3 different Greg minion types." },
-    { id: "pork_legend", icon: "👑", name: "Mythic Pork Boy", desc: "Unlocked 7+ Pork Boy upgrades." }
+    { id: "pork_legend", icon: "👑", name: "Mythic Pork Boy", desc: "Unlocked 7+ Pork Boy upgrades." },
+    { id: "mirror_breaker", icon: "🪞", name: "Mirror Shatterer", desc: "Shattered Greg's Anti-Pork Mirror Aura with a bonk." },
+    { id: "wave8_emperor", icon: "🌌", name: "Void Survivor", desc: "Reached Wave 8+ against Void Emperor Greg." }
   ];
 
   const STORAGE_KEY = "goonos_trophies";
@@ -436,6 +438,8 @@
     else if (d.type === "buddy_squad_full") unlockTrophy("buddy_squad");
     else if (d.type === "net_surfer_3") unlockTrophy("net_surfer");
     else if (d.type === "pb_legend") unlockTrophy("pork_legend");
+    else if (d.type === "mirror_broken") unlockTrophy("mirror_breaker");
+    else if (d.type === "wave8_reached") unlockTrophy("wave8_emperor");
   });
   let popupWrangledCount = 0;
   let synergyHits = 0;

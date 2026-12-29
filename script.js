@@ -1354,6 +1354,14 @@ function vortexAttack() {
 
 function hitGreg(dmg, label = "BONK!", color = "#a8ff35") {
   if (!gameActive) return;
+  if (window.GoonGregAI && window.GoonGregAI.interceptGregHit) {
+    const mod = window.GoonGregAI.interceptGregHit(dmg, label);
+    if (mod) {
+      dmg = mod.dmg;
+      if (mod.label) label = mod.label;
+      if (mod.color) color = mod.color;
+    }
+  }
   gregHp = Math.max(0, gregHp - dmg);
   gameScore += dmg * 5 * gameWave;
   gregChar.classList.add("hit");
@@ -1418,7 +1426,11 @@ const GREG_FORMS = [
   { cls: "greg-w3", title: "Wave 3: Demon CEO Greg" },
   { cls: "greg-w4", title: "Wave 4: Cyber-Nightmare Greg" },
   { cls: "greg-w5", title: "Wave 5: ELDRITCH SERIES-Ω GREG" },
-  { cls: "greg-w5", title: "Wave 6+: OVERLORD GREG & MINION ARMY" }
+  { cls: "greg-w5", title: "Wave 6: OVERLORD GREG & MINION ARMY" },
+  { cls: "greg-w5", title: "Wave 7: ANTI-PORK TACTICIAN GREG" },
+  { cls: "greg-w5", title: "Wave 8: VOID EMPEROR GREG" },
+  { cls: "greg-w5", title: "Wave 9: QUANTUM HYDRA GREG" },
+  { cls: "greg-w5", title: "Wave 10+: SINGULARITY GOD-CEO GREG" }
 ];
 const gregFormTitle = document.getElementById("gregFormTitle");
 const bossVignette = document.getElementById("bossVignette");
@@ -3037,6 +3049,7 @@ window.GoonAPI = {
   getGameWave: () => gameWave,
   isGameActive: () => gameActive,
   getGregRect: () => gregChar.getBoundingClientRect(),
+  getGregEl: () => gregChar,
   getVisibleTargetCards,
   burningEls,
   EXTRA_SUBS,

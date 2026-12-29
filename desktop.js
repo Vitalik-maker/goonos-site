@@ -808,7 +808,7 @@
           return;
         }
         if (arg === "minion") {
-          const valid = ["pyro", "sab", "heal", "frost", "bomber", "vamp"];
+          const valid = ["pyro", "sab", "heal", "frost", "bomber", "vamp", "nullbot"];
           const req = valid.includes(parts[2]) ? parts[2] : valid[Math.floor(Math.random() * valid.length)];
           if (window.GoonGregAI) window.GoonGregAI.spawnMinion(req);
           print(`👾 Spawned '${req}' minion! (types: ${valid.join(", ")})`, "term-line-err");
