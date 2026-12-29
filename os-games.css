@@ -1,0 +1,235 @@
+/* ==========================================
+   GoonOS™ os-games.css — Pillar 4a
+   FlappyPork.exe, BrickBreaker.exe, SpaceVCs.exe
+   ========================================== */
+
+.osg-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #f8fafc;
+}
+
+.osg-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.osg-hud-stats {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.osg-hud strong {
+  color: #a8ff35;
+}
+
+.osg-badge-best {
+  color: #facc15 !important;
+}
+
+.osg-badge-lvl {
+  color: #38bdf8 !important;
+}
+
+.osg-badge-lives {
+  color: #fb7185 !important;
+}
+
+.osg-stage {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(168, 255, 53, 0.35);
+  background: #040711;
+  box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.8);
+}
+
+.osg-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.osg-overlay-msg {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.68);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 16px;
+}
+
+.osg-overlay-msg[hidden] {
+  display: none !important;
+}
+
+.osg-overlay-msg h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  background: linear-gradient(90deg, #a8ff35, #38bdf8, #facc15);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.osg-overlay-msg p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.86rem;
+  max-width: 340px;
+}
+
+.osg-btn {
+  padding: 8px 18px;
+  border-radius: 10px;
+  border: 1px solid #a8ff35;
+  background: linear-gradient(135deg, #65a30d, #16a34a);
+  color: #020617;
+  font-weight: 900;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: transform 0.14s, filter 0.14s;
+}
+
+.osg-btn:hover {
+  transform: scale(1.04);
+  filter: brightness(1.1);
+}
+
+.osg-btn-sec {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.9);
+  color: #e2e8f0;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.osg-btn-sec:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+.osg-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.osg-key {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  font-family: ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.osg-touch-bar {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.osg-touch-btn {
+  flex: 1;
+  max-width: 140px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(15, 23, 42, 0.88);
+  color: #e0f2fe;
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.osg-touch-btn:active {
+  background: rgba(56, 189, 248, 0.35);
+}
+
+.osg-power-legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.osg-reward-tag {
+  color: #facc15;
+  font-weight: 800;
+}
+
+/* Game-Specific Accents */
+.osg-flappy .osg-stage {
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.osg-bricks .osg-stage {
+  border-color: rgba(236, 72, 153, 0.55);
+}
+
+.osg-invaders .osg-stage {
+  border-color: rgba(168, 255, 53, 0.55);
+}
+
+.osg-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.osg-mini-box {
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.osg-mini-box small {
+  display: block;
+  font-size: 0.66rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.osg-mini-box strong {
+  font-size: 0.92rem;
+  color: #f8fafc;
+}

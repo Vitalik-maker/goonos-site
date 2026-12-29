@@ -35,6 +35,7 @@
   let pbMaxHp = 100;
   let pbHp = 100;
   let pbShieldCharges = 0;
+  let pbSkinBonus = { dmg: 0, maxHp: 0, cdMult: 1, coinMult: 1 };
 
   const PB_UPGRADE_DEFS = [
     { id: "flame_spatula", icon: "🔥", name: "Flame Spatula", how: "Bunker: Forge (25 🥩)" },
@@ -49,11 +50,12 @@
   ];
 
   function computePbStats() {
-    const maxHp = 100 + (pbUpgrades.has("brisket_armor") ? 80 : 0) + (pbUpgrades.has("omega_nova") ? 40 : 0);
+    const maxHp = 100 + (pbUpgrades.has("brisket_armor") ? 80 : 0) + (pbUpgrades.has("omega_nova") ? 40 : 0) + (pbSkinBonus.maxHp || 0);
     const strikeDmg = 25
       + (pbUpgrades.has("flame_spatula") ? 17 : 0)
       + (pbUpgrades.has("thunder_cape") ? 16 : 0)
-      + (pbUpgrades.has("gravity_hammer") ? 15 : 0);
+      + (pbUpgrades.has("gravity_hammer") ? 15 : 0)
+      + (pbSkinBonus.dmg || 0);
     const ultDmg = Math.round(strikeDmg * 1.8);
     return { maxHp, strikeDmg, ultDmg };
   }
@@ -443,7 +445,22 @@
 
   window.GoonPorkBoy = {
     isActive: () => porkBoyActive,
+    isUnlocked: () => porkBoyUnlocked,
     getLevel: () => 1 + pbUpgrades.size,
+    getPorkBoyEl: () => porkBoyChar,
+    setSkinBonus: (b) => {
+      pbSkinBonus = { dmg: 0, maxHp: 0, cdMult: 1, coinMult: 1, ...(b || {}) };
+      pbMaxHp = computePbStats().maxHp;
+      pbHp = Math.min(pbMaxHp, pbHp + (pbSkinBonus.maxHp || 0));
+      syncPorkBoyStatsUI();
+    },
+    getSkinBonus: () => ({ ...pbSkinBonus }),
+    addShieldCharges: (n = 1) => {
+      pbShieldCharges = Math.min(5, pbShieldCharges + n);
+      syncPorkBoyStatsUI();
+    },
+    spawnBrisketDrop,
+    syncPorkBoyStatsUI,
     damagePorkBoy,
     healPorkBoy,
     getStats: () => ({ hp: pbHp, maxHp: pbMaxHp, dmg: computePbStats().strikeDmg, level: 1 + pbUpgrades.size }),

@@ -191,8 +191,47 @@
     { id: "minion_collector", icon: "🧬", name: "Bestiary Slayer", desc: "Defeated 3 different Greg minion types." },
     { id: "pork_legend", icon: "👑", name: "Mythic Pork Boy", desc: "Unlocked 7+ Pork Boy upgrades." },
     { id: "mirror_breaker", icon: "🪞", name: "Mirror Shatterer", desc: "Shattered Greg's Anti-Pork Mirror Aura with a bonk." },
-    { id: "wave8_emperor", icon: "🌌", name: "Void Survivor", desc: "Reached Wave 8+ against Void Emperor Greg." }
+    { id: "wave8_emperor", icon: "🌌", name: "Void Survivor", desc: "Reached Wave 8+ against Void Emperor Greg." },
+    { id: "cmd_palette", icon: "⌘", name: "Keyboard Wizard", desc: "Opened the Quick-Jump Command Palette.", cat: "os" },
+    { id: "clean_hud", icon: "🧼", name: "Minimalist CEO", desc: "Toggled Clean View HUD mode.", cat: "os" },
+    { id: "brad_slayer", icon: "🐍", name: "Hydra Term-inated", desc: "Defeated Brad Chadley — 10x Mega-VC Hydra!", cat: "combat" },
+    { id: "div_debugger", icon: "🧩", name: "Flexbox Savior", desc: "Debugged The Sentient <div class='uncentered'>!", cat: "combat" },
+    { id: "codex_reader", icon: "📖", name: "Greg Biologist", desc: "Opened the Boss & Minion Bestiary Codex.", cat: "combat" },
+    { id: "pb_fashion", icon: "🧥", name: "Drip Specialist", desc: "Unlocked a custom Pork Boy skin.", cat: "combat" },
+    { id: "pb_skill_pro", icon: "💥", name: "Active Hero", desc: "Used one of Pork Boy's Active Skill buttons.", cat: "combat" },
+    { id: "team_up_ult", icon: "🤝", name: "Power of Friendship", desc: "Fired a Buddy + Pork Boy Team-Up Ultimate!", cat: "combat" },
+    { id: "flappy_ace", icon: "🐦", name: "Frequent Flyer", desc: "Scored 15+ in FlappyPork.exe.", cat: "os" },
+    { id: "brick_smasher", icon: "🧱", name: "Buzzword Breaker", desc: "Reached Level 2 in BrickBreaker.exe.", cat: "os" },
+    { id: "space_defender", icon: "👾", name: "SEC Evader", desc: "Scored 500+ in SpaceVCs.exe.", cat: "os" },
+    { id: "crypto_wolf", icon: "📈", name: "Wolf of Oat Milk", desc: "Closed a profitable trade in CryptoCasino.exe.", cat: "tycoon" },
+    { id: "inbox_zero", icon: "📧", name: "Inbox Survivor", desc: "Handled 5 emails in GoonMail.exe.", cat: "os" },
+    { id: "chat_poster", icon: "💬", name: "Reply Guy", desc: "Posted a message inside GoonChat.exe.", cat: "comedy" },
+    { id: "pitch_unicorn", icon: "🎬", name: "Seed-Round Legend", desc: "Scored 80+ on a PitchDeck.exe pitch!", cat: "tycoon" },
+    { id: "os_shopper", icon: "🛍️", name: "Theme Collector", desc: "Bought an upgrade in OSStore.exe.", cat: "os" },
+    { id: "world_mogul", icon: "🌍", name: "Multi-Planet HQ", desc: "Owned 3+ HQs on the WorldHQ Map.", cat: "tycoon" },
+    { id: "csuite_boss", icon: "👔", name: "Executive Suite", desc: "Hired a C-Suite Executive in WorldHQ.exe.", cat: "tycoon" },
+    { id: "hostile_acquirer", icon: "⚔️", name: "Corporate Shark", desc: "Acquired a rival startup in WorldHQ.exe.", cat: "tycoon" },
+    { id: "senate_survivor", icon: "🏛️", name: "Under Oath", desc: "Survived Mark Pork's Congress Hearing!", cat: "comedy" },
+    { id: "keynote_god", icon: "🎤", name: "One More Thing…", desc: "Reached 100% crowd hype in the Tech Keynote!", cat: "comedy" },
+    { id: "deploy_survivor", icon: "🕒", name: "3:14 AM Survivor", desc: "Reached an ending in Friday Deploy CYOA.", cat: "comedy" },
+    { id: "ending_hunter", icon: "📚", name: "Multiverse Intern", desc: "Discovered 5 endings in Friday Deploy CYOA.", cat: "secret" },
+    { id: "forge_apprentice", icon: "⚗️", name: "Brisket Alchemist", desc: "Crafted a consumable buff at the Forge.", cat: "tycoon" },
+    { id: "relic_smith", icon: "🏆", name: "Mythic Forger", desc: "Forged a permanent Relic at the Forge.", cat: "secret" },
+    { id: "quest_grinder", icon: "📋", name: "Bounty Hunter", desc: "Completed 3 Founder Quests.", cat: "tycoon" },
+    { id: "shop_whale_20", icon: "🛒", name: "Series-Ω Shopper", desc: "Owned 20+ Billionaire Shop upgrades.", cat: "secret" },
+    { id: "centurion_100", icon: "💯", name: "Half-Centurion", desc: "Unlocked 50+ GoonOS™ Achievements!", cat: "secret" }
   ];
+
+  function getTrophyCat(t) {
+    if (t.cat) return t.cat;
+    const id = t.id;
+    if (/greg|wave|minion|illusion|trap|parry|pb_|pork_boy|pork_legend|mirror|brisket_bait|clone|outsmarted|eldritch|ice_|vortex|firefighter/.test(id)) return "combat";
+    if (/os_|dino|snake|term_|exe_|net_|popup|virus|movie_hacker/.test(id)) return "os";
+    if (/tycoon|ipo|shop|coin|equity|shard|monopoly|passive|buddy|slot|wheel|trillion|rack|datacenter|dividend/.test(id)) return "tycoon";
+    if (/secret|code|deep_diver|rocket|lore|screamer|bait_victim|light_blind|dark_hero/.test(id)) return "secret";
+    return "comedy";
+  }
+  let trophyFilter = "all";
 
   const STORAGE_KEY = "goonos_trophies";
   let unlocked = new Set();
@@ -214,7 +253,28 @@
 
   function renderTrophies() {
     trophyCount.textContent = `${unlocked.size}/${TROPHIES.length}`;
-    trophyList.innerHTML = TROPHIES.map((t) => {
+    const tabsEl = document.getElementById("trophyFilterTabs");
+    if (tabsEl && !tabsEl.dataset.bound) {
+      tabsEl.dataset.bound = "1";
+      const cats = [
+        ["all", "All"],
+        ["combat", "⚔️ Combat"],
+        ["os", "🖥️ OS"],
+        ["tycoon", "🏢 Tycoon"],
+        ["comedy", "😂 Comedy"],
+        ["secret", "🔮 Secret"]
+      ];
+      tabsEl.innerHTML = cats.map(([k, lbl]) => `<button class="tf-btn ${trophyFilter === k ? "active" : ""}" data-cat="${k}">${lbl}</button>`).join("");
+      tabsEl.querySelectorAll(".tf-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          trophyFilter = btn.dataset.cat;
+          tabsEl.querySelectorAll(".tf-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          renderTrophies();
+        });
+      });
+    }
+    const shown = trophyFilter === "all" ? TROPHIES : TROPHIES.filter((t) => getTrophyCat(t) === trophyFilter);
+    trophyList.innerHTML = shown.map((t) => {
       const has = unlocked.has(t.id);
       return `
         <div class="trophy-item ${has ? "unlocked" : "locked"}">
@@ -240,6 +300,7 @@
     API.playSound("levelup");
     if (achTimer) clearTimeout(achTimer);
     achTimer = setTimeout(() => { achToast.hidden = true; }, 3400);
+    if (id !== "centurion_100" && unlocked.size >= 50) unlockTrophy("centurion_100");
   }
 
   trophyBtn.addEventListener("click", () => {
@@ -440,6 +501,35 @@
     else if (d.type === "pb_legend") unlockTrophy("pork_legend");
     else if (d.type === "mirror_broken") unlockTrophy("mirror_breaker");
     else if (d.type === "wave8_reached") unlockTrophy("wave8_emperor");
+    else if (d.type === "cmd_palette_opened") unlockTrophy("cmd_palette");
+    else if (d.type === "clean_hud_toggled") unlockTrophy("clean_hud");
+    else if (d.type === "brad_defeated") unlockTrophy("brad_slayer");
+    else if (d.type === "div_defeated") unlockTrophy("div_debugger");
+    else if (d.type === "codex_opened") unlockTrophy("codex_reader");
+    else if (d.type === "pb_skin_unlocked") unlockTrophy("pb_fashion");
+    else if (d.type === "pb_skill_used") unlockTrophy("pb_skill_pro");
+    else if (d.type === "team_up_fired") unlockTrophy("team_up_ult");
+    else if (d.type === "flappy_15") unlockTrophy("flappy_ace");
+    else if (d.type === "bricks_lvl2") unlockTrophy("brick_smasher");
+    else if (d.type === "invaders_500") unlockTrophy("space_defender");
+    else if (d.type === "crypto_profit") unlockTrophy("crypto_wolf");
+    else if (d.type === "mail_handled_5") unlockTrophy("inbox_zero");
+    else if (d.type === "chat_sent") unlockTrophy("chat_poster");
+    else if (d.type === "pitch_80") unlockTrophy("pitch_unicorn");
+    else if (d.type === "osstore_bought") unlockTrophy("os_shopper");
+    else if (d.type === "world_hq_3") unlockTrophy("world_mogul");
+    else if (d.type === "csuite_hired") unlockTrophy("csuite_boss");
+    else if (d.type === "rival_acquired") unlockTrophy("hostile_acquirer");
+    else if (d.type === "congress_done") unlockTrophy("senate_survivor");
+    else if (d.type === "keynote_100") unlockTrophy("keynote_god");
+    else if (d.type === "story_end") {
+      unlockTrophy("deploy_survivor");
+      if ((d.count || 0) >= 5) unlockTrophy("ending_hunter");
+    }
+    else if (d.type === "forge_crafted") unlockTrophy("forge_apprentice");
+    else if (d.type === "relic_forged") unlockTrophy("relic_smith");
+    else if (d.type === "quest_completed" && (d.count || 0) >= 3) unlockTrophy("quest_grinder");
+    else if (d.type === "shop_count_20") unlockTrophy("shop_whale_20");
   });
   let popupWrangledCount = 0;
   let synergyHits = 0;
@@ -450,6 +540,8 @@
   window.GoonArcade = {
     unlockTrophy,
     renderTrophies,
+    getTrophies: () => TROPHIES.map((t) => ({ ...t, cat: getTrophyCat(t) })),
+    getUnlockedSet: () => new Set(unlocked),
     setWhackBoost: (mult) => { whackBoost = mult; },
     setAutoMagnet: (on) => { autoMagnet = !!on; }
   };

@@ -15,6 +15,14 @@
   <link rel="stylesheet" href="desktop.css" />
   <link rel="stylesheet" href="greg-ai.css" />
   <link rel="stylesheet" href="os-tycoon.css" />
+  <link rel="stylesheet" href="ui-clarity.css" />
+  <link rel="stylesheet" href="boss-campaign.css" />
+  <link rel="stylesheet" href="porkboy-pro.css" />
+  <link rel="stylesheet" href="os-games.css" />
+  <link rel="stylesheet" href="os-apps.css" />
+  <link rel="stylesheet" href="tycoon-world.css" />
+  <link rel="stylesheet" href="comedy-arcade.css" />
+  <link rel="stylesheet" href="forge-quests.css" />
 </head>
 <body>
   <!-- Interactive Starfield Canvas -->
@@ -78,8 +86,11 @@
         <a href="#pricing">253 Plans</a>
       </nav>
       <div class="header-cta">
+        <button id="cmdPaletteBtn" class="icon-btn cmd-pill" title="Quick-Jump Map & Command Palette (Ctrl+K)">⌘ <span>Jump</span></button>
         <button id="openOsBtn" class="btn-pivot">🖥️ GoonOS</button>
-        <button id="trophyBtn" class="icon-btn trophy-pill" title="Billionaire Achievements">🏆 <span id="trophyCount">0/72</span></button>
+        <button id="openCodexBtn" class="icon-btn" title="Boss & Minion Bestiary Codex">📖</button>
+        <button id="trophyBtn" class="icon-btn trophy-pill" title="Billionaire Achievements">🏆 <span id="trophyCount">0/100</span></button>
+        <button id="cleanHudBtn" class="icon-btn" title="Toggle Clean View / Streamlined HUD">🧼</button>
         <button id="resetChaosBtn" class="icon-btn" title="Restore Dark Mode & Fix All Chaos">🌙</button>
         <button id="chillModeBtn" class="icon-btn" title="Pause/Resume Auto-Chaos">🤪</button>
         <button id="soundToggle" class="icon-btn" title="Toggle comedy sound effects">🔊</button>
@@ -159,6 +170,8 @@
         </span>
         <button id="respawnGregBtn" class="btn-respawn-greg btn-lg" hidden>⚔️ RESPAWN GREG</button>
         <button id="respawnWave6Btn" class="btn-respawn-w6" hidden>👑 Wave 6+ Raid</button>
+        <button id="challengeBradBtn" class="btn-respawn-boss btn-boss-brad" hidden>🐍 Brad Chadley Hydra</button>
+        <button id="challengeDivBtn" class="btn-respawn-boss btn-boss-div" hidden>🧩 &lt;div&gt; Titan</button>
       </div>
       <div class="dnp-bait-strip">
         <span class="bait-arrow">☝️</span>
@@ -485,6 +498,90 @@
           <div class="shop-cost">🪙 180 + 💎 20 Equity</div>
           <button class="btn-primary full-btn shop-buy-btn" data-upgrade="pb_holo">Install Dome</button>
         </div>
+        <div class="glass-card shop-card" data-upgrade="forge_discount">
+          <span class="shop-ico">⚗️</span>
+          <h3>Wholesale Crucible</h3>
+          <p>Cuts all Crafting Forge potion &amp; relic costs by <strong>25%</strong> permanently.</p>
+          <div class="shop-cost">🪙 160 + 💎 15 Equity</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="forge_discount">Buy Discount</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="quest_boost">
+          <span class="shop-ico">📋</span>
+          <h3>Bounty Multiplier</h3>
+          <p>All Founder Quest &amp; Bounty payouts increase by <strong>+50%</strong> forever.</p>
+          <div class="shop-cost">🪙 140 + 🥩 20 Brisket</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="quest_boost">Boost Bounties</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="boss_crit">
+          <span class="shop-ico">🎯</span>
+          <h3>VC Sniper Scope</h3>
+          <p>Boosts your bonk &amp; click damage against Brad Hydra &amp; &lt;div&gt; Titan by <strong>+45%</strong>.</p>
+          <div class="shop-cost">🪙 190 + 🔥 4 Shards</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="boss_crit">Equip Scope</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="keynote_hype">
+          <span class="shop-ico">🎤</span>
+          <h3>Turtleneck Amplifier</h3>
+          <p>Live Keynote Simulator buzzword combos build <strong>+50% Crowd Hype</strong>.</p>
+          <div class="shop-cost">🪙 110 + 💎 12 Equity</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="keynote_hype">Buy Mic</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="crypto_insider">
+          <span class="shop-ico">📈</span>
+          <h3>Oat-Milk Insider</h3>
+          <p>CryptoCasino.exe sells pay <strong>+20% bonus profit</strong> on every winning trade.</p>
+          <div class="shop-cost">💎 35 Equity + 🪙 120</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="crypto_insider">Sign NDA</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="arcade_gold">
+          <span class="shop-ico">🕹️</span>
+          <h3>Golden Quarters</h3>
+          <p>FlappyPork, BrickBreaker &amp; SpaceVCs award <strong>2× GoonCoins</strong> permanently.</p>
+          <div class="shop-cost">🪙 175 + 🥩 15 Brisket</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="arcade_gold">Insert Gold</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="mega_vault">
+          <span class="shop-ico">🏦</span>
+          <h3>Offshore Brisket Vault</h3>
+          <p>Generates <strong>+25 🪙 &amp; +4 🥩</strong> every 10 seconds directly into your wallet.</p>
+          <div class="shop-cost">🪙 240 + 💎 30 Equity</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="mega_vault">Open Vault</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="equity_printer">
+          <span class="shop-ico">💎</span>
+          <h3>Series-∞ Term Printer</h3>
+          <p>Automatically prints <strong>+3 💎 Equity</strong> every 12 seconds (legalish).</p>
+          <div class="shop-cost">🪙 220 + 🔥 5 Shards</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="equity_printer">Start Printer</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="weakpoint_laser">
+          <span class="shop-ico">🔬</span>
+          <h3>CSS DevTools Beam</h3>
+          <p>Debugging &lt;div&gt; Titan weakpoints deals <strong>+35 bonus DMG</strong> &amp; drops Shards.</p>
+          <div class="shop-cost">🪙 165 + 🔥 3 Shards</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="weakpoint_laser">Install Beam</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="congress_coach">
+          <span class="shop-ico">🏛️</span>
+          <h3>Senate Media Coach</h3>
+          <p>Slows Suspicion gain in Mark Pork's Congress Hearing by <strong>30%</strong>.</p>
+          <div class="shop-cost">🪙 130 + 💎 10 Equity</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="congress_coach">Hire Coach</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="story_oracle">
+          <span class="shop-ico">🕒</span>
+          <h3>3AM Rollback Oracle</h3>
+          <p>Every Friday Deploy CYOA ending pays <strong>+40 🪙 bonus Coins</strong> automatically.</p>
+          <div class="shop-cost">🪙 145 + 🥩 15 Brisket</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="story_oracle">Unlock Oracle</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="supreme_crown">
+          <span class="shop-ico">👑</span>
+          <h3>Trillionaire Crown</h3>
+          <p>Instant <strong>+$250B</strong> valuation, +100 🪙, +25 💎, +5 🔥 &amp; confetti storm!</p>
+          <div class="shop-cost">🪙 300 + 💎 40 Equity</div>
+          <button class="btn-secondary full-btn shop-buy-btn" data-upgrade="supreme_crown">Claim Crown</button>
+        </div>
       </div>
     </section>
 
@@ -538,6 +635,16 @@
           <button class="sound-btn" data-sound="boing">🦘 Cartoon Boing</button>
           <button class="sound-btn" data-sound="levelup">⭐ Level Up</button>
           <button class="sound-btn" data-sound="tuba">📯 Comedic Tuba</button>
+          <button class="sound-btn" data-sound="bruh">🗿 Bass Bruh</button>
+          <button class="sound-btn" data-sound="dialup">📠 90s Dial-Up</button>
+          <button class="sound-btn" data-sound="glitch">👾 Glitch Zap</button>
+          <button class="sound-btn" data-sound="fanfare">🎺 Brass Fanfare</button>
+          <button class="sound-btn" data-sound="cashreg">🧾 Cash Register</button>
+          <button class="sound-btn" data-sound="boowomp">😢 Sad Boowomp</button>
+          <button class="sound-btn" data-sound="cowbell">🔔 More Cowbell</button>
+          <button class="sound-btn" data-sound="ufo">🛸 UFO Beam</button>
+          <button class="sound-btn" data-sound="applause">👏 Fake Applause</button>
+          <button class="sound-btn" data-sound="crickets">🦗 Awkward Crickets</button>
         </div>
         <div class="popup-controls">
           <button id="spawnPopupBtn" class="btn-primary">🪟 Spawn Popup</button>
@@ -694,6 +801,7 @@
         </div>
         <div id="porkBoyStatus" class="porkboy-status">🔒 Hero Ally Locked — Ask Mark Pork AI to <strong>"Summon Pork Boy"</strong> to unlock him!</div>
         <div id="porkBoyUpgrades" class="pb-upgrades-panel"></div>
+        <div id="porkWardrobe" class="pb-wardrobe"></div>
         <div class="pork-chips">
           <button class="pork-chip chip-hero" data-prompt="Summon Pork Boy">🦸 Summon Pork Boy</button>
           <button class="pork-chip" data-prompt="Upgrade Pork Boy Omega">💎 Upgrade Pork Boy Omega</button>
@@ -750,7 +858,41 @@
             <circle id="pupilR" cx="158" cy="45" r="14" fill="#0f172a" />
             <rect id="lidL" x="18" y="10" width="88" height="0" rx="18" fill="#a855f7" />
             <rect id="lidR" x="114" y="10" width="88" height="0" rx="18" fill="#a855f7" />
-          </svg>
+            <!-- Skin Overlay: Tuxedo CEO -->
+      <g class="pb-skin-tuxedo">
+        <path d="M54 74 L80 102 L106 74 L106 128 L54 128 Z" fill="#0f172a" stroke="#e2e8f0" stroke-width="2" />
+        <polygon points="74,78 86,78 80,98" fill="#f8fafc" />
+        <polygon points="72,77 80,82 88,77 80,87" fill="#ef4444" />
+        <rect x="64" y="4" width="32" height="18" rx="3" fill="#0f172a" stroke="#facc15" stroke-width="2" />
+        <rect x="52" y="20" width="56" height="5" rx="2" fill="#0f172a" stroke="#facc15" stroke-width="1.5" />
+      </g>
+      <!-- Skin Overlay: Samurai Brisket -->
+      <g class="pb-skin-samurai">
+        <path d="M40 34 Q80 6 120 34 L112 22 Q80 0 48 22 Z" fill="#991b1b" stroke="#facc15" stroke-width="2.5" />
+        <polygon points="74,10 80,0 86,10 80,22" fill="#facc15" />
+        <rect x="50" y="76" width="60" height="46" rx="10" fill="#7f1d1d" stroke="#facc15" stroke-width="2.5" />
+        <line x1="54" y1="92" x2="106" y2="92" stroke="#facc15" stroke-width="2.5" />
+        <line x1="54" y1="108" x2="106" y2="108" stroke="#facc15" stroke-width="2.5" />
+      </g>
+      <!-- Skin Overlay: Cyber-Mecha -->
+      <g class="pb-skin-mecha">
+        <rect x="46" y="70" width="68" height="60" rx="12" fill="#020617" stroke="#22d3ee" stroke-width="3" />
+        <circle cx="80" cy="98" r="14" fill="none" stroke="#a8ff35" stroke-width="3" />
+        <circle cx="80" cy="98" r="6" fill="#22d3ee" />
+        <rect x="48" y="28" width="64" height="22" rx="6" fill="rgba(2,6,23,0.9)" stroke="#a8ff35" stroke-width="2.5" />
+        <line x1="56" y1="39" x2="104" y2="39" stroke="#a8ff35" stroke-width="4" />
+      </g>
+      <!-- Skin Overlay: Space-Suit Pork -->
+      <g class="pb-skin-astro">
+        <circle cx="80" cy="48" r="40" fill="rgba(186,230,253,0.18)" stroke="#e2e8f0" stroke-width="3.5" />
+        <path d="M56 30 Q70 18 90 22" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="3" stroke-linecap="round" />
+        <rect x="52" y="74" width="56" height="54" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" />
+        <rect x="64" y="86" width="32" height="18" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+        <circle cx="72" cy="95" r="3" fill="#22c55e" />
+        <circle cx="80" cy="95" r="3" fill="#facc15" />
+        <circle cx="88" cy="95" r="3" fill="#ef4444" />
+      </g>
+    </svg>
           <div class="suspicion-row">
             <small>Human Suspicion: <strong id="suspicionPct">0%</strong></small>
             <div class="smoke-prog"><div id="suspicionFill" class="suspicion-fill" style="width:0%"></div></div>
@@ -769,7 +911,41 @@
             <circle cx="110" cy="70" r="7" fill="#0f172a" />
             <path d="M72 104 Q90 116 108 104" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round" />
             <ellipse id="sunMask" cx="90" cy="84" rx="34" ry="22" fill="#ffffff" opacity="0.18" />
-          </svg>
+            <!-- Skin Overlay: Tuxedo CEO -->
+      <g class="pb-skin-tuxedo">
+        <path d="M54 74 L80 102 L106 74 L106 128 L54 128 Z" fill="#0f172a" stroke="#e2e8f0" stroke-width="2" />
+        <polygon points="74,78 86,78 80,98" fill="#f8fafc" />
+        <polygon points="72,77 80,82 88,77 80,87" fill="#ef4444" />
+        <rect x="64" y="4" width="32" height="18" rx="3" fill="#0f172a" stroke="#facc15" stroke-width="2" />
+        <rect x="52" y="20" width="56" height="5" rx="2" fill="#0f172a" stroke="#facc15" stroke-width="1.5" />
+      </g>
+      <!-- Skin Overlay: Samurai Brisket -->
+      <g class="pb-skin-samurai">
+        <path d="M40 34 Q80 6 120 34 L112 22 Q80 0 48 22 Z" fill="#991b1b" stroke="#facc15" stroke-width="2.5" />
+        <polygon points="74,10 80,0 86,10 80,22" fill="#facc15" />
+        <rect x="50" y="76" width="60" height="46" rx="10" fill="#7f1d1d" stroke="#facc15" stroke-width="2.5" />
+        <line x1="54" y1="92" x2="106" y2="92" stroke="#facc15" stroke-width="2.5" />
+        <line x1="54" y1="108" x2="106" y2="108" stroke="#facc15" stroke-width="2.5" />
+      </g>
+      <!-- Skin Overlay: Cyber-Mecha -->
+      <g class="pb-skin-mecha">
+        <rect x="46" y="70" width="68" height="60" rx="12" fill="#020617" stroke="#22d3ee" stroke-width="3" />
+        <circle cx="80" cy="98" r="14" fill="none" stroke="#a8ff35" stroke-width="3" />
+        <circle cx="80" cy="98" r="6" fill="#22d3ee" />
+        <rect x="48" y="28" width="64" height="22" rx="6" fill="rgba(2,6,23,0.9)" stroke="#a8ff35" stroke-width="2.5" />
+        <line x1="56" y1="39" x2="104" y2="39" stroke="#a8ff35" stroke-width="4" />
+      </g>
+      <!-- Skin Overlay: Space-Suit Pork -->
+      <g class="pb-skin-astro">
+        <circle cx="80" cy="48" r="40" fill="rgba(186,230,253,0.18)" stroke="#e2e8f0" stroke-width="3.5" />
+        <path d="M56 30 Q70 18 90 22" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="3" stroke-linecap="round" />
+        <rect x="52" y="74" width="56" height="54" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" />
+        <rect x="64" y="86" width="32" height="18" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+        <circle cx="72" cy="95" r="3" fill="#22c55e" />
+        <circle cx="80" cy="95" r="3" fill="#facc15" />
+        <circle cx="88" cy="95" r="3" fill="#ef4444" />
+      </g>
+    </svg>
           <input id="sunscreenSlider" type="range" min="30" max="9999" value="30" class="hype-slider" />
           <p id="sunscreenCaption" class="bunker-caption">SPF 30 — Mildly sunlit human.</p>
           <button id="surfClaimBtn" class="btn-secondary full-btn">🏄 Catch Wave (+8 🥩)</button>
@@ -1089,6 +1265,68 @@
         </div>
       </div>
     </section>
+    <!-- Pillar 7: Founder Quests & Bounties -->
+    <section id="questsSection" class="section reveal">
+      <div class="section-head center">
+        <span class="section-kicker">LIVE ROTATING OBJECTIVES</span>
+        <h2>📋 Founder Quests &amp; Bounties</h2>
+        <p>Complete cross-site challenges to earn massive currency payouts. Completed: <strong id="questsDoneCount">0</strong></p>
+      </div>
+      <div class="glass-card quests-card">
+        <div class="quests-toolbar">
+          <span class="quests-hint">Active Bounties auto-track your combat, OS games, trading &amp; prank actions!</span>
+          <button id="refreshQuestsBtn" class="btn-secondary">🔄 Reroll (25 🪙)</button>
+        </div>
+        <div id="questsList" class="quests-grid"></div>
+      </div>
+    </section>
+
+    <!-- Pillar 7: Silicon Valley Crafting Forge -->
+    <section id="forgeSection" class="section reveal">
+      <div class="section-head center">
+        <span class="section-kicker">BRISKET ALCHEMY LAB</span>
+        <h2>⚗️ Silicon Valley Crafting Forge</h2>
+        <p>Combine Coins, Brisket, Equity &amp; Chaos Shards into consumable Battle Buffs and permanent Mythic Relics.</p>
+      </div>
+      <div class="glass-card forge-card">
+        <div id="forgeInventoryBar" class="forge-inv-bar"></div>
+        <h3 class="forge-subhead">🧪 Consumable Battle Buffs (Use Anytime or in Combat)</h3>
+        <div id="forgePotionsGrid" class="forge-grid"></div>
+        <h3 class="forge-subhead">🏆 Permanent Mythic Relics</h3>
+        <div id="forgeRelicsGrid" class="forge-grid"></div>
+      </div>
+    </section>
+
+    <!-- Pillar 6: Mark Pork's Congress Hearing -->
+    <section id="congressSection" class="section reveal">
+      <div class="section-head center">
+        <span class="section-kicker">LIVE SENATE SUBCOMMITTEE</span>
+        <h2>🏛️ Mark Pork’s Congress Hearing</h2>
+        <p>Sip water like a mammal, blink vertically on beat, and answer 20 absurd Senator questions before Suspicion hits 100%!</p>
+      </div>
+      <div id="congressArena" class="glass-card comedy-arena"></div>
+    </section>
+
+    <!-- Pillar 6: Live Tech Keynote Simulator -->
+    <section id="keynoteSection" class="section reveal">
+      <div class="section-head center">
+        <span class="section-kicker">CUPERTINO-ISH AMPHITHEATER</span>
+        <h2>🎤 Live Tech Keynote Simulator</h2>
+        <p>Put on your black turtleneck, chain buzzword combos to max Crowd Hype, and recover from catastrophic live demo crashes.</p>
+      </div>
+      <div id="keynoteArena" class="glass-card comedy-arena"></div>
+    </section>
+
+    <!-- Pillar 6: 3:14 AM Friday Deploy CYOA -->
+    <section id="storySection" class="section reveal">
+      <div class="section-head center">
+        <span class="section-kicker">BRANCHING COMEDY ADVENTURE</span>
+        <h2>🕒 Survive the 3:14 AM Friday Deploy</h2>
+        <p>An interactive choose-your-own-disaster story. Unique endings discovered: <strong id="storyEndingsCount">0/15</strong></p>
+      </div>
+      <div id="storyArena" class="glass-card comedy-arena"></div>
+    </section>
+
     <!-- Scroll-Depth Zone: The Forbidden Server Basement (1,800m) -->
     <section id="deepVault" class="section reveal">
       <div class="section-head center">
@@ -1199,7 +1437,7 @@
 
   <!-- MINI-GAME HUD: Protect the Website from Greg! -->
   <div id="gameHud" class="game-hud" hidden>
-    <div class="gh-title">⚔️ DEFEND GOONOS™</div>
+    <div class="gh-title">⚔️ DEFEND GOONOS™ <button id="battleGuideBtn" class="gh-guide-btn" title="Battle Guide & Controls">?</button></div>
     <div id="gregFormTitle" class="gh-form">Wave 1: Mischievous Gremlin</div>
     <div id="gregPlanBadge" class="gh-plan">🧠 Plan: Assessing Target…</div>
     <div id="gregThreatCount" class="gh-threats">Minions: 0 • Illusions: 0 • Traps: 0</div>
@@ -1225,6 +1463,12 @@
       <span>Score: <strong id="gameScore">0</strong></span>
       <span>Wave: <strong id="gameWave">1</strong></span>
       <span>Combo: <strong id="gameCombo">x1</strong></span>
+    </div>
+    <div id="pbSkillsBar" class="pb-skills-bar" hidden>
+      <button id="pbSkillSlam" class="pb-skill-btn" title="Cosmic Spatula Slam — AoE damage to Greg & all minions">🔨<span>Slam</span></button>
+      <button id="pbSkillDome" class="pb-skill-btn" title="Brisket Shield Dome — Heal Site/Pork + Block 3 hits">🛡️<span>Dome</span></button>
+      <button id="pbSkillNova" class="pb-skill-btn" title="Series-Ω Nova — Huge blast + clear illusions & traps">💎<span>Nova</span></button>
+      <button id="pbTeamUpBtn" class="pb-skill-btn pb-teamup-btn" title="Buddy + Pork Boy Team-Up Ultimate">🤝<span>Team</span></button>
     </div>
     <div class="gh-btns">
       <button id="zapGregBtn" class="btn-primary">⚡ Zap</button>
@@ -1378,7 +1622,41 @@
           <!-- Hand -->
           <circle cx="152" cy="70" r="10" fill="#c084fc" stroke="#2e1065" stroke-width="2.5" />
         </g>
-      </svg>
+        <!-- Skin Overlay: Tuxedo CEO -->
+      <g class="pb-skin-tuxedo">
+        <path d="M54 74 L80 102 L106 74 L106 128 L54 128 Z" fill="#0f172a" stroke="#e2e8f0" stroke-width="2" />
+        <polygon points="74,78 86,78 80,98" fill="#f8fafc" />
+        <polygon points="72,77 80,82 88,77 80,87" fill="#ef4444" />
+        <rect x="64" y="4" width="32" height="18" rx="3" fill="#0f172a" stroke="#facc15" stroke-width="2" />
+        <rect x="52" y="20" width="56" height="5" rx="2" fill="#0f172a" stroke="#facc15" stroke-width="1.5" />
+      </g>
+      <!-- Skin Overlay: Samurai Brisket -->
+      <g class="pb-skin-samurai">
+        <path d="M40 34 Q80 6 120 34 L112 22 Q80 0 48 22 Z" fill="#991b1b" stroke="#facc15" stroke-width="2.5" />
+        <polygon points="74,10 80,0 86,10 80,22" fill="#facc15" />
+        <rect x="50" y="76" width="60" height="46" rx="10" fill="#7f1d1d" stroke="#facc15" stroke-width="2.5" />
+        <line x1="54" y1="92" x2="106" y2="92" stroke="#facc15" stroke-width="2.5" />
+        <line x1="54" y1="108" x2="106" y2="108" stroke="#facc15" stroke-width="2.5" />
+      </g>
+      <!-- Skin Overlay: Cyber-Mecha -->
+      <g class="pb-skin-mecha">
+        <rect x="46" y="70" width="68" height="60" rx="12" fill="#020617" stroke="#22d3ee" stroke-width="3" />
+        <circle cx="80" cy="98" r="14" fill="none" stroke="#a8ff35" stroke-width="3" />
+        <circle cx="80" cy="98" r="6" fill="#22d3ee" />
+        <rect x="48" y="28" width="64" height="22" rx="6" fill="rgba(2,6,23,0.9)" stroke="#a8ff35" stroke-width="2.5" />
+        <line x1="56" y1="39" x2="104" y2="39" stroke="#a8ff35" stroke-width="4" />
+      </g>
+      <!-- Skin Overlay: Space-Suit Pork -->
+      <g class="pb-skin-astro">
+        <circle cx="80" cy="48" r="40" fill="rgba(186,230,253,0.18)" stroke="#e2e8f0" stroke-width="3.5" />
+        <path d="M56 30 Q70 18 90 22" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="3" stroke-linecap="round" />
+        <rect x="52" y="74" width="56" height="54" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" />
+        <rect x="64" y="86" width="32" height="18" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+        <circle cx="72" cy="95" r="3" fill="#22c55e" />
+        <circle cx="80" cy="95" r="3" fill="#facc15" />
+        <circle cx="88" cy="95" r="3" fill="#ef4444" />
+      </g>
+    </svg>
     </span>
     <span class="greg-tag">BONK ME!</span>
   </button>
@@ -1465,6 +1743,40 @@
         <line x1="114" y1="26" x2="114" y2="40" stroke="#713f12" stroke-width="2" />
         <line x1="120" y1="26" x2="120" y2="40" stroke="#713f12" stroke-width="2" />
         <line x1="126" y1="26" x2="126" y2="40" stroke="#713f12" stroke-width="2" />
+      </g>
+      <!-- Skin Overlay: Tuxedo CEO -->
+      <g class="pb-skin-tuxedo">
+        <path d="M54 74 L80 102 L106 74 L106 128 L54 128 Z" fill="#0f172a" stroke="#e2e8f0" stroke-width="2" />
+        <polygon points="74,78 86,78 80,98" fill="#f8fafc" />
+        <polygon points="72,77 80,82 88,77 80,87" fill="#ef4444" />
+        <rect x="64" y="4" width="32" height="18" rx="3" fill="#0f172a" stroke="#facc15" stroke-width="2" />
+        <rect x="52" y="20" width="56" height="5" rx="2" fill="#0f172a" stroke="#facc15" stroke-width="1.5" />
+      </g>
+      <!-- Skin Overlay: Samurai Brisket -->
+      <g class="pb-skin-samurai">
+        <path d="M40 34 Q80 6 120 34 L112 22 Q80 0 48 22 Z" fill="#991b1b" stroke="#facc15" stroke-width="2.5" />
+        <polygon points="74,10 80,0 86,10 80,22" fill="#facc15" />
+        <rect x="50" y="76" width="60" height="46" rx="10" fill="#7f1d1d" stroke="#facc15" stroke-width="2.5" />
+        <line x1="54" y1="92" x2="106" y2="92" stroke="#facc15" stroke-width="2.5" />
+        <line x1="54" y1="108" x2="106" y2="108" stroke="#facc15" stroke-width="2.5" />
+      </g>
+      <!-- Skin Overlay: Cyber-Mecha -->
+      <g class="pb-skin-mecha">
+        <rect x="46" y="70" width="68" height="60" rx="12" fill="#020617" stroke="#22d3ee" stroke-width="3" />
+        <circle cx="80" cy="98" r="14" fill="none" stroke="#a8ff35" stroke-width="3" />
+        <circle cx="80" cy="98" r="6" fill="#22d3ee" />
+        <rect x="48" y="28" width="64" height="22" rx="6" fill="rgba(2,6,23,0.9)" stroke="#a8ff35" stroke-width="2.5" />
+        <line x1="56" y1="39" x2="104" y2="39" stroke="#a8ff35" stroke-width="4" />
+      </g>
+      <!-- Skin Overlay: Space-Suit Pork -->
+      <g class="pb-skin-astro">
+        <circle cx="80" cy="48" r="40" fill="rgba(186,230,253,0.18)" stroke="#e2e8f0" stroke-width="3.5" />
+        <path d="M56 30 Q70 18 90 22" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="3" stroke-linecap="round" />
+        <rect x="52" y="74" width="56" height="54" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="3" />
+        <rect x="64" y="86" width="32" height="18" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+        <circle cx="72" cy="95" r="3" fill="#22c55e" />
+        <circle cx="80" cy="95" r="3" fill="#facc15" />
+        <circle cx="88" cy="95" r="3" fill="#ef4444" />
       </g>
     </svg>
     <div id="pbCharStats" class="pb-char-stats">
@@ -1565,7 +1877,8 @@
       <button id="closeTrophyBtn" class="modal-close" aria-label="Close trophy room">✕</button>
       <span class="section-kicker">FOUNDER HALL OF FAME</span>
       <h2 id="trophyTitle">🏆 Billionaire Trophy Room</h2>
-      <p class="modal-copy">Progress auto-saves in your browser. Collect all 72 badges of questionable genius.</p>
+      <p class="modal-copy">Progress auto-saves in your browser. Collect all 100 badges of questionable genius.</p>
+      <div id="trophyFilterTabs" class="trophy-filter-tabs"></div>
       <div id="trophyList" class="trophy-grid"></div>
     </div>
   </div>
@@ -1603,8 +1916,18 @@
       <button class="os-icon" data-app="calc"><span>🧮</span><small>VC Calc</small></button>
       <button class="os-icon" data-app="piano"><span>🎹</span><small>Neon Synth</small></button>
       <button class="os-icon" data-app="settings"><span>⚙️</span><small>Settings</small></button>
+      <button class="os-icon" data-app="flappy"><span>🐦</span><small>FlappyPork.exe</small></button>
+      <button class="os-icon" data-app="bricks"><span>🧱</span><small>BrickBreaker.exe</small></button>
+      <button class="os-icon" data-app="invaders"><span>👾</span><small>SpaceVCs.exe</small></button>
+      <button class="os-icon" data-app="crypto"><span>📈</span><small>CryptoCasino.exe</small></button>
+      <button class="os-icon" data-app="mail"><span>📧</span><small>GoonMail.exe</small></button>
+      <button class="os-icon" data-app="chat"><span>💬</span><small>GoonChat.exe</small></button>
+      <button class="os-icon" data-app="pitchdeck"><span>🎬</span><small>PitchDeck.exe</small></button>
+      <button class="os-icon" data-app="osstore"><span>🛍️</span><small>OSStore.exe</small></button>
+      <button class="os-icon" data-app="worldhq"><span>🌍</span><small>WorldHQ.exe</small></button>
     </div>
     <div id="osWindows" class="os-windows"></div>
+    <div id="osWidgetLayer" class="os-widget-layer"></div>
     <div id="osBuddyLayer" class="os-buddy-layer"></div>
     <div id="osContextMenu" class="os-context-menu" hidden>
       <button data-ctx="terminal">💻 Open GoonTerm.exe</button>
@@ -1616,7 +1939,7 @@
     <div id="osStartMenu" class="os-start-menu" hidden>
       <div class="os-start-head">
         <span class="logo-mark">G</span>
-        <div><strong>GoonOS™ Desktop</strong><small>13 Apps &amp; Working .exe Binaries</small></div>
+        <div><strong>GoonOS™ Desktop</strong><small>26 Apps, Games &amp; Working .exe Binaries</small></div>
       </div>
       <div class="os-start-grid">
         <button class="os-start-app" data-app="tycoon">🏢 Tycoon.exe</button>
@@ -1636,6 +1959,15 @@
         <button class="os-start-app" data-app="calc">🧮 VC Calculator</button>
         <button class="os-start-app" data-app="piano">🎹 Neon Synth</button>
         <button class="os-start-app" data-app="settings">⚙️ Settings</button>
+        <button class="os-start-app" data-app="flappy">🐦 FlappyPork.exe</button>
+        <button class="os-start-app" data-app="bricks">🧱 BrickBreaker.exe</button>
+        <button class="os-start-app" data-app="invaders">👾 SpaceVCs.exe</button>
+        <button class="os-start-app" data-app="crypto">📈 CryptoCasino.exe</button>
+        <button class="os-start-app" data-app="mail">📧 GoonMail.exe</button>
+        <button class="os-start-app" data-app="chat">💬 GoonChat.exe</button>
+        <button class="os-start-app" data-app="pitchdeck">🎬 PitchDeck.exe</button>
+        <button class="os-start-app" data-app="osstore">🛍️ OSStore.exe</button>
+        <button class="os-start-app" data-app="worldhq">🌍 WorldHQ.exe</button>
       </div>
     </div>
     <div class="os-taskbar">
@@ -1681,9 +2013,57 @@
       <div class="sd-row"><span>$GOON Stock</span><strong id="sdStock">$421</strong></div>
       <div class="sd-row"><span>Tycoon</span><strong id="sdTycoon">+0 🪙/5s</strong></div>
       <div class="sd-row"><span>Pork Boy</span><strong id="sdPork">🔒 Locked</strong></div>
-      <div class="sd-row"><span>Trophies</span><strong id="sdTrophies">0/72</strong></div>
+      <div class="sd-row"><span>Trophies</span><strong id="sdTrophies">0/100</strong></div>
     </div>
   </aside>
+
+  <!-- Pillar 1 & 2 Floating Quick-Jump Rail, Alt Bosses, Cutscene & Modals -->
+  <nav id="quickNavRail" class="quick-nav-rail" aria-label="Quick Section Map"></nav>
+  <div id="altBossLayer" class="alt-boss-layer"></div>
+
+  <div id="bossCutscene" class="boss-cutscene" hidden>
+    <div class="cutscene-card">
+      <div id="cutsceneSvg" class="cutscene-svg"></div>
+      <div class="cutscene-text">
+        <span class="cutscene-kicker">⚠️ BOSS INCOMING</span>
+        <h2 id="cutsceneTitle">BRAD CHADLEY</h2>
+        <p id="cutsceneSub">The 10x Mega-VC Hydra enters the cap table!</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="cmdPaletteModal" class="modal-overlay" hidden>
+    <div class="modal-box glass-card cmd-modal-box" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="cmd-top-row">
+        <span class="cmd-ico">⌘</span>
+        <input id="cmdPaletteInput" type="text" placeholder="Jump to any section, open any GoonOS app, search shop or trophies..." autocomplete="off" />
+        <button id="closeCmdPaletteBtn" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div id="cmdPaletteList" class="cmd-list"></div>
+      <div class="cmd-foot">Tip: ↑↓ navigate • Enter run • Esc close • Ctrl+K toggle anywhere</div>
+    </div>
+  </div>
+
+  <div id="battleGuideModal" class="modal-overlay" hidden>
+    <div class="modal-box glass-card guide-modal-box" role="dialog" aria-modal="true" aria-label="Battle Guide">
+      <button id="closeBattleGuideBtn" class="modal-close" aria-label="Close battle guide">✕</button>
+      <span class="section-kicker">COMBAT MANUAL v200</span>
+      <h2>📖 Battle Guide &amp; Controls</h2>
+      <div id="battleGuideTabs" class="guide-tabs"></div>
+      <div id="battleGuideBody" class="guide-body"></div>
+    </div>
+  </div>
+
+  <div id="codexModal" class="modal-overlay" hidden>
+    <div class="modal-box glass-card codex-modal-box" role="dialog" aria-modal="true" aria-label="Boss & Minion Codex">
+      <button id="closeCodexBtn" class="modal-close" aria-label="Close codex">✕</button>
+      <span class="section-kicker">BESTIARY ARCHIVE</span>
+      <h2>📖 Boss &amp; Minion Codex</h2>
+      <p class="modal-copy">Animated SVG dossiers, HP, abilities, counters &amp; lifetime kill counts.</p>
+      <div id="codexTabs" class="codex-tabs"></div>
+      <div id="codexGrid" class="codex-grid"></div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -1703,5 +2083,13 @@
   <script src="desktop.js"></script>
   <script src="greg-ai.js"></script>
   <script src="os-tycoon.js"></script>
+  <script src="ui-clarity.js"></script>
+  <script src="boss-campaign.js"></script>
+  <script src="porkboy-pro.js"></script>
+  <script src="os-games.js"></script>
+  <script src="os-apps.js"></script>
+  <script src="tycoon-world.js"></script>
+  <script src="comedy-arcade.js"></script>
+  <script src="forge-quests.js"></script>
 </body>
 </html>

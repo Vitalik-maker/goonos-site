@@ -192,6 +192,7 @@
     vamp: { ico: "🧛", name: "Equity Vampire", hp: 55, cls: "mini-vamp", interval: 6400 },
     nullbot: { ico: "🚫", name: "Pork Nullifier", hp: 65, cls: "mini-nullbot", interval: 6200 }
   };
+  const CUSTOM_MINION_FNS = {};
 
   let gregBarrierCharges = 0;
   let gregMirrorUntil = 0;
@@ -425,6 +426,8 @@
         } else if (API.damageSite) {
           API.damageSite(4);
         }
+      } else if (CUSTOM_MINION_FNS[kind]) {
+        CUSTOM_MINION_FNS[kind]({ m, mx, my, pbActive, API, WALLET, activeMinions, damageMinionObj, spawnGregTrapElement, syncGregAuraClasses });
       }
     }, def.interval);
 
@@ -876,10 +879,11 @@
     updateThreatHud();
 
     if (step === "spawn_minion") {
-      const pool = ctx.wave >= 7 ? ["pyro", "sab", "frost", "bomber", "vamp", "nullbot"] : ["pyro", "sab", "frost", "bomber", "vamp"];
+      const customKinds = Object.keys(CUSTOM_MINION_FNS);
+      const pool = (ctx.wave >= 7 ? ["pyro", "sab", "frost", "bomber", "vamp", "nullbot"] : ["pyro", "sab", "frost", "bomber", "vamp"]).concat(customKinds);
       const kind = ctx.gregHp < ctx.gregMaxHp * 0.65 ? "heal" : pool[Math.floor(Math.random() * pool.length)];
       spawnMinion(kind);
-      API.setGregBubble(`ARISE, ${MINION_DEFS[kind].name.toUpperCase()}!`);
+      API.setGregBubble(`ARISE, ${(MINION_DEFS[kind]?.name || kind).toUpperCase()}!`);
       return { handled: true, siteDmg: 0 };
     }
     if (step === "spawn_nullifier") {
@@ -1071,6 +1075,15 @@
     }),
     spawnMinion,
     spawnIllusions,
-    spawnGregTrapElement
+    spawnGregTrapElement,
+    registerMinionType: (kind, def, svg, abilityFn) => {
+      if (!kind || !def) return;
+      MINION_DEFS[kind] = def;
+      if (svg) MINION_SVGS[kind] = svg;
+      if (typeof abilityFn === "function") CUSTOM_MINION_FNS[kind] = abilityFn;
+    },
+    getMinionDefs: () => ({ ...MINION_DEFS }),
+    getMinionSvgs: () => ({ ...MINION_SVGS }),
+    getAllMinionKinds: () => Object.keys(MINION_DEFS)
   };
 })();

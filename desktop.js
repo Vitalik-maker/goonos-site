@@ -629,6 +629,7 @@
   // ==========================================
   let termMineCd = 0;
   let termSudoCd = 0;
+  const EXTRA_TERM_CMDS = {};
   const RUN_ALIASES = {
     terminal: "terminal", goonterm: "terminal", "goonterm.exe": "terminal", "goon_term.exe": "terminal",
     miner: "miner", coinminer: "miner", "coinminer.exe": "miner", "coin_miner.exe": "miner",
@@ -808,7 +809,9 @@
           return;
         }
         if (arg === "minion") {
-          const valid = ["pyro", "sab", "heal", "frost", "bomber", "vamp", "nullbot"];
+          const valid = window.GoonGregAI && window.GoonGregAI.getAllMinionKinds
+            ? window.GoonGregAI.getAllMinionKinds()
+            : ["pyro", "sab", "heal", "frost", "bomber", "vamp", "nullbot"];
           const req = valid.includes(parts[2]) ? parts[2] : valid[Math.floor(Math.random() * valid.length)];
           if (window.GoonGregAI) window.GoonGregAI.spawnMinion(req);
           print(`👾 Spawned '${req}' minion! (types: ${valid.join(", ")})`, "term-line-err");
@@ -821,6 +824,11 @@
         }
         if (arg === "stop") { if (API.stopGregGame) API.stopGregGame(); print("🛑 Greg dismissed.", "term-line-ok"); return; }
         print("Usage: greg status|spawn [n]|zap|heal|bait|clear|minion|trap|stop", "term-line-err");
+        return;
+      }
+
+      if (EXTRA_TERM_CMDS[cmd]) {
+        EXTRA_TERM_CMDS[cmd]({ args: parts.slice(1), raw: line, print, openApp, closeOS, API, WALLET });
         return;
       }
 
@@ -1428,6 +1436,10 @@
     addRunAlias: (alias, appId) => {
       RUN_ALIASES[alias.toLowerCase()] = appId;
     },
+    registerTerminalCommand: (name, fn) => {
+      if (name && typeof fn === "function") EXTRA_TERM_CMDS[name.toLowerCase()] = fn;
+    },
+    getAppMeta: () => ({ ...APP_META }),
     openOS,
     openApp,
     closeOS,

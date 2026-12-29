@@ -1,0 +1,549 @@
+/* ==========================================
+   GoonOS™ os-apps.css — Pillar 4b
+   CryptoCasino, GoonMail, GoonChat,
+   PitchDeck, OSStore & Desktop Widgets
+   ========================================== */
+
+/* ---- CryptoCasino.exe ---- */
+.cc-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #f8fafc;
+}
+
+.cc-news {
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgba(120, 53, 15, 0.38);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #fef08a;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.cc-lev-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+}
+
+.cc-lev-btns {
+  display: flex;
+  gap: 5px;
+}
+
+.cc-lev-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.85);
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.cc-lev-btn.active {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.22);
+  color: #facc15;
+}
+
+.cc-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cc-row {
+  display: grid;
+  grid-template-columns: 112px 1fr 84px 122px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cc-sym strong {
+  display: block;
+  font-size: 0.86rem;
+  color: #f8fafc;
+}
+
+.cc-sym small {
+  font-size: 0.68rem;
+  color: #94a3b8;
+}
+
+.cc-spark {
+  width: 100%;
+  height: 34px;
+  display: block;
+}
+
+.cc-price {
+  text-align: right;
+}
+
+.cc-price strong {
+  display: block;
+  font-size: 0.86rem;
+}
+
+.cc-price small {
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.cc-up { color: #4ade80; }
+.cc-dn { color: #fb7185; }
+
+.cc-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.cc-actions button {
+  flex: 1;
+  padding: 6px 4px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 0.71rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.cc-buy {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: rgba(74, 222, 128, 0.5) !important;
+  color: #86efac;
+}
+
+.cc-sell {
+  background: rgba(244, 63, 94, 0.2);
+  border-color: rgba(251, 113, 133, 0.5) !important;
+  color: #fda4af;
+}
+
+.cc-sell:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cc-port {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.8);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---- GoonMail.exe ---- */
+.gm-shell {
+  display: grid;
+  grid-template-columns: 205px 1fr;
+  gap: 10px;
+  min-height: 330px;
+  max-height: 410px;
+}
+
+.gm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.gm-item {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.75);
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.gm-item.active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+}
+
+.gm-item.handled {
+  opacity: 0.55;
+}
+
+.gm-item strong {
+  display: block;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gm-item small {
+  display: block;
+  font-size: 0.67rem;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gm-reader {
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.gm-reader h4 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: #f8fafc;
+}
+
+.gm-from {
+  font-size: 0.74rem;
+  color: #7dd3fc;
+  font-weight: 700;
+}
+
+.gm-body {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.gm-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.gm-actions button {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(2, 6, 23, 0.85);
+  color: #f8fafc;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gm-actions button.gm-reply { border-color: #a8ff35; color: #a8ff35; }
+.gm-actions button.gm-sec { border-color: #facc15; color: #facc15; }
+.gm-actions button.gm-del { border-color: #fb7185; color: #fda4af; }
+
+/* ---- GoonChat.exe ---- */
+.gc-shell {
+  display: grid;
+  grid-template-columns: 124px 1fr;
+  gap: 10px;
+  height: 340px;
+}
+
+.gc-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-right: 4px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gc-ch {
+  text-align: left;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gc-ch.active {
+  background: rgba(168, 255, 53, 0.16);
+  border-color: rgba(168, 255, 53, 0.45);
+  color: #a8ff35;
+}
+
+.gc-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gc-log {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gc-msg {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #e2e8f0;
+}
+
+.gc-msg strong {
+  color: #38bdf8;
+  margin-right: 5px;
+}
+
+.gc-msg.me strong { color: #a8ff35; }
+
+.gc-input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.gc-input {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 23, 42, 0.9);
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+.gc-send {
+  padding: 7px 14px;
+  border-radius: 9px;
+  border: none;
+  background: #a8ff35;
+  color: #020617;
+  font-weight: 900;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+/* ---- PitchDeck.exe ---- */
+.pd-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #f8fafc;
+}
+
+.pd-slides {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.pd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pd-field label {
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: #7dd3fc;
+  text-transform: uppercase;
+}
+
+.pd-field select {
+  background: rgba(2, 6, 23, 0.92);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 6px;
+  font-size: 0.76rem;
+}
+
+.pd-preview {
+  padding: 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0f172a, #1e1b4b);
+  border: 2px solid rgba(168, 255, 53, 0.45);
+  text-align: center;
+}
+
+.pd-preview h4 {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  color: #facc15;
+}
+
+.pd-preview p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+}
+
+.pd-result {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.82);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+  color: #fef08a;
+}
+
+/* ---- OSStore.exe & Desktop Widgets ---- */
+.oss-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.oss-sec-title {
+  font-size: 0.74rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #38bdf8;
+  margin: 0 0 6px;
+}
+
+.oss-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.oss-card {
+  padding: 10px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.74);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+}
+
+.oss-card strong {
+  font-size: 0.78rem;
+  color: #f8fafc;
+}
+
+.oss-card small {
+  font-size: 0.68rem;
+  color: #94a3b8;
+}
+
+.oss-btn {
+  margin-top: auto;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 255, 53, 0.45);
+  background: rgba(168, 255, 53, 0.14);
+  color: #a8ff35;
+  font-size: 0.72rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.oss-btn.active {
+  background: #a8ff35;
+  color: #020617;
+}
+
+/* Extra OS Wallpapers */
+.os-overlay.wp-cyber { background: radial-gradient(circle at 20% 20%, #0f766e, #020617 70%) !important; }
+.os-overlay.wp-brisket { background: radial-gradient(circle at 75% 25%, #9a3412, #1c1917 72%) !important; }
+.os-overlay.wp-vapor { background: linear-gradient(160deg, #4c1d95, #be185d 52%, #0f172a 95%) !important; }
+.os-overlay.wp-gold { background: radial-gradient(circle at 50% 20%, #854d0e, #09090b 75%) !important; }
+
+/* Desktop Widget Layer */
+.os-widget-layer {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.os-widget {
+  pointer-events: auto;
+  width: 196px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(7, 11, 22, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  backdrop-filter: blur(10px);
+  color: #e2e8f0;
+  font-size: 0.76rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.os-widget strong {
+  display: block;
+  color: #a8ff35;
+  margin-bottom: 4px;
+}
+
+.os-widget textarea {
+  width: 100%;
+  min-height: 58px;
+  resize: vertical;
+  background: rgba(254, 240, 138, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  border-radius: 8px;
+  color: #fef08a;
+  font-size: 0.73rem;
+  padding: 5px;
+}
+
+/* Click FX Particle */
+.fx-store-dot {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  font-size: 16px;
+  animation: fxDotRise 0.65s ease-out forwards;
+}
+
+@keyframes fxDotRise {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -130%) scale(0.4); }
+}
+
+@media (max-width: 640px) {
+  .cc-row { grid-template-columns: 90px 1fr 70px; }
+  .cc-actions { grid-column: 1 / -1; }
+  .gm-shell, .gc-shell { grid-template-columns: 1fr; }
+  .pd-slides { grid-template-columns: 1fr; }
+}

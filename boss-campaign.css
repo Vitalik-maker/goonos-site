@@ -1,0 +1,504 @@
+/* ==========================================
+   GoonOS™ boss-campaign.css — Pillar 2
+   Boss Cutscenes, Brad Chadley Hydra,
+   Sentient <div> Titan, 4 New Minions & Codex
+   ========================================== */
+
+.alt-boss-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 940;
+}
+
+/* Dramatic Boss Intro Cutscene Banner */
+.boss-cutscene {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: cutsceneFade 0.25s ease;
+}
+
+.boss-cutscene[hidden] {
+  display: none !important;
+}
+
+@keyframes cutsceneFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cutscene-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 36px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 27, 75, 0.96));
+  border: 2px solid #facc15;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), 0 0 60px rgba(250, 204, 21, 0.35);
+  max-width: 720px;
+  width: 96%;
+  animation: cutsceneSlam 0.42s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+@keyframes cutsceneSlam {
+  from { transform: scale(0.7) rotate(-3deg); opacity: 0; }
+  to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.cutscene-svg svg {
+  width: 150px;
+  height: 150px;
+  filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.45));
+}
+
+.cutscene-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  margin-bottom: 8px;
+}
+
+.cutscene-text h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+  background: linear-gradient(90deg, #facc15, #a8ff35, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cutscene-text p {
+  margin: 0;
+  color: #e2e8f0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Alternate Boss Floating Arena Card */
+.alt-boss-entity {
+  position: fixed;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px 10px;
+  border-radius: 20px;
+  background: rgba(10, 15, 29, 0.88);
+  border: 2px solid rgba(56, 189, 248, 0.7);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 28px rgba(56, 189, 248, 0.3);
+  cursor: pointer;
+  transition: left 0.9s cubic-bezier(0.34, 1.2, 0.64, 1), top 0.9s cubic-bezier(0.34, 1.2, 0.64, 1), transform 0.12s;
+  user-select: none;
+  z-index: 945;
+  min-width: 210px;
+}
+
+.alt-boss-entity.boss-brad {
+  border-color: #14b8a6;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.72), 0 0 32px rgba(20, 184, 166, 0.38);
+}
+
+.alt-boss-entity.boss-div {
+  border-color: #ec4899;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.72), 0 0 32px rgba(236, 72, 153, 0.42);
+}
+
+.alt-boss-entity.hit-flash {
+  transform: scale(0.93) rotate(-2deg);
+  filter: brightness(1.45);
+}
+
+.alt-boss-bubble {
+  max-width: 230px;
+  text-align: center;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.76rem;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.alt-boss-svg-wrap svg {
+  display: block;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+}
+
+.alt-boss-name {
+  font-size: 0.84rem;
+  font-weight: 900;
+  color: #f8fafc;
+  letter-spacing: 0.03em;
+}
+
+.alt-boss-hp-bar {
+  width: 100%;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.alt-boss-hp-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #facc15, #ef4444);
+  transition: width 0.2s ease;
+}
+
+.alt-boss-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.alt-boss-actions {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.alt-boss-actions button {
+  flex: 1;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 23, 42, 0.88);
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.alt-boss-actions button:hover {
+  border-color: #a8ff35;
+  color: #a8ff35;
+}
+
+/* Sentient <div> Weakpoint Nodes */
+.css-weakpoint {
+  position: fixed;
+  pointer-events: auto;
+  z-index: 950;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 2px solid #ec4899;
+  background: rgba(15, 23, 42, 0.94);
+  color: #f9a8d4;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(236, 72, 153, 0.55);
+  animation: weakpointPulse 1s ease-in-out infinite alternate;
+}
+
+.css-weakpoint:hover {
+  background: #ec4899;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+@keyframes weakpointPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+/* Mid-fight Boss Floating Trash-Talk Banner */
+.boss-trash-banner {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 960;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid #facc15;
+  color: #fef08a;
+  font-size: 0.85rem;
+  font-weight: 800;
+  pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  animation: trashPop 0.28s ease;
+}
+
+@keyframes trashPop {
+  from { opacity: 0; transform: translateX(-50%) translateY(-10px) scale(0.92); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+/* SVG Boss Animations */
+.hydra-head-l { animation: hydraSway 2.4s ease-in-out infinite; transform-origin: 45px 95px; }
+.hydra-head-c { animation: hydraSway 2.1s ease-in-out infinite reverse; transform-origin: 90px 90px; }
+.hydra-head-r { animation: hydraSway 2.6s ease-in-out infinite; transform-origin: 135px 95px; }
+
+@keyframes hydraSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+.div-glitch-cube { animation: divWobble 1.6s ease-in-out infinite; transform-origin: center; }
+
+@keyframes divWobble {
+  0%, 100% { transform: translate(0, 0) skewX(0deg); }
+  25% { transform: translate(-3px, 2px) skewX(-5deg); }
+  50% { transform: translate(4px, -2px) skewX(4deg); }
+  75% { transform: translate(-2px, -3px) skewX(-2deg); }
+}
+
+/* Card Skewed by <div> Titan */
+.div-uncentered {
+  transform: rotate(3.5deg) translateX(18px) !important;
+  outline: 2px dashed #ec4899;
+}
+
+/* New Minion Aura Classes */
+.greg-minion.mini-matcha { border-color: #4ade80 !important; }
+.greg-minion.mini-legal { border-color: #fbbf24 !important; }
+.greg-minion.mini-mimic { border-color: #a855f7 !important; }
+.greg-minion.mini-spider { border-color: #f43f5e !important; }
+
+.matcha-steam { animation: steamRise 1.8s ease-in-out infinite; }
+@keyframes steamRise {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  50% { transform: translateY(-6px); opacity: 0.4; }
+}
+
+.spider-leg-l { animation: spiderWiggle 0.6s ease-in-out infinite alternate; transform-origin: 34px 58px; }
+.spider-leg-r { animation: spiderWiggle 0.6s ease-in-out infinite alternate-reverse; transform-origin: 66px 58px; }
+@keyframes spiderWiggle {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
+}
+
+/* Bestiary Codex Modal */
+.codex-modal-box {
+  max-width: 980px;
+  width: 95%;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+.codex-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 0 0 18px;
+}
+
+.codex-tab {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.8);
+  color: #cbd5e1;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.codex-tab.active {
+  border-color: #a8ff35;
+  background: rgba(168, 255, 53, 0.18);
+  color: #a8ff35;
+}
+
+.codex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.codex-card {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  transition: transform 0.18s, border-color 0.2s;
+}
+
+.codex-card:hover {
+  transform: translateY(-2px);
+  border-color: #38bdf8;
+}
+
+.codex-card.codex-boss {
+  border-color: rgba(250, 204, 21, 0.4);
+  background: linear-gradient(155deg, rgba(30, 27, 75, 0.75), rgba(15, 23, 42, 0.85));
+}
+
+.codex-preview {
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: radial-gradient(circle at center, rgba(56, 189, 248, 0.14), rgba(2, 6, 23, 0.6));
+  overflow: hidden;
+}
+
+.codex-preview svg {
+  max-height: 98px;
+  width: auto;
+}
+
+.codex-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.codex-card-head strong {
+  color: #f8fafc;
+  font-size: 0.96rem;
+}
+
+.codex-hp {
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+.codex-lore {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.codex-meta {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.codex-meta span strong {
+  color: #7dd3fc;
+}
+
+.codex-kills {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #a8ff35;
+}
+
+.codex-spawn-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 255, 53, 0.45);
+  background: rgba(168, 255, 53, 0.14);
+  color: #a8ff35;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.codex-spawn-btn:hover {
+  background: #a8ff35;
+  color: #020617;
+}
+
+@media (max-width: 640px) {
+  .cutscene-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+  .alt-boss-entity {
+    min-width: 175px;
+    padding: 8px 10px;
+  }
+}
+
+/* Boss Gauntlet & Tactical Dossier Strip */
+.gauntlet-panel {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.35), rgba(15, 23, 42, 0.9));
+  border: 1.5px solid rgba(250, 204, 21, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gauntlet-panel strong {
+  display: block;
+  color: #facc15;
+  font-size: 0.94rem;
+}
+
+.gauntlet-panel small {
+  color: #cbd5e1;
+  font-size: 0.78rem;
+}
+
+.gauntlet-btn {
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #facc15, #f97316);
+  color: #020617;
+  font-weight: 900;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.gauntlet-btn:hover {
+  filter: brightness(1.1);
+}
+
+.gauntlet-log {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.76rem;
+  color: #94a3b8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.gauntlet-log strong {
+  color: #a8ff35;
+}

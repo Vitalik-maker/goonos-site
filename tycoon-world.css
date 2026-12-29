@@ -1,0 +1,229 @@
+/* ==========================================
+   GoonOS™ tycoon-world.css — Pillar 5
+   WorldHQ.exe: Interactive SVG World/Space Map,
+   C-Suite Executives & Rival Hostile Takeovers
+   ========================================== */
+
+.whq-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #f8fafc;
+}
+
+.whq-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.whq-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.whq-tab {
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.82);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.whq-tab.active {
+  border-color: #a8ff35;
+  background: rgba(168, 255, 53, 0.18);
+  color: #a8ff35;
+}
+
+.whq-rate-pill {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #a8ff35;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(168, 255, 53, 0.12);
+  border: 1px solid rgba(168, 255, 53, 0.35);
+}
+
+/* Interactive SVG World & Space Map */
+.whq-map-wrap {
+  border-radius: 14px;
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  background: radial-gradient(circle at 75% 22%, rgba(124, 58, 237, 0.28), rgba(2, 6, 23, 0.95) 68%);
+  overflow: hidden;
+  padding: 6px;
+}
+
+.whq-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.whq-node {
+  cursor: pointer;
+  transition: transform 0.18s;
+}
+
+.whq-node:hover circle {
+  stroke-width: 4;
+  filter: brightness(1.3);
+}
+
+.whq-hq-grid,
+.whq-exec-grid,
+.whq-rival-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.whq-card {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.whq-card:hover {
+  border-color: #38bdf8;
+  transform: translateY(-2px);
+}
+
+.whq-card.owned {
+  border-color: rgba(168, 255, 53, 0.5);
+  background: linear-gradient(145deg, rgba(20, 83, 45, 0.32), rgba(15, 23, 42, 0.8));
+}
+
+.whq-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.whq-card-head strong {
+  font-size: 0.86rem;
+  color: #f8fafc;
+}
+
+.whq-lvl {
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+}
+
+.whq-desc {
+  margin: 0;
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  line-height: 1.38;
+}
+
+.whq-buff {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #facc15;
+}
+
+.whq-btn {
+  margin-top: auto;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(168, 255, 53, 0.48);
+  background: rgba(168, 255, 53, 0.16);
+  color: #a8ff35;
+  font-size: 0.75rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.whq-btn:hover:not(:disabled) {
+  background: #a8ff35;
+  color: #020617;
+}
+
+.whq-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  border-color: rgba(148, 163, 184, 0.35);
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.whq-btn-attack {
+  border-color: rgba(244, 63, 94, 0.6);
+  background: rgba(244, 63, 94, 0.18);
+  color: #fda4af;
+}
+
+.whq-btn-attack:hover:not(:disabled) {
+  background: #f43f5e;
+  color: #fff;
+}
+
+/* Hostile Takeover Mini-Battle Modal Strip */
+.whq-battle {
+  padding: 14px;
+  border-radius: 14px;
+  border: 2px solid #f43f5e;
+  background: linear-gradient(145deg, rgba(69, 10, 10, 0.72), rgba(15, 23, 42, 0.92));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.whq-battle-bar {
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.whq-battle-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #facc15, #f43f5e);
+  transition: width 0.18s;
+}
+
+.whq-battle-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.whq-battle-actions button {
+  flex: 1;
+  min-width: 110px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid #facc15;
+  background: rgba(15, 23, 42, 0.9);
+  color: #fef08a;
+  font-weight: 800;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.whq-battle-actions button:hover {
+  background: #facc15;
+  color: #020617;
+}
