@@ -78,7 +78,7 @@
       </nav>
       <div class="header-cta">
         <button id="openOsBtn" class="btn-pivot">🖥️ GoonOS</button>
-        <button id="trophyBtn" class="icon-btn trophy-pill" title="Billionaire Achievements">🏆 <span id="trophyCount">0/60</span></button>
+        <button id="trophyBtn" class="icon-btn trophy-pill" title="Billionaire Achievements">🏆 <span id="trophyCount">0/62</span></button>
         <button id="resetChaosBtn" class="icon-btn" title="Restore Dark Mode & Fix All Chaos">🌙</button>
         <button id="chillModeBtn" class="icon-btn" title="Pause/Resume Auto-Chaos">🤪</button>
         <button id="soundToggle" class="icon-btn" title="Toggle comedy sound effects">🔊</button>
@@ -156,6 +156,8 @@
           <button id="crashBtn" class="btn-danger btn-lg dnp-pulse">🚨 DO NOT PRESS</button>
           <span class="dnp-arrow dnp-arrow-r" aria-hidden="true">👈👈</span>
         </span>
+        <button id="respawnGregBtn" class="btn-respawn-greg btn-lg" hidden>⚔️ RESPAWN GREG</button>
+        <button id="respawnWave6Btn" class="btn-respawn-w6" hidden>👑 Wave 6+ Raid</button>
       </div>
       <div class="dnp-bait-strip">
         <span class="bait-arrow">☝️</span>
@@ -299,6 +301,7 @@
         <div class="arcade-os-links">
           <button id="launchDinoBtn" class="btn-secondary">🦖 Play Chrome Dino</button>
           <button id="launchSnakeBtn" class="btn-secondary">🐍 Play Pork Snake</button>
+          <button id="launchTermBtn" class="btn-secondary">💻 GoonTerm.exe</button>
           <button id="launchDesktopBtn" class="btn-primary">🖥️ Open GoonOS Desktop</button>
         </div>
       </div>
@@ -1426,7 +1429,7 @@
       <button id="closeTrophyBtn" class="modal-close" aria-label="Close trophy room">✕</button>
       <span class="section-kicker">FOUNDER HALL OF FAME</span>
       <h2 id="trophyTitle">🏆 Billionaire Trophy Room</h2>
-      <p class="modal-copy">Progress auto-saves in your browser. Collect all 60 badges of questionable genius.</p>
+      <p class="modal-copy">Progress auto-saves in your browser. Collect all 62 badges of questionable genius.</p>
       <div id="trophyList" class="trophy-grid"></div>
     </div>
   </div>
@@ -1447,34 +1450,55 @@
   <div id="osOverlay" class="os-overlay wp-aurora" hidden role="dialog" aria-modal="true" aria-label="GoonOS Desktop">
     <div class="os-wallpaper"></div>
     <div class="os-icons" id="osIcons">
+      <button class="os-icon" data-app="terminal"><span>💻</span><small>GoonTerm.exe</small></button>
+      <button class="os-icon" data-app="radar"><span>📡</span><small>GregRadar.exe</small></button>
+      <button class="os-icon" data-app="miner"><span>⚡</span><small>CoinMiner.exe</small></button>
+      <button class="os-icon" data-app="taskmgr"><span>📊</span><small>TaskMgr.exe</small></button>
+      <button class="os-icon" data-app="ramexe"><span>💾</span><small>DownloadRAM.exe</small></button>
+      <button class="os-icon" data-app="paint"><span>🎨</span><small>PixelPaint.exe</small></button>
       <button class="os-icon" data-app="dino"><span>🦖</span><small>Chrome Dino</small></button>
       <button class="os-icon" data-app="snake"><span>🐍</span><small>Pork Snake</small></button>
+      <button class="os-icon" data-app="files"><span>📁</span><small>Secret Files</small></button>
       <button class="os-icon" data-app="notepad"><span>📝</span><small>Manifesto.txt</small></button>
       <button class="os-icon" data-app="calc"><span>🧮</span><small>VC Calc</small></button>
-      <button class="os-icon" data-app="files"><span>📁</span><small>Secret Files</small></button>
       <button class="os-icon" data-app="piano"><span>🎹</span><small>Neon Synth</small></button>
       <button class="os-icon" data-app="settings"><span>⚙️</span><small>Settings</small></button>
     </div>
     <div id="osWindows" class="os-windows"></div>
+    <div id="osContextMenu" class="os-context-menu" hidden>
+      <button data-ctx="terminal">💻 Open GoonTerm.exe</button>
+      <button data-ctx="repair">🛠️ Repair Website</button>
+      <button data-ctx="wallpaper">🎨 Cycle Wallpaper</button>
+      <button data-ctx="cascade">🪟 Cascade Windows</button>
+      <button data-ctx="exit">✕ Exit GoonOS</button>
+    </div>
     <div id="osStartMenu" class="os-start-menu" hidden>
       <div class="os-start-head">
         <span class="logo-mark">G</span>
-        <div><strong>GoonOS™ Desktop</strong><small>Zero real drivers installed</small></div>
+        <div><strong>GoonOS™ Desktop</strong><small>13 Apps &amp; Working .exe Binaries</small></div>
       </div>
       <div class="os-start-grid">
+        <button class="os-start-app" data-app="terminal">💻 GoonTerm.exe</button>
+        <button class="os-start-app" data-app="radar">📡 GregRadar.exe</button>
+        <button class="os-start-app" data-app="miner">⚡ CoinMiner.exe</button>
+        <button class="os-start-app" data-app="taskmgr">📊 TaskMgr.exe</button>
+        <button class="os-start-app" data-app="ramexe">💾 DownloadRAM.exe</button>
+        <button class="os-start-app" data-app="paint">🎨 PixelPaint.exe</button>
         <button class="os-start-app" data-app="dino">🦖 Chrome Dino</button>
         <button class="os-start-app" data-app="snake">🐍 Pork Snake</button>
+        <button class="os-start-app" data-app="files">📁 Secret Files</button>
         <button class="os-start-app" data-app="notepad">📝 Manifesto.txt</button>
         <button class="os-start-app" data-app="calc">🧮 VC Calculator</button>
-        <button class="os-start-app" data-app="files">📁 Secret Files</button>
         <button class="os-start-app" data-app="piano">🎹 Neon Synth</button>
         <button class="os-start-app" data-app="settings">⚙️ Settings</button>
       </div>
     </div>
     <div class="os-taskbar">
       <button id="osStartBtn" class="os-start-btn">⊞ Start</button>
+      <button id="osQuickTermBtn" class="os-quick-btn" title="Open GoonTerm.exe">💻</button>
       <div id="osTaskTabs" class="os-task-tabs"></div>
       <div class="os-tray">
+        <span id="osGregStatus" class="os-greg-pill">🟢 Calm</span>
         <span id="osWalletMini" class="os-wallet-mini">🪙 100 • 🥩 10</span>
         <span id="osClock" class="os-clock">12:00</span>
         <button id="osExitBtn" class="os-exit-btn">✕ Exit OS</button>

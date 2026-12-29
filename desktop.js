@@ -18,11 +18,17 @@
   if (!overlay || !windowsEl || !API) return;
 
   const APP_META = {
+    terminal: { title: "💻 GoonTerm.exe", w: 500 },
+    radar: { title: "📡 GregRadar.exe", w: 360 },
+    miner: { title: "⚡ CoinMiner.exe", w: 350 },
+    taskmgr: { title: "📊 TaskMgr.exe", w: 390 },
+    ramexe: { title: "💾 DownloadRAM.exe", w: 360 },
+    paint: { title: "🎨 PixelPaint.exe", w: 340 },
     dino: { title: "🦖 Chrome Dino (No Wi-Fi Edition)", w: 556 },
     snake: { title: "🐍 Pork Snake (Brisket Edition)", w: 400 },
     notepad: { title: "📝 Manifesto.txt", w: 380 },
     calc: { title: "🧮 VC Valuation Calculator", w: 300 },
-    files: { title: "📁 Secret Files Explorer", w: 430 },
+    files: { title: "📁 Secret Files Explorer", w: 460 },
     piano: { title: "🎹 Neon Synth Piano", w: 430 },
     settings: { title: "⚙️ GoonOS Settings", w: 360 }
   };
@@ -32,8 +38,11 @@
   let activeWallpaper = "wp-aurora";
   const openWindows = new Map(); // appId -> { win, tab, cleanup }
   let activeGameKey = null;
+  const gregStatusEl = document.getElementById("osGregStatus");
+  const ctxMenu = document.getElementById("osContextMenu");
+  const WALLPAPERS = ["wp-aurora", "wp-matrix", "wp-hawaii", "wp-bliss98"];
 
-  // Live clock + wallet tray updater
+  // Live clock + wallet + Greg tray updater
   function updateTray() {
     const now = new Date();
     if (clockEl) {
@@ -42,6 +51,11 @@
     if (walletMiniEl && WALLET && WALLET.get) {
       const w = WALLET.get();
       walletMiniEl.textContent = `🪙 ${Math.floor(w.coins)} • 🥩 ${Math.floor(w.brisket)}`;
+    }
+    if (gregStatusEl) {
+      const active = API.isGameActive && API.isGameActive();
+      gregStatusEl.classList.toggle("active", !!active);
+      gregStatusEl.textContent = active ? `🔴 Greg W${API.getGameWave()}` : "🟢 Calm";
     }
   }
   setInterval(updateTray, 1000);
@@ -536,7 +550,7 @@
   }
 
   // ==========================================
-  // APP 5: SECRET FILES EXPLORER
+  // APP 5: SECRET FILES EXPLORER (Runnable .exes!)
   // ==========================================
   function mountFiles(body) {
     let coinsClaimed = localStorage.getItem("goonos_free_coins_exe") === "1";
@@ -545,6 +559,11 @@
       { id: "greg", icon: "😈", name: "greg_weakness.md", text: "# Greg Vulnerability Report\n- Weak to 203°F Brisket Bait\n- Hates cyan Forcefield Shield\n- Panics when Pork Boy parries his thrown cards" },
       { id: "kevin", icon: "📄", name: "kevin_apology.txt", text: "Dear Team,\nI am sorry for putting CSS inside the office microwave and typing 'y' on line 1.\n— Intern Kevin" },
       { id: "exe", icon: "🪙", name: "free_coins.exe", text: "Executing totally legitimate VC grant binary…" },
+      { id: "ram", icon: "💾", name: "download_ram.exe", runApp: "ramexe" },
+      { id: "miner", icon: "⚡", name: "coin_miner.exe", runApp: "miner" },
+      { id: "radar", icon: "📡", name: "greg_radar.exe", runApp: "radar" },
+      { id: "term", icon: "💻", name: "goon_term.exe", runApp: "terminal" },
+      { id: "repair", icon: "🛠️", name: "repair_site.exe", action: "repair" },
       { id: "math", icon: "📊", name: "valuation_math.xlsx", text: "Revenue: $0.00\nAI Buzzwords: 14\nVibe Multiplier: 42,069x\nFinal Valuation: $1.2 Trillion (Probably)" },
       { id: "blink", icon: "👁️", name: "blink_schedule.cfg", text: "mode=VERTICAL_HUMAN\ninterval_ms=4200\nsunscreen_spf=9999\nhydration_check=ON" }
     ];
@@ -552,7 +571,7 @@
       <div class="explorer-grid">
         ${files.map((f) => `<button class="explorer-file" data-fid="${f.id}"><span>${f.icon}</span><small>${f.name}</small></button>`).join("")}
       </div>
-      <div class="explorer-preview">Select a file above to inspect its classified contents.</div>
+      <div class="explorer-preview">Select a file above to read or execute it! (.exe binaries actually run!)</div>
     `;
     const preview = body.querySelector(".explorer-preview");
     body.querySelectorAll(".explorer-file").forEach((btn) => {
@@ -561,6 +580,16 @@
         btn.classList.add("active");
         const f = files.find((x) => x.id === btn.dataset.fid);
         if (!f) return;
+        if (f.runApp) {
+          openApp(f.runApp);
+          preview.textContent = `▶ Launched ${f.name}!`;
+          return;
+        }
+        if (f.action === "repair") {
+          const rebuilt = repairEntireSite();
+          preview.textContent = `✅ repair_site.exe completed! Restored fires/ice/chaos & rebuilt ${rebuilt} shattered card(s).`;
+          return;
+        }
         if (f.id === "exe") {
           if (!coinsClaimed) {
             coinsClaimed = true;
@@ -573,12 +602,587 @@
             API.playSound("duck");
             preview.textContent = "ℹ️ Already executed! The CFO locked the vault after your first +30 🪙.";
           }
+          window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "exe_launched", app: "free_coins" } }));
           return;
         }
         API.playSound("duck");
         preview.textContent = f.text;
       });
     });
+  }
+
+  function repairEntireSite() {
+    API.repairAllDamage();
+    const rebuilt = API.rebuildAllShattered ? API.rebuildAllShattered() : 0;
+    if (API.healSite) API.healSite(40);
+    if (window.GoonGregAI && window.GoonGregAI.clearAllIllusions) window.GoonGregAI.clearAllIllusions();
+    document.body.classList.remove("tilt-mode", "drunk-mode", "upside-down", "mirror-mode", "blur-mode", "shrink-mode");
+    document.querySelectorAll(".glitch-card").forEach((el) => el.classList.remove("glitch-card"));
+    API.playSound("chaching");
+    API.launchConfetti(35);
+    API.showToast(`🛠️ Site repaired! (+40 HP, ${rebuilt} card(s) rebuilt)`);
+    return rebuilt;
+  }
+
+  // ==========================================
+  // APP 8: GOONTERM.EXE (Interactive Terminal)
+  // ==========================================
+  let termMineCd = 0;
+  let termSudoCd = 0;
+  const RUN_ALIASES = {
+    terminal: "terminal", goonterm: "terminal", "goonterm.exe": "terminal", "goon_term.exe": "terminal",
+    miner: "miner", coinminer: "miner", "coinminer.exe": "miner", "coin_miner.exe": "miner",
+    radar: "radar", gregradar: "radar", "gregradar.exe": "radar", "greg_radar.exe": "radar",
+    taskmgr: "taskmgr", "taskmgr.exe": "taskmgr",
+    ramexe: "ramexe", ram: "ramexe", "ram.exe": "ramexe", "downloadram.exe": "ramexe", "download_ram.exe": "ramexe",
+    paint: "paint", pixelpaint: "paint", "paint.exe": "paint", "pixelpaint.exe": "paint",
+    dino: "dino", snake: "snake", files: "files", notepad: "notepad", calc: "calc", piano: "piano", settings: "settings"
+  };
+
+  function mountTerminal(body) {
+    window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "exe_launched", app: "terminal" } }));
+    const quick = ["help", "status", "repair", "greg zap", "greg status", "mine", "porkboy", "run ram.exe"];
+    body.innerHTML = `
+      <div class="term-output"></div>
+      <div class="term-input-row">
+        <span class="term-prompt">root@goonos:~$</span>
+        <input class="term-input" type="text" placeholder="Type a command (try: help, repair, greg status)" autocomplete="off" />
+      </div>
+      <div class="term-chips">
+        ${quick.map((q) => `<button data-cmd="${q}">${q}</button>`).join("")}
+      </div>
+    `;
+    const out = body.querySelector(".term-output");
+    const inp = body.querySelector(".term-input");
+    const hist = [];
+    let hIdx = -1;
+
+    function print(text, cls = "") {
+      const div = document.createElement("div");
+      if (cls) div.className = cls;
+      div.textContent = text;
+      out.appendChild(div);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    print("GoonTerm.exe v99.4 — Zero Real Kernel Detected.", "term-line-sys");
+    print("Type 'help' for commands affecting Greg, repairs, wallet & apps.", "term-line-sys");
+
+    function execCmd(raw) {
+      const line = (raw || "").trim();
+      if (!line) return;
+      hist.push(line);
+      hIdx = hist.length;
+      print(`> ${line}`);
+      window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "term_cmd", cmd: line } }));
+
+      const parts = line.toLowerCase().split(/\s+/);
+      const cmd = parts[0];
+      const arg = parts[1] || "";
+
+      if (cmd === "clear") { out.innerHTML = ""; return; }
+      if (cmd === "exit") { closeOS(); return; }
+
+      if (cmd === "help") {
+        print("COMMANDS:\n  help                    Show command list\n  status                  Full live site & boss report\n  repair                  Fix all damage, fires & shattered cards\n  greg status             Greg HP, wave, plan & threats\n  greg spawn [n]          Respawn Greg (unlocked after DNP!)\n  greg zap | bonk         Orbital zap Greg (-45 HP)\n  greg heal               Heal Greg (+30 HP)\n  greg bait | calm        Distract Greg 4s (10 Brisket)\n  greg clear              Wipe illusions & disarm all traps\n  greg minion | trap      Force spawn Pyro Imp or Trap\n  greg stop               Dismiss Greg\n  porkboy                 Summon Pork Boy or show status\n  stock pump | dump       Move $GOON +$120 / -$100\n  wallet                  Show 4 currencies\n  mine                    Quick mine +15 GoonCoins (10s cd)\n  theme dark|light|hacker|matrix\n  run <app.exe>           Launch app (miner, radar, taskmgr, ram.exe, paint, dino, snake)\n  sudo make-me-billionaire +$50B valuation (15s cd)\n  clear | exit", "term-line-ok");
+        return;
+      }
+
+      if (cmd === "status") {
+        const w = WALLET ? WALLET.get() : { coins: 0, brisket: 0, equity: 0, shards: 0 };
+        const shp = API.getSiteHp ? API.getSiteHp() : { hp: 100, max: 100 };
+        const stk = API.getStockPrice ? Math.round(API.getStockPrice()) : 0;
+        const lv = window.GoonPorkBoy && window.GoonPorkBoy.getLevel ? window.GoonPorkBoy.getLevel() : 1;
+        const sum = window.GoonGregAI ? window.GoonGregAI.getThreatSummary() : { plan: "Dormant", minions: 0, illusions: 0, traps: 0 };
+        print(`Site HP: ${Math.round(shp.hp)}/${shp.max} | $GOON: $${stk} | Pork Boy: Lv.${lv}\nWallet: ${Math.floor(w.coins)}🪙 ${Math.floor(w.brisket)}🥩 ${Math.floor(w.equity)}💎 ${Math.floor(w.shards)}🔥\nGreg: ${API.isGameActive() ? `ACTIVE Wave ${API.getGameWave()} — Plan: ${sum.plan}` : "Offline"} (M:${sum.minions} I:${sum.illusions} T:${sum.traps})`, "term-line-sys");
+        return;
+      }
+
+      if (cmd === "repair") {
+        const n = repairEntireSite();
+        print(`✅ Repaired DOM, healed +40 Site HP, cleared illusions & rebuilt ${n} shattered card(s).`, "term-line-ok");
+        return;
+      }
+
+      if (cmd === "wallet") {
+        const w = WALLET ? WALLET.get() : { coins: 0, brisket: 0, equity: 0, shards: 0 };
+        print(`🪙 Coins: ${Math.floor(w.coins)} | 🥩 Brisket: ${Math.floor(w.brisket)} | 💎 Equity: ${Math.floor(w.equity)} | 🔥 Shards: ${Math.floor(w.shards)}`, "term-line-ok");
+        return;
+      }
+
+      if (cmd === "mine") {
+        const now = Date.now();
+        if (now < termMineCd) { print(`⏳ Cooldown ${Math.ceil((termMineCd - now) / 1000)}s.`, "term-line-err"); return; }
+        termMineCd = now + 10000;
+        if (WALLET) WALLET.add("coins", 15);
+        API.playSound("chaching");
+        print("⛏️ Block mined! Deposited +15 🪙 GoonCoins.", "term-line-ok");
+        return;
+      }
+
+      if (cmd === "sudo" && line.toLowerCase().includes("billionaire")) {
+        const now = Date.now();
+        if (now < termSudoCd) { print(`⏳ SEC watching! Wait ${Math.ceil((termSudoCd - now) / 1000)}s.`, "term-line-err"); return; }
+        termSudoCd = now + 15000;
+        API.updateValuation(50);
+        API.launchConfetti(60);
+        API.playSound("win");
+        print("💎 SUDO ACCEPTED: +$50B imaginary valuation!", "term-line-ok");
+        return;
+      }
+
+      if (cmd === "stock") {
+        if (arg === "pump") { API.pushStock(120, "💻 GoonTerm pumped $GOON!"); print("📈 $GOON pumped +$120!", "term-line-ok"); }
+        else if (arg === "dump") { API.pushStock(-100, "💻 GoonTerm dumped $GOON!"); print("📉 $GOON dumped -$100!", "term-line-err"); }
+        else print("Usage: stock pump | stock dump", "term-line-err");
+        return;
+      }
+
+      if (cmd === "theme") {
+        document.body.classList.remove("light-mode", "matrix-mode");
+        if (arg === "dark") { document.getElementById("resetChaosBtn")?.click(); print("🌙 Dark Mode restored.", "term-line-ok"); }
+        else if (arg === "light") { document.body.classList.add("light-mode"); print("☀️ Light Mode ON.", "term-line-ok"); }
+        else if (arg === "hacker" || arg === "matrix") { document.body.classList.add("matrix-mode"); print("🕶️ Matrix Hacker Mode ON.", "term-line-ok"); }
+        else print("Usage: theme dark | light | hacker | matrix", "term-line-err");
+        return;
+      }
+
+      if (cmd === "run") {
+        const target = RUN_ALIASES[arg];
+        if (!target) { print(`Unknown app '${arg}'. Try: miner, radar, taskmgr, ram.exe, paint, dino, snake`, "term-line-err"); return; }
+        openApp(target);
+        print(`▶ Launched ${APP_META[target].title}`, "term-line-ok");
+        return;
+      }
+
+      if (cmd === "porkboy") {
+        const btn = document.getElementById("callPorkBoyBtn");
+        if (btn && !btn.hidden && API.isGameActive()) {
+          btn.click();
+          print("🦸 Deployed Pork Boy!", "term-line-ok");
+        } else {
+          print("Ask Mark Pork AI to 'Summon Pork Boy' first (or start a Greg battle).", "term-line-sys");
+        }
+        return;
+      }
+
+      if (cmd === "greg") {
+        if (arg === "status") {
+          const sum = window.GoonGregAI ? window.GoonGregAI.getThreatSummary() : { plan: "Dormant", minions: 0, illusions: 0, traps: 0 };
+          const ghp = API.getGregHp ? API.getGregHp() : { hp: 0, max: 100 };
+          print(API.isGameActive()
+            ? `Greg Wave ${API.getGameWave()} | HP: ${Math.round(ghp.hp)}/${ghp.max} | Plan: ${sum.plan} | Minions: ${sum.minions} | Illusions: ${sum.illusions} | Traps: ${sum.traps}`
+            : `Greg is offline. Respawn unlocked: ${API.isGregUnlocked && API.isGregUnlocked() ? "YES" : "NO (press DO NOT PRESS once)"}`, "term-line-sys");
+          return;
+        }
+        if (arg === "spawn") {
+          if (!API.isGregUnlocked || !API.isGregUnlocked()) {
+            print("🔒 Locked! Complete the DO NOT PRESS gauntlet once first.", "term-line-err");
+            return;
+          }
+          const w = Number(parts[2]);
+          closeOS();
+          API.rebuildAllShattered();
+          API.startGregGame(false, Number.isFinite(w) && w >= 1 ? Math.floor(w) : null);
+          return;
+        }
+        if (!API.isGameActive()) {
+          print("Greg isn't active right now. Try 'greg spawn' (after unlocking).", "term-line-err");
+          return;
+        }
+        if (arg === "zap" || arg === "bonk") { API.hitGreg(45, "💻 SUDO ZAP!", "#38bdf8"); API.playSound("laser"); print("⚡ Zapped Greg for 45 DMG!", "term-line-ok"); return; }
+        if (arg === "heal") { if (API.healGreg) API.healGreg(30, "TERM HEAL"); print("💚 Healed Greg +30 HP (why?!).", "term-line-err"); return; }
+        if (arg === "bait" || arg === "calm") {
+          if (!WALLET || !WALLET.spend("brisket", 10)) { print("Need 10 🥩 Brisket!", "term-line-err"); return; }
+          API.distractGreg(4000);
+          print("🥩 Greg distracted for 4 seconds!", "term-line-ok");
+          return;
+        }
+        if (arg === "clear") {
+          let i = 0; let t = 0;
+          if (window.GoonGregAI) {
+            i = window.GoonGregAI.clearAllIllusions();
+            while (window.GoonGregAI.disarmOneTrap()) t += 1;
+          }
+          print(`🧹 Cleared ${i} illusion(s) & disarmed ${t} trap(s)!`, "term-line-ok");
+          return;
+        }
+        if (arg === "minion") {
+          if (window.GoonGregAI) window.GoonGregAI.spawnMinion("pyro");
+          print("🔥 Spawned Pyro Imp minion!", "term-line-err");
+          return;
+        }
+        if (arg === "trap") {
+          if (window.GoonGregAI) window.GoonGregAI.spawnGregTrapElement();
+          print("🤡 Spawned a deceptive trap button!", "term-line-err");
+          return;
+        }
+        if (arg === "stop") { if (API.stopGregGame) API.stopGregGame(); print("🛑 Greg dismissed.", "term-line-ok"); return; }
+        print("Usage: greg status|spawn [n]|zap|heal|bait|clear|minion|trap|stop", "term-line-err");
+        return;
+      }
+
+      print(`Command not found: '${cmd}'. Type 'help'.`, "term-line-err");
+    }
+
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        execCmd(inp.value);
+        inp.value = "";
+      } else if (e.key === "ArrowUp" && hist.length) {
+        hIdx = Math.max(0, hIdx - 1);
+        inp.value = hist[hIdx];
+      } else if (e.key === "ArrowDown" && hist.length) {
+        hIdx = Math.min(hist.length, hIdx + 1);
+        inp.value = hist[hIdx] || "";
+      }
+    });
+    body.querySelectorAll(".term-chips button").forEach((b) => {
+      b.addEventListener("click", () => execCmd(b.dataset.cmd));
+    });
+    setTimeout(() => inp.focus(), 60);
+  }
+
+  // ==========================================
+  // APP 9: COINMINER.EXE
+  // ==========================================
+  function mountMiner(body) {
+    window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "exe_launched", app: "miner" } }));
+    let prog = 0;
+    let pending = 0;
+    let heat = 22;
+    let auto = false;
+
+    body.innerHTML = `
+      <div class="miner-box">
+        <div class="miner-stats">
+          <div><small>Pending</small><strong class="m-pend">0 🪙</strong></div>
+          <div><small>Hash</small><strong class="m-pct">0%</strong></div>
+          <div><small>Heat</small><strong class="m-temp">22°C</strong></div>
+        </div>
+        <div class="miner-bar"><div class="miner-fill" style="width:0%"></div></div>
+        <div class="miner-bar"><div class="miner-temp-fill" style="width:22%"></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <button class="btn-primary m-mine">⛏️ Mine Block</button>
+          <button class="btn-secondary m-auto">🤖 Auto: OFF</button>
+          <button class="btn-ghost m-cool">❄️ Cool Fan</button>
+          <button class="btn-primary m-cash">💸 Withdraw</button>
+        </div>
+      </div>
+    `;
+    const pendEl = body.querySelector(".m-pend");
+    const pctEl = body.querySelector(".m-pct");
+    const tempEl = body.querySelector(".m-temp");
+    const fill = body.querySelector(".miner-fill");
+    const tFill = body.querySelector(".miner-temp-fill");
+    const autoBtn = body.querySelector(".m-auto");
+
+    function render() {
+      pendEl.textContent = `${pending} 🪙`;
+      pctEl.textContent = `${prog}%`;
+      tempEl.textContent = `${Math.round(heat)}°C`;
+      fill.style.width = `${prog}%`;
+      tFill.style.width = `${Math.min(100, heat)}%`;
+    }
+
+    function mineStep(amt = 28) {
+      if (heat >= 95) { API.showToast("🔥 CoinMiner overheating! Hit ❄️ Cool Fan!"); return; }
+      prog += amt;
+      heat = Math.min(100, heat + 6);
+      if (prog >= 100) {
+        prog = 0;
+        pending += 8;
+        API.playSound("chaching");
+      }
+      render();
+    }
+
+    body.querySelector(".m-mine").addEventListener("click", () => mineStep(34));
+    body.querySelector(".m-cool").addEventListener("click", () => {
+      heat = Math.max(20, heat - 28);
+      API.playSound("duck");
+      render();
+    });
+    autoBtn.addEventListener("click", () => {
+      auto = !auto;
+      autoBtn.textContent = `🤖 Auto: ${auto ? "ON" : "OFF"}`;
+    });
+    body.querySelector(".m-cash").addEventListener("click", () => {
+      if (pending <= 0) return;
+      if (WALLET) WALLET.add("coins", pending);
+      API.launchConfetti(30);
+      API.playSound("win");
+      API.showToast(`💸 Withdrew +${pending} 🪙 from CoinMiner.exe!`);
+      pending = 0;
+      render();
+    });
+
+    const iv = setInterval(() => {
+      if (auto && heat < 90) mineStep(18);
+      else heat = Math.max(20, heat - 2.5);
+      render();
+    }, 650);
+
+    return () => clearInterval(iv);
+  }
+
+  // ==========================================
+  // APP 10: GREGRADAR.EXE (Live Sonar Canvas)
+  // ==========================================
+  function mountRadar(body) {
+    window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "exe_launched", app: "radar" } }));
+    body.innerHTML = `
+      <canvas class="radar-canvas" width="320" height="200"></canvas>
+      <div class="radar-actions">
+        <button class="btn-primary r-zap">⚡ Orbital Zap</button>
+        <button class="btn-secondary r-disarm">✂️ Disarm Traps</button>
+        <button class="btn-secondary r-clear">🧹 Clear Illusions</button>
+        <button class="btn-ghost r-repair">🛠️ Repair Site</button>
+        <button class="btn-danger r-respawn" style="flex:1 1 100%;">⚔️ Respawn Greg</button>
+      </div>
+    `;
+    const canvas = body.querySelector(".radar-canvas");
+    const ctx = canvas.getContext("2d");
+    let angle = 0;
+    let rafId = null;
+
+    function drawBlip(x, y, color, label) {
+      const bx = 30 + (x / Math.max(1, window.innerWidth)) * (canvas.width - 60);
+      const by = 24 + (y / Math.max(1, window.innerHeight)) * (canvas.height - 48);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(bx, by, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = "bold 9px monospace";
+      ctx.fillText(label, bx + 7, by + 3);
+    }
+
+    function loop() {
+      ctx.fillStyle = "rgba(2, 11, 6, 0.35)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      ctx.strokeStyle = "rgba(74, 222, 128, 0.25)";
+      ctx.lineWidth = 1;
+      [32, 64, 92].forEach((r) => {
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      });
+
+      angle += 0.045;
+      ctx.strokeStyle = "#4ade80";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(angle) * 95, cy + Math.sin(angle) * 95);
+      ctx.stroke();
+
+      if (API.isGameActive()) {
+        const gr = API.getGregRect();
+        drawBlip(gr.left + gr.width / 2, gr.top + gr.height / 2, "#ef4444", "GREG");
+      }
+      document.querySelectorAll(".greg-minion").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        drawBlip(r.left + r.width / 2, r.top + r.height / 2, "#f97316", "IMP");
+      });
+      document.querySelectorAll(".greg-illusion").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        drawBlip(r.left + r.width / 2, r.top + r.height / 2, "#c084fc", "FAKE");
+      });
+      document.querySelectorAll(".greg-trap-el").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        drawBlip(r.left + r.width / 2, r.top + r.height / 2, "#facc15", "TRAP");
+      });
+      if (window.GoonPorkBoy && window.GoonPorkBoy.isActive()) {
+        const pr = window.GoonPorkBoy.getRect();
+        drawBlip(pr.left + pr.width / 2, pr.top + pr.height / 2, "#38bdf8", "PORK");
+      }
+
+      rafId = requestAnimationFrame(loop);
+    }
+    loop();
+
+    body.querySelector(".r-zap").addEventListener("click", () => {
+      if (!API.isGameActive()) { API.showToast("No Greg signal detected."); return; }
+      API.hitGreg(35, "📡 RADAR ZAP!", "#4ade80");
+    });
+    body.querySelector(".r-disarm").addEventListener("click", () => {
+      let c = 0;
+      if (window.GoonGregAI) while (window.GoonGregAI.disarmOneTrap()) c += 1;
+      API.showToast(c ? `✂️ Disarmed ${c} trap(s)!` : "No active traps.");
+    });
+    body.querySelector(".r-clear").addEventListener("click", () => {
+      const c = window.GoonGregAI ? window.GoonGregAI.clearAllIllusions() : 0;
+      API.showToast(c ? `🧹 Wiped ${c} illusion(s)!` : "No illusions active.");
+    });
+    body.querySelector(".r-repair").addEventListener("click", repairEntireSite);
+    body.querySelector(".r-respawn").addEventListener("click", () => {
+      if (!API.isGregUnlocked || !API.isGregUnlocked()) {
+        API.showToast("🔒 Complete DO NOT PRESS once first to unlock Respawn Greg!");
+        return;
+      }
+      closeOS();
+      API.rebuildAllShattered();
+      API.startGregGame(false);
+    });
+
+    return () => cancelAnimationFrame(rafId);
+  }
+
+  // ==========================================
+  // APP 11: TASKMGR.EXE
+  // ==========================================
+  function mountTaskMgr(body) {
+    window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "exe_launched", app: "taskmgr" } }));
+    body.innerHTML = `<div class="tm-list"></div>`;
+    const list = body.querySelector(".tm-list");
+
+    function render() {
+      const rows = [];
+      if (API.isGameActive()) rows.push({ name: "greg_boss.exe", info: `Wave ${API.getGameWave()} • High CPU`, kill: () => API.stopGregGame && API.stopGregGame() });
+      const fires = document.querySelectorAll(".on-fire").length;
+      if (fires > 0) rows.push({ name: "burning_divs.sys", info: `${fires} card(s) on fire`, kill: repairEntireSite });
+      const traps = document.querySelectorAll(".greg-trap-el").length;
+      if (traps > 0) rows.push({ name: "greg_traps.svc", info: `${traps} deceptive button(s)`, kill: () => { if (window.GoonGregAI) while (window.GoonGregAI.disarmOneTrap()) {} } });
+      const popups = document.getElementById("prankLayer")?.children.length || 0;
+      if (popups > 0) rows.push({ name: "prank_popups.svc", info: `${popups} floating popup(s)`, kill: () => API.clearPopups() });
+      openWindows.forEach((_v, k) => {
+        if (k === "taskmgr") return;
+        rows.push({ name: `${k}.app`, info: "GoonOS Window", kill: () => closeApp(k) });
+      });
+      if (rows.length === 0) rows.push({ name: "idle_vibes.dll", info: "0% CPU • All calm", kill: null });
+
+      list.innerHTML = rows.map((r, i) => `
+        <div class="tm-row">
+          <div><strong>${r.name}</strong><small>${r.info}</small></div>
+          ${r.kill ? `<button class="tm-kill" data-i="${i}">End Task</button>` : `<span style="color:#4ade80;font-size:0.7rem;">OK</span>`}
+        </div>
+      `).join("");
+      list.querySelectorAll(".tm-kill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = rows[Number(btn.dataset.i)];
+          if (item && item.kill) { item.kill(); API.playSound("duck"); render(); }
+        });
+      });
+    }
+
+    render();
+    const iv = setInterval(render, 1200);
+    return () => clearInterval(iv);
+  }
+
+  // ==========================================
+  // APP 12: DOWNLOADRAM.EXE
+  // ==========================================
+  function mountRamExe(body) {
+    window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "exe_launched", app: "ramexe" } }));
+    body.innerHTML = `
+      <p style="margin:0;font-size:0.82rem;color:#cbd5e1;">Download <strong>128GB DDR9 Imaginary RAM</strong> straight into your browser vibes.</p>
+      <div class="ram-prog"><div class="ram-fill" style="width:0%"></div></div>
+      <div class="ram-log">&gt; Ready to download suspiciously fast memory…</div>
+      <button class="btn-primary full-btn ram-go" style="margin-top:8px;">💾 Install 128GB RAM</button>
+    `;
+    const fill = body.querySelector(".ram-fill");
+    const log = body.querySelector(".ram-log");
+    const go = body.querySelector(".ram-go");
+    const STEPS = [
+      "Contacting Mark Pork's RAM farm…",
+      "Bypassing physics & motherboard slots…",
+      "Sprinkling RGB lighting directly onto CSS…",
+      "Blaming Intern Kevin for checksum warning…",
+      "SUCCESS! 128GB Imaginary RAM installed!"
+    ];
+    let iv = null;
+
+    go.addEventListener("click", () => {
+      if (iv) return;
+      go.disabled = true;
+      let pct = 0;
+      let sIdx = 0;
+      log.textContent = "> Initializing installer…\n";
+      iv = setInterval(() => {
+        pct = Math.min(100, pct + 10);
+        fill.style.width = `${pct}%`;
+        if (pct % 20 === 0 && sIdx < STEPS.length) {
+          log.textContent += `> ${STEPS[sIdx++]}\n`;
+          log.scrollTop = log.scrollHeight;
+        }
+        if (pct >= 100) {
+          clearInterval(iv);
+          iv = null;
+          go.disabled = false;
+          go.textContent = "💾 Reinstall More Vibes";
+          const first = localStorage.getItem("goonos_ram_installed") !== "1";
+          if (first) {
+            try { localStorage.setItem("goonos_ram_installed", "1"); } catch { /* ignore */ }
+            if (WALLET) WALLET.add("coins", 35);
+            API.updateValuation(25);
+            API.showToast("💾 Installed! +35 🪙 GoonCoins & +$25B valuation!");
+          } else {
+            API.updateValuation(10);
+            API.showToast("💾 Downloaded extra vibes! (+$10B valuation)");
+          }
+          API.playSound("win");
+          API.launchConfetti(50);
+        }
+      }, 220);
+    });
+
+    return () => { if (iv) clearInterval(iv); };
+  }
+
+  // ==========================================
+  // APP 13: PIXELPAINT.EXE (16x16 NFT Studio)
+  // ==========================================
+  function mountPaint(body) {
+    window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "exe_launched", app: "paint" } }));
+    const COLORS = ["#a8ff35", "#38bdf8", "#c084fc", "#facc15", "#f97316", "#ef4444", "#ffffff", "#020617"];
+    let color = COLORS[0];
+    let painting = false;
+    let sharedOnce = false;
+
+    body.innerHTML = `
+      <div class="paint-palette">
+        ${COLORS.map((c, i) => `<button class="paint-swatch ${i === 0 ? "active" : ""}" data-c="${c}" style="background:${c}" title="${c === "#020617" ? "Eraser" : c}"></button>`).join("")}
+      </div>
+      <div class="paint-grid"></div>
+      <div style="display:flex;gap:6px;margin-top:8px;">
+        <button class="btn-ghost p-clear">🧹 Clear</button>
+        <button class="btn-primary p-share" style="flex:1;">📢 Share Art to Slack</button>
+      </div>
+    `;
+    const grid = body.querySelector(".paint-grid");
+    for (let i = 0; i < 256; i++) {
+      const cell = document.createElement("div");
+      cell.className = "paint-cell";
+      cell.addEventListener("mousedown", () => { painting = true; cell.style.background = color; });
+      cell.addEventListener("mouseenter", () => { if (painting) cell.style.background = color; });
+      grid.appendChild(cell);
+    }
+    const stopPaint = () => { painting = false; };
+    window.addEventListener("mouseup", stopPaint);
+
+    body.querySelectorAll(".paint-swatch").forEach((sw) => {
+      sw.addEventListener("click", () => {
+        body.querySelectorAll(".paint-swatch").forEach((s) => s.classList.remove("active"));
+        sw.classList.add("active");
+        color = sw.dataset.c;
+      });
+    });
+    body.querySelector(".p-clear").addEventListener("click", () => {
+      grid.querySelectorAll(".paint-cell").forEach((c) => { c.style.background = "#020617"; });
+    });
+    body.querySelector(".p-share").addEventListener("click", () => {
+      const painted = [...grid.querySelectorAll(".paint-cell")].filter((c) => c.style.background && c.style.background !== "rgb(2, 6, 23)").length;
+      if (API.addSlackMessage) {
+        API.addSlackMessage(window.GoonFounderName || "Founder", "🎨", "#a8ff35", `Just minted a ${painted}-pixel masterpiece in PixelPaint.exe! Asking $4.2M.`);
+      }
+      if (!sharedOnce && WALLET) { sharedOnce = true; WALLET.add("coins", 10); }
+      API.playSound("chaching");
+      API.showToast("🎨 Shared your pixel art to 3AM Slack!");
+    });
+
+    return () => window.removeEventListener("mouseup", stopPaint);
   }
 
   // ==========================================
@@ -678,6 +1282,12 @@
   }
 
   const MOUNTERS = {
+    terminal: mountTerminal,
+    radar: mountRadar,
+    miner: mountMiner,
+    taskmgr: mountTaskMgr,
+    ramexe: mountRamExe,
+    paint: mountPaint,
     dino: mountDino,
     snake: mountSnake,
     notepad: mountNotepad,
@@ -708,6 +1318,7 @@
         <span class="os-win-title">${meta.title}</span>
         <div class="os-win-controls">
           <button class="os-min" title="Minimize">_</button>
+          <button class="os-max" title="Maximize">□</button>
           <button class="os-close" title="Close">✕</button>
         </div>
       </div>
@@ -724,6 +1335,10 @@
       e.stopPropagation();
       win.classList.add("minimized");
       tab.classList.remove("active");
+    });
+    win.querySelector(".os-max").addEventListener("click", (e) => {
+      e.stopPropagation();
+      win.classList.toggle("maximized");
     });
     win.querySelector(".os-close").addEventListener("click", (e) => {
       e.stopPropagation();
@@ -751,14 +1366,49 @@
     if (!e.target.closest("#osStartMenu") && !e.target.closest("#osStartBtn")) {
       startMenu.hidden = true;
     }
+    if (ctxMenu && !e.target.closest("#osContextMenu")) {
+      ctxMenu.hidden = true;
+    }
+  });
+  overlay.addEventListener("contextmenu", (e) => {
+    if (e.target.closest(".os-win") || e.target.closest(".os-taskbar") || e.target.closest("#osStartMenu")) return;
+    e.preventDefault();
+    if (!ctxMenu) return;
+    ctxMenu.style.left = `${Math.min(e.clientX, window.innerWidth - 205)}px`;
+    ctxMenu.style.top = `${Math.min(e.clientY, window.innerHeight - 210)}px`;
+    ctxMenu.hidden = false;
+  });
+  ctxMenu?.querySelectorAll("button").forEach((b) => {
+    b.addEventListener("click", () => {
+      ctxMenu.hidden = true;
+      const act = b.dataset.ctx;
+      if (act === "terminal") openApp("terminal");
+      else if (act === "repair") repairEntireSite();
+      else if (act === "wallpaper") {
+        overlay.classList.remove(activeWallpaper);
+        activeWallpaper = WALLPAPERS[(WALLPAPERS.indexOf(activeWallpaper) + 1) % WALLPAPERS.length];
+        overlay.classList.add(activeWallpaper);
+        API.playSound("duck");
+      } else if (act === "cascade") {
+        let idx = 0;
+        openWindows.forEach((entry) => {
+          entry.win.classList.remove("maximized", "minimized");
+          entry.win.style.left = `${120 + idx * 28}px`;
+          entry.win.style.top = `${36 + idx * 28}px`;
+          idx += 1;
+        });
+      } else if (act === "exit") closeOS();
+    });
   });
   document.getElementById("osExitBtn").addEventListener("click", closeOS);
+  document.getElementById("osQuickTermBtn")?.addEventListener("click", () => openApp("terminal"));
 
   // Header & Arcade launch triggers
   document.getElementById("openOsBtn")?.addEventListener("click", () => openOS());
   document.getElementById("launchDesktopBtn")?.addEventListener("click", () => openOS());
   document.getElementById("launchDinoBtn")?.addEventListener("click", () => openOS("dino"));
   document.getElementById("launchSnakeBtn")?.addEventListener("click", () => openOS("snake"));
+  document.getElementById("launchTermBtn")?.addEventListener("click", () => openOS("terminal"));
 
   // Escape closes OS overlay
   document.addEventListener("keydown", (e) => {

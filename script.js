@@ -270,6 +270,17 @@ document.getElementById("crashBtn").addEventListener("click", () => {
   renderDnpStep();
 });
 
+const GREG_UNLOCK_KEY = "goonos_greg_unlocked";
+
+function syncRespawnButtons() {
+  const unlocked = localStorage.getItem(GREG_UNLOCK_KEY) === "1";
+  const rBtn = document.getElementById("respawnGregBtn");
+  const wBtn = document.getElementById("respawnWave6Btn");
+  if (rBtn) rBtn.hidden = !unlocked;
+  if (wBtn) wBtn.hidden = !unlocked;
+}
+syncRespawnButtons();
+
 dnpNextBtn.addEventListener("click", () => {
   if (dnpNextBtn.disabled) return;
   if (dnpStepIdx < DNP_STEPS.length - 1) {
@@ -282,10 +293,22 @@ dnpNextBtn.addEventListener("click", () => {
     document.body.classList.add("mega-shake");
     setTimeout(() => document.body.classList.remove("mega-shake"), 500);
     playSound("airhorn");
+    try { localStorage.setItem(GREG_UNLOCK_KEY, "1"); } catch { /* ignore */ }
+    syncRespawnButtons();
+    showToast("🔓 Instant RESPAWN GREG button unlocked at the top!");
     window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "dnp_unleashed" } }));
     const w6 = document.getElementById("dnpWave6Check");
     startGregGame(false, w6 && w6.checked ? 6 : null);
   }
+});
+
+document.getElementById("respawnGregBtn")?.addEventListener("click", () => {
+  rebuildAllShattered();
+  startGregGame(false);
+});
+document.getElementById("respawnWave6Btn")?.addEventListener("click", () => {
+  rebuildAllShattered();
+  startGregGame(false, 6);
 });
 
 function closeDnpModal() {
@@ -2845,6 +2868,8 @@ window.GoonAPI = {
   showToast,
   pushStock,
   startGregGame,
+  stopGregGame,
+  isGregUnlocked: () => localStorage.getItem(GREG_UNLOCK_KEY) === "1",
   hitGreg,
   healGreg: (amt, label = "HEALED!") => {
     if (!gameActive) return;

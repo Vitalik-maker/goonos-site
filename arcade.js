@@ -179,7 +179,9 @@
     { id: "trap_sapper", icon: "✂️", name: "Bomb Squad", desc: "Disarmed one of Greg's deceptive trap buttons." },
     { id: "pb_upgraded", icon: "⚡", name: "Hero Engineer", desc: "Unlocked your first cross-site Pork Boy upgrade." },
     { id: "pb_maxed", icon: "🌟", name: "Omega Pork Boy", desc: "Unlocked all 5 Pork Boy upgrades across the website." },
-    { id: "outsmarted_greg", icon: "🧠", name: "4D Chess Founder", desc: "Defeated Greg after countering his tactical plans." }
+    { id: "outsmarted_greg", icon: "🧠", name: "4D Chess Founder", desc: "Defeated Greg after countering his tactical plans." },
+    { id: "term_hacker", icon: "💻", name: "Root Access", desc: "Executed 3 commands in GoonTerm.exe." },
+    { id: "exe_runner", icon: "💾", name: "Double-Click Pro", desc: "Ran a working .exe app inside GoonOS." }
   ];
 
   const STORAGE_KEY = "goonos_trophies";
@@ -408,10 +410,16 @@
     else if (d.type === "pb_upgrade_unlocked") unlockTrophy("pb_upgraded");
     else if (d.type === "pb_maxed") unlockTrophy("pb_maxed");
     else if (d.type === "outsmarted_greg") unlockTrophy("outsmarted_greg");
+    else if (d.type === "term_cmd") {
+      termCmdCount += 1;
+      if (termCmdCount >= 3) unlockTrophy("term_hacker");
+    }
+    else if (d.type === "exe_launched") unlockTrophy("exe_runner");
   });
   let popupWrangledCount = 0;
   let synergyHits = 0;
   let illusionBustedCount = 0;
+  let termCmdCount = 0;
 
   window.GoonArcade = {
     unlockTrophy,
