@@ -1192,6 +1192,27 @@ function rebuildElement(el, slot) {
   showToast("🏗️ Element rebuilt good as new!");
 }
 
+function rebuildFirstShattered() {
+  const slot = document.querySelector(".rebuild-slot");
+  if (!slot) return false;
+  const next = slot.nextElementSibling;
+  if (next && next.hasAttribute("data-shattered")) {
+    rebuildElement(next, slot);
+    return true;
+  }
+  slot.remove();
+  return false;
+}
+
+function debugOneGlitch() {
+  const g = document.querySelector(".glitch-card");
+  if (!g) return false;
+  g.classList.remove("glitch-card");
+  const r = g.getBoundingClientRect();
+  if (r.width > 0) spawnExplosion(r.left + r.width / 2, Math.max(90, r.top + 30), 14, ["#38bdf8", "#a8ff35", "#ffffff"]);
+  return true;
+}
+
 function rebuildAllShattered() {
   let count = 0;
   document.querySelectorAll(".rebuild-slot").forEach((slot) => {
@@ -1501,6 +1522,128 @@ function meteorSabotageAttack() {
   window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "greg_sabotage", wave: gameWave } }));
 }
 
+function throwElementAtPorkBoy() {
+  const targets = getVisibleTargetCards();
+  const victim = targets[Math.floor(Math.random() * targets.length)];
+  const gr = gregChar.getBoundingClientRect();
+  const vr = victim
+    ? victim.getBoundingClientRect()
+    : { left: Math.max(40, gr.left), top: Math.max(100, gr.top), width: 180, height: 80 };
+
+  const pbActive = !!(window.GoonPorkBoy && window.GoonPorkBoy.isActive());
+  const dest = pbActive
+    ? window.GoonPorkBoy.getRect()
+    : { left: window.innerWidth / 2 - 40, top: window.innerHeight / 2 - 40, width: 80, height: 80 };
+
+  const sx = vr.left + Math.min(vr.width / 2, 120);
+  const sy = Math.max(90, Math.min(window.innerHeight - 100, vr.top + 30));
+  const dx = dest.left + dest.width / 2;
+  const dy = Math.max(90, Math.min(window.innerHeight - 90, dest.top + dest.height / 2));
+
+  gregBubble.textContent = pbActive ? "💥 CATCH THIS, PORK BOY!!" : "💥 YEETING A DIV!!";
+  gregChar.classList.add("windup");
+  playSound("boing");
+
+  if (victim) {
+    victim.classList.remove("hanging-left", "hanging-right", "fallen-element");
+    victim.classList.add("fallen-element");
+  }
+
+  const label = victim
+    ? (victim.querySelector("h2, h3, strong")?.textContent || "DOM Card").slice(0, 22)
+    : "<div> Card";
+  const proj = document.createElement("div");
+  proj.className = "thrown-card-fx";
+  proj.textContent = `📦 ${label}`;
+  proj.style.left = `${sx}px`;
+  proj.style.top = `${sy}px`;
+  proj.style.setProperty("--tx", `${dx - sx}px`);
+  proj.style.setProperty("--ty", `${dy - sy}px`);
+  document.body.appendChild(proj);
+
+  setTimeout(() => {
+    gregChar.classList.remove("windup");
+    gregChar.classList.add("smashing");
+    setTimeout(() => gregChar.classList.remove("smashing"), 260);
+    proj.remove();
+    if (!gameActive) return;
+
+    if (window.GoonPorkBoy && window.GoonPorkBoy.isActive() && window.GoonPorkBoy.tryParry(dx, dy)) {
+      window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "porkboy_parry" } }));
+      return;
+    }
+
+    spawnExplosion(dx, dy, 28, ["#facc15", "#f97316", "#ef4444", "#e2e8f0"]);
+    spawnShockwave(dx, dy, "#f97316");
+    spawnFloatPop(dx, dy - 18, "💥 THROWN CARD!", "#fb923c");
+    playSound("boom");
+    triggerQuake();
+  }, 480);
+}
+
+function blackHoleAttack() {
+  const targets = getVisibleTargetCards().slice(0, 3);
+  if (!targets.length) return;
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  gregBubble.textContent = "🕳️ SINGULARITY!!";
+  playSound("siren");
+  spawnShockwave(cx, cy, "#7e22ce");
+  spawnShockwave(cx, cy, "#c084fc");
+  spawnFloatPop(cx, Math.max(120, cy - 40), "🕳️ SINGULARITY!", "#c084fc");
+
+  targets.forEach((el) => {
+    el.classList.remove("blackhole-pull");
+    void el.offsetWidth;
+    el.classList.add("blackhole-pull");
+  });
+
+  setTimeout(() => {
+    targets.forEach((el) => {
+      el.classList.remove("blackhole-pull");
+      const r = el.getBoundingClientRect();
+      if (r.width > 0) {
+        spawnExplosion(r.left + r.width / 2, Math.max(90, r.top + 30), 16, ["#7e22ce", "#c084fc", "#f472b6", "#ffffff"]);
+      }
+    });
+    if (gameActive) {
+      playSound("boom");
+      triggerQuake();
+    }
+  }, 1500);
+}
+
+function stealAndSlamAttack() {
+  const targets = getVisibleTargetCards();
+  const victim = targets[Math.floor(Math.random() * targets.length)];
+  if (!victim) return;
+  const vr = victim.getBoundingClientRect();
+  gregChar.style.left = `${Math.max(30, Math.min(window.innerWidth - 170, vr.left + vr.width / 2 - 75))}px`;
+  gregChar.style.top = `${Math.max(85, Math.min(window.innerHeight - 220, vr.top - 105))}px`;
+  gregBubble.textContent = "🏋️ UP… AND SLAM!!";
+  gregChar.classList.add("windup");
+  victim.classList.remove("hanging-left", "hanging-right", "fallen-element", "card-lifted");
+  victim.classList.add("card-lifted");
+  playSound("boing");
+
+  setTimeout(() => {
+    gregChar.classList.remove("windup");
+    victim.classList.remove("card-lifted");
+    if (!gameActive) return;
+    gregChar.classList.add("smashing");
+    victim.classList.add("fallen-element");
+    const r = victim.getBoundingClientRect();
+    const ix = r.left + r.width / 2;
+    const iy = Math.max(110, Math.min(window.innerHeight - 90, r.top + 28));
+    spawnShockwave(ix, iy, "#facc15");
+    spawnExplosion(ix, iy, 22, ["#facc15", "#ffffff", "#f97316"]);
+    spawnFloatPop(ix, iy - 22, "💥 SLAMMED!", "#facc15");
+    playSound("boom");
+    triggerQuake();
+    setTimeout(() => gregChar.classList.remove("smashing"), 320);
+  }, 450);
+}
+
 function performGregAttack() {
   if (!gameActive) return;
   if (Date.now() < gregDistractedUntil) {
@@ -1511,8 +1654,9 @@ function performGregAttack() {
   const targets = getVisibleTargetCards();
   const victim = targets[Math.floor(Math.random() * targets.length)];
   const pool = ["fireball", "hammer", "shatter", "freeze", "vortex"];
-  if (gameWave >= 2) pool.push("lightning", "adswarm");
-  if (gameWave >= 3) pool.push("clones");
+  if (window.GoonPorkBoy && window.GoonPorkBoy.isActive()) pool.push("throw", "throw");
+  if (gameWave >= 2) pool.push("lightning", "adswarm", "stealslam");
+  if (gameWave >= 3) pool.push("clones", "blackhole");
   if (gameWave >= 4) pool.push("meteor");
   const attackType = pool[Math.floor(Math.random() * pool.length)];
 
@@ -1606,6 +1750,12 @@ function performGregAttack() {
     spawnShadowClones();
   } else if (attackType === "meteor") {
     meteorSabotageAttack();
+  } else if (attackType === "throw") {
+    throwElementAtPorkBoy();
+  } else if (attackType === "blackhole") {
+    blackHoleAttack();
+  } else if (attackType === "stealslam") {
+    stealAndSlamAttack();
   } else {
     gregBubble.textContent = GREG_QUOTES[Math.floor(Math.random() * GREG_QUOTES.length)];
   }
@@ -2600,7 +2750,9 @@ window.GoonAPI = {
   drawLightning,
   triggerQuake,
   shatterElement,
+  rebuildFirstShattered,
   rebuildAllShattered,
+  debugOneGlitch,
   repairAllDamage,
   setBonkDamage: (n) => { bonkDamage = n; },
   setValuationMultiplier: (m) => { valuationMultiplier = m; },

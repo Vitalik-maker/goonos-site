@@ -23,6 +23,7 @@
   let porkBoyCooldown = false;
   let autoRescueCooldown = false;
   let fundingCooldown = 0;
+  let strikeCounter = 0;
 
   const porkBoyStatus = document.getElementById("porkBoyStatus");
   const callPorkBoyBtn = document.getElementById("callPorkBoyBtn");
@@ -61,19 +62,113 @@
     if (API.isGameActive()) deployPorkBoy(permanentPorkBoy);
   }
 
+  function spawnBrisketDrop() {
+    if (!porkBoyChar || porkBoyChar.hidden) return;
+    const pr = porkBoyChar.getBoundingClientRect();
+    const drop = document.createElement("button");
+    drop.className = "pb-drop";
+    drop.textContent = "🥩";
+    drop.title = "Pork Boy Supply Drop: +12 Brisket & +25 GoonCoins!";
+    drop.style.left = `${Math.max(30, Math.min(window.innerWidth - 70, pr.left + 40))}px`;
+    drop.style.top = `${Math.max(90, Math.min(window.innerHeight - 90, pr.top + 60))}px`;
+    drop.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (WALLET) {
+        WALLET.add("brisket", 12);
+        WALLET.add("coins", 25);
+      }
+      API.playSound("chaching");
+      API.spawnFloatPop(e.clientX, e.clientY - 12, "+12 🥩 +25 🪙!", "#facc15");
+      drop.remove();
+    });
+    document.body.appendChild(drop);
+    setTimeout(() => drop.remove(), 5500);
+  }
+
   function porkBoyStrike() {
     if (!API.isGameActive()) {
       stopPorkBoy();
       return;
     }
+    strikeCounter += 1;
+
+    // Priority 1: Rebuild a shattered card!
+    const slot = document.querySelector(".rebuild-slot");
+    if (slot && API.rebuildFirstShattered) {
+      const sr = slot.getBoundingClientRect();
+      porkBoyChar.style.left = `${Math.max(24, Math.min(window.innerWidth - 150, sr.left + 20))}px`;
+      porkBoyChar.style.top = `${Math.max(90, Math.min(window.innerHeight - 190, sr.top - 40))}px`;
+      porkBoyBubble.textContent = "🏗️ REBUILT THAT FOR YOU!";
+      porkBoyChar.classList.add("striking");
+      setTimeout(() => {
+        if (API.rebuildFirstShattered()) {
+          API.spawnFloatPop(sr.left + 80, Math.max(100, sr.top), "🏗️ REBUILT!", "#facc15");
+          window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "porkboy_parry" } }));
+        }
+        porkBoyChar.classList.remove("striking");
+      }, 240);
+      return;
+    }
+
+    // Priority 2: Extinguish fire, thaw ice, or debug glitch!
+    const damagedEl = document.querySelector(".on-fire, .frozen-card, .glitch-card");
+    if (damagedEl) {
+      const dr = damagedEl.getBoundingClientRect();
+      porkBoyChar.style.left = `${Math.max(24, Math.min(window.innerWidth - 150, dr.left + 20))}px`;
+      porkBoyChar.style.top = `${Math.max(90, Math.min(window.innerHeight - 190, Math.max(95, dr.top - 30)))}px`;
+      porkBoyBubble.textContent = "💧 SAVING THE DOM!";
+      porkBoyChar.classList.add("striking");
+      setTimeout(() => {
+        if (!API.isGameActive()) return;
+        if (damagedEl.classList.contains("on-fire") && API.extinguishOneFire) API.extinguishOneFire();
+        else if (damagedEl.classList.contains("frozen-card") && API.thawAllFrozen) API.thawAllFrozen();
+        else if (damagedEl.classList.contains("glitch-card") && API.debugOneGlitch) API.debugOneGlitch();
+        if (API.healSite) API.healSite(10);
+        API.playSound("duck");
+        porkBoyChar.classList.remove("striking");
+      }, 240);
+      return;
+    }
+
     const gr = API.getGregRect();
     const px = Math.max(24, Math.min(window.innerWidth - 150, gr.left < window.innerWidth / 2 ? gr.left + 150 : gr.left - 130));
     const py = Math.max(90, Math.min(window.innerHeight - 190, gr.top));
     porkBoyChar.style.left = `${px}px`;
     porkBoyChar.style.top = `${py}px`;
-    porkBoyBubble.textContent = PB_QUOTES[Math.floor(Math.random() * PB_QUOTES.length)];
     porkBoyChar.classList.add("striking");
 
+    // Every 4th action: Ultimate Spatula Slash!
+    if (strikeCounter % 4 === 0) {
+      porkBoyBubble.textContent = "ULTIMATE BRISKET JUSTICE!!";
+      setTimeout(() => {
+        if (!API.isGameActive()) return;
+        const pr = porkBoyChar.getBoundingClientRect();
+        const cx = pr.left + pr.width / 2;
+        const cy = pr.top + pr.height / 2;
+        const gx = gr.left + gr.width / 2;
+        const gy = gr.top + gr.height / 2;
+        API.drawLightning(cx, cy, gx, gy, "#facc15");
+        API.drawLightning(cx - 18, cy + 12, gx + 14, gy - 10, "#fde047");
+        API.drawLightning(cx + 18, cy - 12, gx - 14, gy + 10, "#fb923c");
+        API.hitGreg(45, "⚔️ ULTIMATE!", "#facc15");
+        if (API.healSite) API.healSite(12);
+        setTimeout(() => porkBoyChar.classList.remove("striking"), 260);
+      }, 240);
+      return;
+    }
+
+    // Every 5th action: Brisket Supply Drop!
+    if (strikeCounter % 5 === 0) {
+      porkBoyBubble.textContent = "🥩 SUPPLY DROP INCOMING!";
+      setTimeout(() => {
+        spawnBrisketDrop();
+        porkBoyChar.classList.remove("striking");
+      }, 240);
+      return;
+    }
+
+    // Default: standard spatula strike
+    porkBoyBubble.textContent = PB_QUOTES[Math.floor(Math.random() * PB_QUOTES.length)];
     setTimeout(() => {
       if (!API.isGameActive()) return;
       const pr = porkBoyChar.getBoundingClientRect();
@@ -85,12 +180,27 @@
         "#facc15"
       );
       API.hitGreg(25, "PORK BOY!", "#facc15");
-      if (API.healSite) API.healSite(8);
-      if (API.extinguishOneFire) API.extinguishOneFire();
-      if (API.thawAllFrozen) API.thawAllFrozen();
+      if (API.healSite) API.healSite(6);
       setTimeout(() => porkBoyChar.classList.remove("striking"), 220);
     }, 240);
   }
+
+  window.GoonPorkBoy = {
+    isActive: () => porkBoyActive,
+    getRect: () => (porkBoyChar ? porkBoyChar.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 }),
+    tryParry: (x, y) => {
+      if (!porkBoyActive || !API.isGameActive()) return false;
+      if (Math.random() >= 0.65) return false;
+      const gr = API.getGregRect();
+      API.drawLightning(x, y, gr.left + gr.width / 2, gr.top + gr.height / 2, "#facc15");
+      API.spawnShockwave(x, y, "#facc15");
+      API.spawnFloatPop(x, y - 20, "🛡️ PARRIED!", "#facc15");
+      porkBoyBubble.textContent = "🛡️ PARRIED BACK!";
+      API.playSound("levelup");
+      API.hitGreg(30, "PARRIED!", "#facc15");
+      return true;
+    }
+  };
 
   function stopPorkBoy() {
     porkBoyActive = false;

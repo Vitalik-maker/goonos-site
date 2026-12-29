@@ -167,7 +167,11 @@
     { id: "nexus_master", icon: "🌐", name: "Nexus Architect", desc: "Triggered 10 cross-system chains." },
     { id: "datacenter_god", icon: "⚡", name: "Overclocked Datacenter", desc: "Turned all 6 Server Racks ON." },
     { id: "passive_tycoon", icon: "🔄", name: "Subscription Tycoon", desc: "Owned 5+ passive-income subs." },
-    { id: "lore_scholar", icon: "📚", name: "Etymology Scholar", desc: "Explored all 4 Eras & 5 Milestones." }
+    { id: "lore_scholar", icon: "📚", name: "Etymology Scholar", desc: "Explored all 4 Eras & 5 Milestones." },
+    { id: "os_boot", icon: "🖥️", name: "OS Power User", desc: "Booted into the GoonOS™ Desktop." },
+    { id: "dino_runner", icon: "🦖", name: "No-Wi-Fi Champion", desc: "Scored 300+ in Chrome Dino." },
+    { id: "snake_chef", icon: "🐍", name: "Brisket Serpent", desc: "Ate 8+ briskets in Pork Snake." },
+    { id: "parry_god", icon: "🛡️", name: "Spatula Parry!", desc: "Pork Boy deflected Greg's throw or rebuilt a card." }
   ];
 
   const STORAGE_KEY = "goonos_trophies";
@@ -381,6 +385,10 @@
     else if (d.type === "porkboy_unlocked") unlockTrophy("pork_boy_hero");
     else if (d.type === "shop_count_5") unlockTrophy("full_cart");
     else if (d.type === "passive_upgrade") unlockTrophy("passive_income");
+    else if (d.type === "porkboy_parry") unlockTrophy("parry_god");
+    else if (d.type === "os_booted") unlockTrophy("os_boot");
+    else if (d.type === "dino_300") unlockTrophy("dino_runner");
+    else if (d.type === "snake_8") unlockTrophy("snake_chef");
   });
   let popupWrangledCount = 0;
   let synergyHits = 0;
