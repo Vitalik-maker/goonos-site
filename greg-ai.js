@@ -42,12 +42,92 @@
   }
 
   // ==========================================
-  // 1. WAVE 6+ MINION ARMY
+  // 1. WAVE 6+ MINION ARMY (Custom SVG Characters!)
   // ==========================================
+  const MINION_SVGS = {
+    pyro: `<svg viewBox="0 0 100 106" width="86" height="92" aria-hidden="true">
+      <g class="imp-wing-l"><path d="M28 54 Q6 36 4 58 Q16 62 10 74 Q22 70 28 74 Z" fill="#7c2d12" stroke="#f97316" stroke-width="2"/></g>
+      <g class="imp-wing-r"><path d="M72 54 Q94 36 96 58 Q84 62 90 74 Q78 70 72 74 Z" fill="#7c2d12" stroke="#f97316" stroke-width="2"/></g>
+      <ellipse cx="50" cy="96" rx="22" ry="6" fill="rgba(0,0,0,0.4)"/>
+      <path d="M32 52 C32 42,68 42,68 52 L72 82 C72 89,28 89,28 82 Z" fill="#9a3412" stroke="#431407" stroke-width="2.5"/>
+      <text x="50" y="72" text-anchor="middle" fill="#fde047" font-size="11" font-weight="900" font-family="sans-serif">IMP</text>
+      <path d="M38 26 Q30 8 40 6 Q44 14 46 24 Z" fill="#facc15" stroke="#713f12" stroke-width="2"/>
+      <path d="M62 26 Q70 8 60 6 Q56 14 54 24 Z" fill="#facc15" stroke="#713f12" stroke-width="2"/>
+      <path d="M32 34 Q36 16 48 22 Q54 12 60 22 Q70 18 68 34 Z" fill="#f97316"/>
+      <circle cx="50" cy="38" r="19" fill="#ea580c" stroke="#431407" stroke-width="2.5"/>
+      <ellipse cx="42" cy="36" rx="5" ry="6" fill="#fef08a" stroke="#431407" stroke-width="1.5"/>
+      <ellipse cx="58" cy="36" rx="5" ry="6" fill="#fef08a" stroke="#431407" stroke-width="1.5"/>
+      <circle cx="43" cy="37" r="2.2" fill="#dc2626"/>
+      <circle cx="57" cy="37" r="2.2" fill="#dc2626"/>
+      <path d="M39 47 Q50 55 61 47 Q50 50 39 47 Z" fill="#431407"/>
+      <path d="M44 48 L46 52 L48 48 M52 48 L54 52 L56 48" fill="#fff"/>
+      <line x1="72" y1="68" x2="86" y2="30" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+      <circle class="mini-orb" cx="86" cy="24" r="9" fill="#f97316" stroke="#fef08a" stroke-width="2"/>
+    </svg>`,
+    sab: `<svg viewBox="0 0 100 106" width="86" height="92" aria-hidden="true">
+      <line x1="50" y1="18" x2="50" y2="8" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+      <circle class="bot-ant" cx="50" cy="7" r="5" fill="#ef4444" stroke="#fecaca" stroke-width="1.5"/>
+      <g class="bot-jet">
+        <polygon points="34,82 40,98 46,82" fill="#38bdf8"/>
+        <polygon points="54,82 60,98 66,82" fill="#38bdf8"/>
+      </g>
+      <g class="bot-arm-l">
+        <path d="M26 54 Q12 58 10 42" fill="none" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+        <path d="M4 38 L10 44 L16 38" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+      <g class="bot-arm-r">
+        <path d="M74 54 Q88 58 90 42" fill="none" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+        <path d="M84 38 L90 44 L96 38" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+      <rect x="24" y="24" width="52" height="58" rx="16" fill="#334155" stroke="#38bdf8" stroke-width="2.5"/>
+      <rect x="30" y="34" width="40" height="20" rx="8" fill="#020617" stroke="#7dd3fc" stroke-width="1.8"/>
+      <rect class="bot-eye" x="35" y="40" width="30" height="8" rx="4" fill="#38bdf8"/>
+      <circle cx="40" cy="66" r="4" fill="#facc15"/>
+      <circle cx="50" cy="66" r="4" fill="#a855f7"/>
+      <circle cx="60" cy="66" r="4" fill="#22c55e"/>
+    </svg>`,
+    heal: `<svg viewBox="0 0 100 106" width="86" height="92" aria-hidden="true">
+      <ellipse cx="50" cy="96" rx="22" ry="6" fill="rgba(0,0,0,0.4)"/>
+      <path d="M30 48 C30 34,70 34,70 48 L76 84 C76 91,24 91,24 84 Z" fill="#15803d" stroke="#052e16" stroke-width="2.5"/>
+      <rect x="46" y="60" width="8" height="20" rx="2" fill="#f8fafc"/>
+      <rect x="40" y="66" width="20" height="8" rx="2" fill="#f8fafc"/>
+      <path d="M28 40 Q50 8 72 40 Z" fill="#16a34a" stroke="#052e16" stroke-width="2.5"/>
+      <circle cx="50" cy="39" r="16" fill="#dcfce7" stroke="#14532d" stroke-width="2"/>
+      <ellipse cx="43" cy="39" rx="4" ry="5" fill="#22c55e"/>
+      <ellipse cx="57" cy="39" rx="4" ry="5" fill="#22c55e"/>
+      <circle cx="43" cy="38" r="1.6" fill="#fff"/>
+      <circle cx="57" cy="38" r="1.6" fill="#fff"/>
+      <path d="M44 48 Q50 52 56 48" fill="none" stroke="#14532d" stroke-width="2.2" stroke-linecap="round"/>
+      <g class="heal-staff">
+        <line x1="78" y1="84" x2="84" y2="28" stroke="#713f12" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="84,12 93,24 84,36 75,24" fill="#4ade80" stroke="#dcfce7" stroke-width="1.8"/>
+      </g>
+    </svg>`
+  };
+
+  function getIllusionSvg() {
+    const wave = API.getGameWave ? API.getGameWave() : 1;
+    const accent = wave >= 4 ? "#f472b6" : "#c084fc";
+    return `<svg viewBox="0 0 120 132" width="96" height="106" aria-hidden="true">
+      <path d="M32 62 C32 48,88 48,88 62 L92 106 Q78 96 68 108 Q60 96 50 108 Q38 96 28 106 Z" fill="rgba(126,34,206,0.58)" stroke="${accent}" stroke-width="2.5" stroke-dasharray="5 3"/>
+      <path d="M38 30 Q26 10 36 6 Q42 16 46 28 Z" fill="rgba(250,204,21,0.72)" stroke="${accent}" stroke-width="1.8"/>
+      <path d="M82 30 Q94 10 84 6 Q78 16 74 28 Z" fill="rgba(250,204,21,0.72)" stroke="${accent}" stroke-width="1.8"/>
+      <ellipse cx="60" cy="44" rx="26" ry="22" fill="rgba(147,51,234,0.62)" stroke="${accent}" stroke-width="2.5"/>
+      <ellipse cx="50" cy="42" rx="6" ry="7" fill="rgba(243,232,255,0.88)"/>
+      <ellipse cx="70" cy="42" rx="6" ry="7" fill="rgba(243,232,255,0.88)"/>
+      <circle cx="51" cy="43" r="2.8" fill="#7e22ce"/>
+      <circle cx="69" cy="43" r="2.8" fill="#7e22ce"/>
+      <path d="M46 56 Q60 66 74 56" fill="none" stroke="#f3e8ff" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="60" y="84" text-anchor="middle" fill="#e9d5ff" font-size="13" font-weight="900" font-family="sans-serif">?</text>
+      <rect x="92" y="18" width="6" height="48" rx="3" fill="rgba(192,132,252,0.7)"/>
+      <rect x="78" y="10" width="34" height="16" rx="4" fill="rgba(126,34,206,0.75)" stroke="${accent}" stroke-width="2"/>
+    </svg>`;
+  }
+
   const MINION_DEFS = {
-    pyro: { ico: "🔥", name: "Pyro Imp", hp: 40, cls: "mini-pyro", interval: 3600 },
-    sab: { ico: "🛠️", name: "Saboteur Bot", hp: 45, cls: "mini-sab", interval: 4200 },
-    heal: { ico: "💉", name: "Heal Gremlin", hp: 40, cls: "mini-heal", interval: 3800 }
+    pyro: { ico: "🔥", name: "Pyro Imp", hp: 40, cls: "mini-pyro", interval: 6200 },
+    sab: { ico: "🛠️", name: "Saboteur Bot", hp: 45, cls: "mini-sab", interval: 7200 },
+    heal: { ico: "💉", name: "Heal Gremlin", hp: 40, cls: "mini-heal", interval: 6500 }
   };
 
   function destroyMinion(m, defeated = true) {
@@ -83,7 +163,8 @@
   }
 
   function spawnMinion(kind = "pyro") {
-    if (!minionLayer || !API.isGameActive() || activeMinions.length >= 3) return null;
+    const maxM = API.getGameWave() >= 7 ? 3 : 2;
+    if (!minionLayer || !API.isGameActive() || activeMinions.length >= maxM) return null;
     const def = MINION_DEFS[kind] || MINION_DEFS.pyro;
     const el = document.createElement("button");
     el.className = `greg-minion ${def.cls}`;
@@ -92,7 +173,7 @@
     el.style.left = `${startX}px`;
     el.style.top = `${startY}px`;
     el.innerHTML = `
-      <span class="minion-ico">${def.ico}</span>
+      <span class="minion-svg-wrap">${MINION_SVGS[kind] || MINION_SVGS.pyro}</span>
       <span class="minion-name">${def.name}</span>
       <div class="minion-hp"><div class="minion-hp-fill" style="width:100%"></div></div>
     `;
@@ -116,10 +197,12 @@
       const ny = 100 + Math.random() * Math.max(120, window.innerHeight - 250);
       el.style.left = `${nx}px`;
       el.style.top = `${ny}px`;
-    }, 2900);
+    }, 4800);
 
     m.timer = setInterval(() => {
       if (m.dead || !API.isGameActive()) return;
+      el.classList.add("minion-acting");
+      setTimeout(() => el.classList.remove("minion-acting"), 450);
       const mr = el.getBoundingClientRect();
       const mx = mr.left + mr.width / 2;
       const my = mr.top + mr.height / 2;
@@ -145,7 +228,7 @@
         } else if (API.damageSite) {
           API.damageSite(2);
         }
-        if (Math.random() < 0.35 && activeTraps.length < 3) {
+        if (Math.random() < 0.35 && activeTraps.length < 2) {
           spawnGregTrapElement();
         }
       } else if (kind === "heal") {
@@ -186,7 +269,7 @@
 
   function spawnIllusions(count = 2) {
     if (!cloneLayer || !API.isGameActive()) return;
-    const toMake = Math.min(count, 3 - activeIllusions.length);
+    const toMake = Math.min(count, 2 - activeIllusions.length);
     if (toMake <= 0) return;
 
     const fakeLines = ["FIREBALL!!", "HAMMER TIME!", "CATCH ME!", "I'M REAL!", "BOO!!"];
@@ -197,7 +280,7 @@
       el.style.top = `${110 + Math.random() * Math.max(140, window.innerHeight - 280)}px`;
       el.innerHTML = `
         <span class="illu-bubble">${fakeLines[Math.floor(Math.random() * fakeLines.length)]}</span>
-        <span class="illu-sprite">${API.getGameWave() >= 4 ? "👹" : "😈"}</span>
+        <span class="illu-svg-wrap">${getIllusionSvg()}</span>
         <span class="illu-tag">BONK ME?</span>
       `;
       const ill = { el, dead: false, moveTimer: null, expireTimer: null };
@@ -209,7 +292,7 @@
       activeIllusions.push(ill);
       updateThreatHud();
 
-      // Harmless fake attack every 1.9s!
+      // Harmless fake attack every 3.6s (calmer cadence!)
       ill.moveTimer = setInterval(() => {
         if (ill.dead || !API.isGameActive()) return;
         el.style.left = `${50 + Math.random() * Math.max(140, window.innerWidth - 200)}px`;
@@ -245,9 +328,9 @@
           API.drawLightning(sx, sy, dx, dy, "#a855f7");
           API.spawnFloatPop(dx, dy - 14, "👻 ILLUSION ZAP (0 DMG)!", "#d8b4fe");
         }
-      }, 1900);
+      }, 3600);
 
-      ill.expireTimer = setTimeout(() => removeIllusion(ill, false), 8500);
+      ill.expireTimer = setTimeout(() => removeIllusion(ill, false), 10000);
     }
   }
 
@@ -336,7 +419,7 @@
   }
 
   function spawnGregTrapElement() {
-    if (!trapLayer || !API.isGameActive() || activeTraps.length >= 3) return null;
+    if (!trapLayer || !API.isGameActive() || activeTraps.length >= 2) return null;
     const tpl = TRAP_TEMPLATES[Math.floor(Math.random() * TRAP_TEMPLATES.length)];
     const el = document.createElement("div");
     el.className = "greg-trap-el";

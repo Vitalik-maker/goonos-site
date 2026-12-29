@@ -1812,7 +1812,7 @@ function performGregAttack() {
     gregBubble.textContent = GREG_QUOTES[Math.floor(Math.random() * GREG_QUOTES.length)];
   }
 
-  const dmgTaken = (4 + gameWave * 1.4) * (fireproofMode ? 0.5 : 1) * gregDamageBoost;
+  const dmgTaken = (3 + gameWave * 1.1) * (fireproofMode ? 0.5 : 1) * gregDamageBoost;
   gregDamageBoost = 1;
   siteHp = Math.max(0, siteHp - dmgTaken);
   updateGameHud();
@@ -1852,9 +1852,9 @@ function startGregGame(nextWave = false, forceWave = null) {
   if (window.GoonGregAI && window.GoonGregAI.onWaveStart) window.GoonGregAI.onWaveStart(gameWave);
 
   if (gregTimer) clearInterval(gregTimer);
-  const speed = Math.round(Math.max(1500, 2600 - gameWave * 180) * gregSlowFactor);
+  const speed = Math.round(Math.max(2700, 3900 - gameWave * 160) * gregSlowFactor);
   gregTimer = setInterval(performGregAttack, speed);
-  setTimeout(performGregAttack, 550);
+  setTimeout(performGregAttack, 1400);
 }
 
 function stopGregGame() {
@@ -2116,9 +2116,9 @@ setTimeout(() => {
   if (autoChaos && prankLayer.children.length < 2) spawnPrankPopup();
 }, 2600);
 
-// Dynamic 1-second overtime escalation ticker
+// Dynamic 1-second overtime escalation ticker (pauses during Greg boss battles!)
 setInterval(() => {
-  if (!autoChaos) return;
+  if (!autoChaos || gameActive) return;
   overtimeSeconds += 1;
   const tier = overtimeSeconds >= 135 ? 4 : overtimeSeconds >= 75 ? 3 : overtimeSeconds >= 30 ? 2 : 1;
 

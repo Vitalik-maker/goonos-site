@@ -88,7 +88,7 @@
     try { localStorage.setItem(PB_UPG_KEY, JSON.stringify([...pbUpgrades])); } catch { /* ignore */ }
     if (id === "arcade_boots" && porkBoyActive && porkBoyInterval) {
       clearInterval(porkBoyInterval);
-      porkBoyInterval = setInterval(porkBoyStrike, 1050);
+      porkBoyInterval = setInterval(porkBoyStrike, 1550);
     }
     renderPorkBoyUpgrades();
     API.playSound("win");
@@ -346,7 +346,7 @@
     porkBoyStrike();
 
     if (porkBoyInterval) clearInterval(porkBoyInterval);
-    porkBoyInterval = setInterval(porkBoyStrike, pbUpgrades.has("arcade_boots") ? 1050 : 1650);
+    porkBoyInterval = setInterval(porkBoyStrike, pbUpgrades.has("arcade_boots") ? 1550 : 2300);
 
     if (!stayForever) {
       setTimeout(() => {
