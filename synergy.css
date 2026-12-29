@@ -1,0 +1,228 @@
+/* ==========================================
+   GoonOS™ synergy.css — Scary Multi-Wave Greg
+   Evolution, Shadow Clones, Glitch Cards,
+   Boss Vignette & Live Market Chip
+   (ZERO transform/filter on body or html!)
+   ========================================== */
+
+/* Hide all horror SVG layers on Wave 1 */
+.g-horror-wings,
+.g-horror-horns2,
+.g-horror-crown,
+.g-horror-third-eye,
+.g-horror-cracks,
+.g-horror-spikes,
+.g-horror-fangs {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+/* Wave 2: Corrupted Greg */
+.greg-char.greg-w2 .g-horror-cracks,
+.greg-char.greg-w2 .g-horror-spikes,
+.greg-char.greg-w2 .g-horror-fangs {
+  opacity: 1;
+}
+.greg-char.greg-w2 .greg-svg-wrap {
+  filter: drop-shadow(0 0 14px rgba(249, 115, 22, 0.75));
+  transform: scale(1.04);
+}
+.greg-char.greg-w2 .greg-bubble {
+  background: #fb923c;
+  color: #05070c;
+}
+
+/* Wave 3: Demon CEO Greg */
+.greg-char.greg-w3 .g-horror-cracks,
+.greg-char.greg-w3 .g-horror-spikes,
+.greg-char.greg-w3 .g-horror-fangs,
+.greg-char.greg-w3 .g-horror-wings,
+.greg-char.greg-w3 .g-horror-horns2,
+.greg-char.greg-w3 .g-horror-third-eye {
+  opacity: 1;
+}
+.greg-char.greg-w3 .greg-svg-wrap {
+  filter: drop-shadow(0 0 18px #dc2626) drop-shadow(0 0 36px #7f1d1d);
+  transform: scale(1.08);
+}
+.greg-char.greg-w3 .greg-bubble {
+  background: #dc2626;
+  color: #fef08a;
+  border: 2px solid #facc15;
+}
+
+/* Wave 4: Cyber-Nightmare Greg */
+.greg-char.greg-w4 .g-horror-cracks,
+.greg-char.greg-w4 .g-horror-spikes,
+.greg-char.greg-w4 .g-horror-fangs,
+.greg-char.greg-w4 .g-horror-wings,
+.greg-char.greg-w4 .g-horror-horns2,
+.greg-char.greg-w4 .g-horror-third-eye {
+  opacity: 1;
+}
+.greg-char.greg-w4 .greg-svg-wrap {
+  filter: drop-shadow(0 0 22px #ef4444) drop-shadow(0 0 46px #9333ea);
+  animation: nightmareJitter 0.28s infinite alternate;
+  transform: scale(1.15);
+}
+.greg-char.greg-w4 .greg-bubble {
+  background: #450a0a;
+  color: #fde047;
+  border: 2px solid #ef4444;
+}
+
+/* Wave 5+: ELDRITCH SERIES-Ω GREG */
+.greg-char.greg-w5 .g-horror-cracks,
+.greg-char.greg-w5 .g-horror-spikes,
+.greg-char.greg-w5 .g-horror-fangs,
+.greg-char.greg-w5 .g-horror-wings,
+.greg-char.greg-w5 .g-horror-horns2,
+.greg-char.greg-w5 .g-horror-third-eye,
+.greg-char.greg-w5 .g-horror-crown {
+  opacity: 1;
+}
+.greg-char.greg-w5 .greg-svg-wrap {
+  filter: drop-shadow(0 0 28px #dc2626) drop-shadow(0 0 60px #000000) contrast(1.15);
+  animation: eldritchHover 0.22s infinite alternate;
+  transform: scale(1.24);
+}
+.greg-char.greg-w5 .greg-bubble {
+  background: #000000;
+  color: #ff4d4d;
+  border: 2px solid #ff4d4d;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.8);
+}
+
+@keyframes nightmareJitter {
+  0% { transform: scale(1.14) translate(-2px, 0); }
+  50% { transform: scale(1.16) translate(2px, -3px); }
+  100% { transform: scale(1.15) translate(0, 2px); }
+}
+
+@keyframes eldritchHover {
+  0% { transform: scale(1.22) translate(-3px, -2px) rotate(-2deg); }
+  50% { transform: scale(1.26) translate(3px, 2px) rotate(2deg); }
+  100% { transform: scale(1.24) translate(0, -3px) rotate(0deg); }
+}
+
+/* Non-blocking crimson horror edge vignette (Wave 3+) */
+.boss-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 635;
+  box-shadow: inset 0 0 110px rgba(185, 28, 28, 0.55);
+  animation: vignettePulse 1.4s ease-in-out infinite alternate;
+}
+
+.boss-vignette.intense {
+  box-shadow: inset 0 0 175px rgba(220, 38, 38, 0.8);
+}
+
+.boss-vignette[hidden] {
+  display: none;
+}
+
+@keyframes vignettePulse {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+/* Wave form label in HUD */
+.gh-form {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #f97316;
+  margin-bottom: 7px;
+  letter-spacing: 0.02em;
+}
+
+/* Shadow Clones */
+.clone-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 645;
+}
+
+.greg-clone {
+  position: fixed;
+  pointer-events: auto;
+  background: rgba(88, 28, 135, 0.7);
+  border: 2px dashed #c084fc;
+  border-radius: 18px;
+  padding: 10px 14px;
+  color: #f5d0fe;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 0 26px rgba(192, 132, 252, 0.6);
+  animation: cloneWobble 0.5s ease-in-out infinite alternate;
+}
+
+.greg-clone span {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.greg-clone small {
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+@keyframes cloneWobble {
+  from { transform: scale(0.95) rotate(-6deg); opacity: 0.72; }
+  to { transform: scale(1.06) rotate(6deg); opacity: 0.96; }
+}
+
+/* Glitched Card (from Greg Lightning Storm) */
+.glitch-card {
+  position: relative;
+  border-color: #38bdf8 !important;
+  box-shadow: -3px 0 18px rgba(239, 68, 68, 0.55), 3px 0 18px rgba(56, 189, 248, 0.65) !important;
+  animation: cardGlitch 0.2s infinite !important;
+  cursor: pointer;
+}
+
+.glitch-card::after {
+  content: "⚡ GLITCHED — CLICK TO DEBUG (+20 🪙)";
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  background: #3b0764;
+  color: #e879f9;
+  border: 1px solid #c084fc;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 900;
+  z-index: 30;
+  pointer-events: none;
+}
+
+@keyframes cardGlitch {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3px, 1px); }
+  50% { transform: translate(3px, -2px); }
+  75% { transform: translate(-2px, 2px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Live Market Buff Chip in Wallet Bar */
+.market-chip {
+  border-color: #4ade80 !important;
+  background: rgba(34, 197, 94, 0.16) !important;
+  color: #4ade80 !important;
+}
+
+.market-chip.bear {
+  border-color: #f87171 !important;
+  background: rgba(239, 68, 68, 0.18) !important;
+  color: #f87171 !important;
+}
+
+.market-chip[hidden] {
+  display: none;
+}

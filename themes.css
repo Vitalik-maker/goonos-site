@@ -1,0 +1,773 @@
+/* ==========================================
+   GoonOS™ themes.css — Dark Mode Guarantee,
+   Chaos Visual Modes, 9 Extra Popup Designs,
+   24-Button Chaos Wall & Prank Overlays
+   ========================================== */
+
+/* Matrix Rain Background Canvas */
+#matrixCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+body.matrix-mode #matrixCanvas {
+  opacity: 0.42;
+}
+
+/* Guaranteed Dark Mode Default Safeguard */
+html,
+body {
+  background-color: var(--bg, #04060b);
+  color: var(--text, #f3f6fc);
+}
+
+/* ==========================================
+   CHAOS VISUAL MODES
+   ========================================== */
+
+/* 1. Eye-Searing Blinding Light Mode Prank */
+body.light-mode {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: rgba(248, 250, 252, 0.94);
+  --border: rgba(15, 23, 42, 0.16);
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #16a34a;
+  --accent-2: #0284c7;
+  --accent-3: #9333ea;
+  --danger: #dc2626;
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+body.light-mode .site-header {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom-color: rgba(15, 23, 42, 0.14);
+}
+
+body.light-mode .glass-card,
+body.light-mode .sub-tile {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+}
+
+body.light-mode .orb {
+  opacity: 0.12;
+}
+
+body.light-mode textarea,
+body.light-mode .goon-output,
+body.light-mode .subs-toolbar input,
+body.light-mode .slack-input-row input,
+body.light-mode .modal-form input {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+body.light-mode .features,
+body.light-mode .slack-body,
+body.light-mode .quote-text {
+  color: #1e293b;
+}
+
+body.light-mode .btn-primary {
+  color: #ffffff;
+}
+
+body.light-mode .icon-btn,
+body.light-mode .btn-ghost {
+  background: rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+}
+
+body.light-mode .ticker-bar {
+  background: #fef9c3;
+  color: #713f12;
+}
+
+body.light-mode .cookie-banner {
+  background: #ffffff;
+}
+
+/* 2. Comic Sans Curse */
+body.comic-mode,
+body.comic-mode * {
+  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive !important;
+}
+
+/* 3. Flip Upside Down */
+body.upside-down main {
+  transform: rotate(180deg);
+  transition: transform 0.65s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+
+/* 4. Mirror Universe */
+body.mirror-mode main {
+  transform: scaleX(-1);
+  transition: transform 0.55s ease;
+}
+
+/* Combined flips if both toggled */
+body.upside-down.mirror-mode main {
+  transform: rotate(180deg) scaleX(-1);
+}
+
+/* 5. Disco Rave (apply to main so position:fixed overlays never break!) */
+body.disco-mode main {
+  animation: discoHue 2.8s linear infinite;
+}
+
+@keyframes discoHue {
+  from { filter: hue-rotate(0deg) saturate(1.3); }
+  to { filter: hue-rotate(360deg) saturate(1.3); }
+}
+
+/* 6. Invert Reality (apply to main so position:fixed overlays never break!) */
+body.invert-mode main {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+body.invert-mode main img,
+body.invert-mode main canvas {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* 7. Steal Glasses (Blur) */
+body.blur-mode main {
+  filter: blur(2.6px);
+  transition: filter 0.3s ease;
+}
+
+/* 8. Giant Mode */
+body.giant-mode main h1,
+body.giant-mode main h2,
+body.giant-mode main h3 {
+  font-size: 135% !important;
+  line-height: 1.08;
+}
+
+/* 9. Shrink Ray */
+body.shrink-mode main {
+  transform: scale(0.76);
+  transform-origin: top center;
+  transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+/* 10. Tilt Website */
+body.tilt-mode main {
+  transform: rotate(3.5deg);
+  transition: transform 0.4s ease;
+}
+
+/* 11. Barrel Roll */
+body.barrel-roll main {
+  animation: barrelRollAnim 1.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) 1;
+}
+
+@keyframes barrelRollAnim {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 12. 1998 GeoCities Retro Mode */
+body.retro98-mode {
+  --bg: #000080;
+  --surface: #c0c0c0;
+  --border: #ffffff;
+  --text: #000000;
+  --muted: #222222;
+  --accent: #ffff00;
+  --accent-2: #00ffff;
+  --accent-3: #ff00ff;
+  background: repeating-linear-gradient(
+    45deg,
+    #000080,
+    #000080 18px,
+    #0000a8 18px,
+    #0000a8 36px
+  ) !important;
+  font-family: "Times New Roman", Times, serif !important;
+}
+
+body.retro98-mode .glass-card,
+body.retro98-mode .sub-tile {
+  background: #c0c0c0 !important;
+  color: #000000 !important;
+  border: 4px outset #ffffff !important;
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0 #000000 !important;
+}
+
+body.retro98-mode h1,
+body.retro98-mode h2,
+body.retro98-mode h3 {
+  color: #ffff00 !important;
+  text-shadow: 2px 2px #ff00ff;
+}
+
+body.retro98-mode .glass-card h2,
+body.retro98-mode .glass-card h3,
+body.retro98-mode .sub-name {
+  color: #000080 !important;
+  text-shadow: none !important;
+}
+
+body.retro98-mode .features,
+body.retro98-mode .slack-body {
+  color: #111111 !important;
+}
+
+body.retro98-mode .site-header {
+  background: #008080 !important;
+  border-bottom: 4px outset #fff !important;
+}
+
+body.retro98-mode .ticker-bar {
+  background: #ffff00 !important;
+  color: #ff0000 !important;
+}
+
+/* 13. Pixel Mode */
+body.pixel-mode * {
+  border-radius: 0 !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  letter-spacing: 0.04em;
+}
+
+body.pixel-mode .glass-card,
+body.pixel-mode button {
+  box-shadow: 4px 4px 0 var(--accent) !important;
+}
+
+/* ==========================================
+   9 EXTRA DISTINCT POPUP DESIGNS (14 TOTAL!)
+   ========================================== */
+
+/* 6. macOS Frosted Window with Traffic Lights */
+.prank-popup.p-style-macos {
+  background: rgba(30, 32, 42, 0.94);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+
+.prank-popup.p-style-macos .prank-head {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-left: 54px;
+  position: relative;
+}
+
+.prank-popup.p-style-macos .prank-head::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: 16px 0 0 #febc2e, 32px 0 0 #28c840;
+}
+
+.prank-popup.p-style-macos .prank-body {
+  color: #f1f5f9;
+}
+
+.prank-popup.p-style-macos .prank-close {
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* 7. Y2K Chrome Gloss */
+.prank-popup.p-style-y2k {
+  background: linear-gradient(155deg, #e2e8f0 0%, #94a3b8 40%, #1e293b 100%);
+  color: #0f172a;
+  border: 3px solid #f472b6;
+  border-radius: 22px;
+  box-shadow: 0 0 32px rgba(244, 114, 182, 0.5), inset 0 2px 10px rgba(255, 255, 255, 0.85);
+}
+
+.prank-popup.p-style-y2k .prank-head {
+  background: linear-gradient(90deg, #ec4899, #22d3ee, #ec4899);
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  font-style: italic;
+}
+
+.prank-popup.p-style-y2k .prank-body {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.prank-popup.p-style-y2k .prank-body strong {
+  color: #be185d;
+}
+
+/* 8. Neo-Brutalist Yellow Slab */
+.prank-popup.p-style-brutalist {
+  background: #fde047;
+  color: #000000;
+  border: 4px solid #000000;
+  border-radius: 0;
+  box-shadow: 8px 8px 0 #000000;
+}
+
+.prank-popup.p-style-brutalist .prank-head {
+  background: #000000;
+  color: #fde047;
+  border-radius: 0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.prank-popup.p-style-brutalist .prank-body {
+  color: #000000;
+  font-weight: 700;
+}
+
+.prank-popup.p-style-brutalist .prank-body strong {
+  color: #dc2626;
+}
+
+.prank-popup.p-style-brutalist .prank-close {
+  background: #fde047;
+  color: #000000;
+  border: 2px solid #000000;
+  border-radius: 0;
+}
+
+/* 9. Vaporwave Sunset */
+.prank-popup.p-style-vaporwave {
+  background: linear-gradient(160deg, #2e1065 0%, #86198f 55%, #0e7490 100%);
+  border: 2px solid #67e8f9;
+  border-radius: 12px;
+  box-shadow: 0 0 34px rgba(232, 121, 249, 0.55);
+}
+
+.prank-popup.p-style-vaporwave .prank-head {
+  background: linear-gradient(90deg, #f472b6, #67e8f9);
+  color: #1e1b4b;
+  font-style: italic;
+  letter-spacing: 0.1em;
+}
+
+.prank-popup.p-style-vaporwave .prank-body strong {
+  color: #67e8f9;
+}
+
+/* 10. Aged Newspaper Extra! */
+.prank-popup.p-style-newspaper {
+  background: #f4ecd8;
+  color: #1c1917;
+  border: 2px solid #44403c;
+  border-radius: 2px;
+  font-family: Georgia, "Times New Roman", serif;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+}
+
+.prank-popup.p-style-newspaper .prank-head {
+  background: #1c1917;
+  color: #f4ecd8;
+  border-radius: 0;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.prank-popup.p-style-newspaper .prank-body {
+  color: #292524;
+  border-top: 2px double #44403c;
+}
+
+.prank-popup.p-style-newspaper .prank-body strong {
+  color: #991b1b;
+  font-size: 1.06rem;
+  text-transform: uppercase;
+}
+
+.prank-popup.p-style-newspaper .prank-close {
+  background: #f4ecd8;
+  color: #1c1917;
+  border-radius: 0;
+}
+
+/* 11. Comic Book Halftone Burst */
+.prank-popup.p-style-comic {
+  background: #fef08a;
+  color: #000000;
+  border: 4px solid #000000;
+  border-radius: 16px;
+  box-shadow: 7px 7px 0 #dc2626;
+  transform: rotate(-1.5deg);
+}
+
+.prank-popup.p-style-comic .prank-head {
+  background: #dc2626;
+  color: #fef08a;
+  border-bottom: 3px solid #000000;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.prank-popup.p-style-comic .prank-body {
+  color: #111111;
+  font-weight: 800;
+}
+
+.prank-popup.p-style-comic .prank-body strong {
+  color: #dc2626;
+}
+
+.prank-popup.p-style-comic .prank-close {
+  background: #fef08a;
+  color: #000000;
+  border: 2px solid #000000;
+}
+
+/* 12. White Thermal Store Receipt */
+.prank-popup.p-style-receipt {
+  background: #f8fafc;
+  color: #0f172a;
+  border: 2px dashed #64748b;
+  border-radius: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55);
+}
+
+.prank-popup.p-style-receipt .prank-head {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 0;
+  border-bottom: 2px dashed #94a3b8;
+}
+
+.prank-popup.p-style-receipt .prank-body {
+  color: #1e293b;
+}
+
+.prank-popup.p-style-receipt .prank-body strong {
+  color: #0f172a;
+  border-bottom: 1px dashed #64748b;
+  padding-bottom: 4px;
+}
+
+.prank-popup.p-style-receipt .prank-close {
+  background: #e2e8f0;
+  color: #0f172a;
+  border-radius: 0;
+}
+
+/* 13. Mini BSOD Blue Screen Dialog */
+.prank-popup.p-style-bsod {
+  background: #0078d7;
+  color: #ffffff;
+  border: 2px solid #bae6fd;
+  border-radius: 4px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  box-shadow: 0 20px 44px rgba(0, 120, 215, 0.55);
+}
+
+.prank-popup.p-style-bsod .prank-head {
+  background: #005a9e;
+  color: #ffffff;
+  border-radius: 0;
+}
+
+.prank-popup.p-style-bsod .prank-body {
+  color: #eff6ff;
+}
+
+.prank-popup.p-style-bsod .prank-body strong {
+  color: #ffffff;
+  font-size: 1.08rem;
+}
+
+.prank-popup.p-style-bsod .prank-close {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* 14. Amber Phosphor CRT Monitor */
+.prank-popup.p-style-crt {
+  background: #140d00;
+  color: #ffb000;
+  border: 2px solid #ffb000;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  box-shadow: 0 0 28px rgba(255, 176, 0, 0.4), inset 0 0 22px rgba(255, 176, 0, 0.14);
+}
+
+.prank-popup.p-style-crt .prank-head {
+  background: #452800;
+  color: #ffb000;
+  border-bottom: 1px solid #ffb000;
+}
+
+.prank-popup.p-style-crt .prank-body {
+  color: #fcd34d;
+}
+
+.prank-popup.p-style-crt .prank-body strong {
+  color: #ffb000;
+}
+
+.prank-popup.p-style-crt .prank-close {
+  background: #ffb000;
+  color: #140d00;
+}
+
+/* ==========================================
+   24-BUTTON CHAOS WALL
+   ========================================== */
+.chaos-wall-card {
+  padding: 24px;
+}
+
+.chaos-wall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 11px;
+}
+
+.chaos-btn {
+  padding: 14px 12px;
+  border-radius: 13px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  font-weight: 800;
+  font-size: 0.86rem;
+  color: #ffffff;
+  cursor: pointer;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  transition: transform 0.14s cubic-bezier(0.2, 1.5, 0.4, 1), filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chaos-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  filter: brightness(1.16);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.chaos-btn:active {
+  transform: scale(0.95);
+}
+
+.cb-sun     { background: linear-gradient(135deg, #f59e0b, #fef08a); color: #0f172a; text-shadow: none; }
+.cb-purple  { background: linear-gradient(135deg, #7e22ce, #c084fc); }
+.cb-rainbow { background: linear-gradient(90deg, #ec4899, #eab308, #22c55e, #3b82f6); }
+.cb-yellow  { background: linear-gradient(135deg, #ca8a04, #fde047); color: #0f172a; text-shadow: none; }
+.cb-orange  { background: linear-gradient(135deg, #ea580c, #fb923c); }
+.cb-amber   { background: linear-gradient(135deg, #b45309, #f59e0b); }
+.cb-green   { background: linear-gradient(135deg, #15803d, #4ade80); }
+.cb-blue    { background: linear-gradient(135deg, #0078d7, #38bdf8); }
+.cb-sky     { background: linear-gradient(135deg, #0369a1, #7dd3fc); }
+.cb-cyan    { background: linear-gradient(135deg, #0891b2, #22d3ee); color: #05070c; text-shadow: none; }
+.cb-indigo  { background: linear-gradient(135deg, #4338ca, #818cf8); }
+.cb-pink    { background: linear-gradient(135deg, #be185d, #f472b6); }
+.cb-matrix  { background: linear-gradient(135deg, #052e16, #16a34a); border-color: #4ade80; }
+.cb-retro   { background: linear-gradient(135deg, #000080, #008080); border-color: #ffff00; }
+.cb-teal    { background: linear-gradient(135deg, #0f766e, #2dd4bf); color: #05070c; text-shadow: none; }
+.cb-violet  { background: linear-gradient(135deg, #6d28d9, #a78bfa); }
+.cb-slate   { background: linear-gradient(135deg, #334155, #64748b); }
+.cb-rose    { background: linear-gradient(135deg, #e11d48, #fb7185); }
+.cb-fire    { background: linear-gradient(135deg, #dc2626, #f97316); }
+.cb-gold    { background: linear-gradient(135deg, #a16207, #facc15); color: #05070c; text-shadow: none; }
+.cb-lime    { background: linear-gradient(135deg, #4d7c0f, #a8ff35); color: #05070c; text-shadow: none; }
+.cb-red     { background: linear-gradient(135deg, #991b1b, #ef4444); }
+.cb-crimson { background: linear-gradient(135deg, #881337, #f43f5e); }
+.cb-dark    { background: linear-gradient(135deg, #090d16, #1e293b); border-color: #a8ff35; color: #a8ff35; }
+
+/* ==========================================
+   FLOATING DARK-MODE RESCUE PILL
+   ========================================== */
+.rescue-pill {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  z-index: 985;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #a8ff35;
+  border: 2px solid #a8ff35;
+  font-weight: 900;
+  font-size: 0.84rem;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7), 0 0 22px rgba(168, 255, 53, 0.35);
+  animation: rescueBounce 1.4s ease-in-out infinite alternate;
+}
+
+.rescue-pill[hidden] {
+  display: none;
+}
+
+@keyframes rescueBounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+
+/* ==========================================
+   FAKE BSOD OVERLAY
+   ========================================== */
+.bsod-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 970;
+  background: #0078d7;
+  color: #ffffff;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 36px;
+  cursor: pointer;
+}
+
+.bsod-overlay[hidden] {
+  display: none;
+}
+
+.bsod-box {
+  max-width: 720px;
+  width: 100%;
+}
+
+.bsod-face {
+  font-size: clamp(4.5rem, 12vw, 8rem);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.bsod-box h2 {
+  font-size: clamp(1.4rem, 3.2vw, 2.1rem);
+  font-weight: 400;
+  margin-bottom: 14px;
+}
+
+.bsod-box p {
+  font-size: 1.05rem;
+  opacity: 0.92;
+}
+
+.bsod-pct {
+  margin: 22px 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.bsod-foot {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.bsod-qr {
+  width: 84px;
+  height: 84px;
+  background: repeating-conic-gradient(#fff 0% 25%, #0078d7 0% 50%) 50% / 14px 14px;
+  border: 6px solid #fff;
+  color: transparent;
+  flex-shrink: 0;
+}
+
+.bsod-dismiss {
+  margin-top: 10px;
+  font-size: 0.86rem !important;
+  color: #fde047;
+  font-weight: 700;
+}
+
+/* ==========================================
+   FAKE WINDOWS UPDATE 99% OVERLAY
+   ========================================== */
+.update-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 965;
+  background: #0063b1;
+  color: #ffffff;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  text-align: center;
+}
+
+.update-overlay[hidden] {
+  display: none;
+}
+
+.update-box {
+  max-width: 480px;
+}
+
+.update-spinner {
+  width: 56px;
+  height: 56px;
+  border: 5px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  margin: 0 auto 24px;
+  animation: updateSpin 1s linear infinite;
+}
+
+@keyframes updateSpin {
+  to { transform: rotate(360deg); }
+}
+
+.update-box h2 {
+  font-size: 1.85rem;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.update-sub {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  font-family: ui-monospace, monospace;
+}
+
+.update-cancel-btn {
+  margin-top: 28px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.22);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.update-cancel-btn:hover {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================
+   EMOJI RAIN ITEMS (Ducks, Tacos, Cash)
+   ========================================== */
+.rain-sprite {
+  position: fixed;
+  top: -60px;
+  pointer-events: none;
+  z-index: 880;
+  font-size: 2.2rem;
+  animation: rainFall linear forwards;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+}
+
+@keyframes rainFall {
+  0% { transform: translateY(-60px) rotate(0deg); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(112vh) rotate(540deg); opacity: 0; }
+}
