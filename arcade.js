@@ -171,7 +171,15 @@
     { id: "os_boot", icon: "🖥️", name: "OS Power User", desc: "Booted into the GoonOS™ Desktop." },
     { id: "dino_runner", icon: "🦖", name: "No-Wi-Fi Champion", desc: "Scored 300+ in Chrome Dino." },
     { id: "snake_chef", icon: "🐍", name: "Brisket Serpent", desc: "Ate 8+ briskets in Pork Snake." },
-    { id: "parry_god", icon: "🛡️", name: "Spatula Parry!", desc: "Pork Boy deflected Greg's throw or rebuilt a card." }
+    { id: "parry_god", icon: "🛡️", name: "Spatula Parry!", desc: "Pork Boy deflected Greg's throw or rebuilt a card." },
+    { id: "minion_slayer", icon: "👾", name: "Minion Exterminator", desc: "Defeated one of Greg's Wave 6+ minions." },
+    { id: "wave6_survivor", icon: "👑", name: "Overlord Challenger", desc: "Faced Wave 6+ Greg and his Minion Army." },
+    { id: "illusion_seer", icon: "🔮", name: "True Sight", desc: "Poofed 3 Illusionary Greg Copies." },
+    { id: "trap_victim", icon: "🤡", name: "Read The Fine Print", desc: "Fell for one of Greg's fake Destroy Greg buttons." },
+    { id: "trap_sapper", icon: "✂️", name: "Bomb Squad", desc: "Disarmed one of Greg's deceptive trap buttons." },
+    { id: "pb_upgraded", icon: "⚡", name: "Hero Engineer", desc: "Unlocked your first cross-site Pork Boy upgrade." },
+    { id: "pb_maxed", icon: "🌟", name: "Omega Pork Boy", desc: "Unlocked all 5 Pork Boy upgrades across the website." },
+    { id: "outsmarted_greg", icon: "🧠", name: "4D Chess Founder", desc: "Defeated Greg after countering his tactical plans." }
   ];
 
   const STORAGE_KEY = "goonos_trophies";
@@ -389,9 +397,21 @@
     else if (d.type === "os_booted") unlockTrophy("os_boot");
     else if (d.type === "dino_300") unlockTrophy("dino_runner");
     else if (d.type === "snake_8") unlockTrophy("snake_chef");
+    else if (d.type === "minion_defeated") unlockTrophy("minion_slayer");
+    else if (d.type === "wave6_reached") unlockTrophy("wave6_survivor");
+    else if (d.type === "illusion_busted") {
+      illusionBustedCount += 1;
+      if (illusionBustedCount >= 3) unlockTrophy("illusion_seer");
+    }
+    else if (d.type === "greg_trap_triggered") unlockTrophy("trap_victim");
+    else if (d.type === "greg_trap_disarmed") unlockTrophy("trap_sapper");
+    else if (d.type === "pb_upgrade_unlocked") unlockTrophy("pb_upgraded");
+    else if (d.type === "pb_maxed") unlockTrophy("pb_maxed");
+    else if (d.type === "outsmarted_greg") unlockTrophy("outsmarted_greg");
   });
   let popupWrangledCount = 0;
   let synergyHits = 0;
+  let illusionBustedCount = 0;
 
   window.GoonArcade = {
     unlockTrophy,

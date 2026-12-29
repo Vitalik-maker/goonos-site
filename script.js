@@ -283,7 +283,8 @@ dnpNextBtn.addEventListener("click", () => {
     setTimeout(() => document.body.classList.remove("mega-shake"), 500);
     playSound("airhorn");
     window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "dnp_unleashed" } }));
-    startGregGame(false);
+    const w6 = document.getElementById("dnpWave6Check");
+    startGregGame(false, w6 && w6.checked ? 6 : null);
   }
 });
 
@@ -1154,6 +1155,7 @@ let gregTimer = null;
 let shieldActive = false;
 let shieldTimer = null;
 let gregEnraged = false;
+let gregDamageBoost = 1;
 let bonkDamage = 20;
 let autoSprinkler = false;
 let sprinklerTimer = null;
@@ -1392,7 +1394,8 @@ const GREG_FORMS = [
   { cls: "greg-w2", title: "Wave 2: Corrupted Greg" },
   { cls: "greg-w3", title: "Wave 3: Demon CEO Greg" },
   { cls: "greg-w4", title: "Wave 4: Cyber-Nightmare Greg" },
-  { cls: "greg-w5", title: "Wave 5+: ELDRITCH SERIES-Ω GREG" }
+  { cls: "greg-w5", title: "Wave 5: ELDRITCH SERIES-Ω GREG" },
+  { cls: "greg-w5", title: "Wave 6+: OVERLORD GREG & MINION ARMY" }
 ];
 const gregFormTitle = document.getElementById("gregFormTitle");
 const bossVignette = document.getElementById("bossVignette");
@@ -1653,12 +1656,38 @@ function performGregAttack() {
 
   const targets = getVisibleTargetCards();
   const victim = targets[Math.floor(Math.random() * targets.length)];
+  let forcedAttack = null;
+  if (window.GoonGregAI && window.GoonGregAI.chooseStrategicAction) {
+    const planRes = window.GoonGregAI.chooseStrategicAction({
+      wave: gameWave,
+      gregHp,
+      gregMaxHp,
+      siteHp,
+      siteMaxHp,
+      shieldActive,
+      fireproofMode,
+      porkBoyActive: !!(window.GoonPorkBoy && window.GoonPorkBoy.isActive()),
+      targetsCount: targets.length
+    });
+    if (planRes && planRes.handled) {
+      const extraDmg = (planRes.siteDmg || 0) * gregDamageBoost;
+      gregDamageBoost = 1;
+      if (extraDmg > 0) {
+        siteHp = Math.max(0, siteHp - extraDmg);
+        updateGameHud();
+        if (siteHp <= 0) endGame(false);
+      }
+      return;
+    }
+    if (planRes && planRes.attackType) forcedAttack = planRes.attackType;
+  }
+
   const pool = ["fireball", "hammer", "shatter", "freeze", "vortex"];
   if (window.GoonPorkBoy && window.GoonPorkBoy.isActive()) pool.push("throw", "throw");
   if (gameWave >= 2) pool.push("lightning", "adswarm", "stealslam");
   if (gameWave >= 3) pool.push("clones", "blackhole");
   if (gameWave >= 4) pool.push("meteor");
-  const attackType = pool[Math.floor(Math.random() * pool.length)];
+  const attackType = forcedAttack || pool[Math.floor(Math.random() * pool.length)];
 
   const vr = victim ? victim.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 200, height: 100 };
 
@@ -1760,14 +1789,18 @@ function performGregAttack() {
     gregBubble.textContent = GREG_QUOTES[Math.floor(Math.random() * GREG_QUOTES.length)];
   }
 
-  const dmgTaken = (4 + gameWave * 1.4) * (fireproofMode ? 0.5 : 1);
+  const dmgTaken = (4 + gameWave * 1.4) * (fireproofMode ? 0.5 : 1) * gregDamageBoost;
+  gregDamageBoost = 1;
   siteHp = Math.max(0, siteHp - dmgTaken);
   updateGameHud();
   if (siteHp <= 0) endGame(false);
 }
 
-function startGregGame(nextWave = false) {
-  if (nextWave) {
+function startGregGame(nextWave = false, forceWave = null) {
+  if (typeof forceWave === "number" && forceWave >= 1) {
+    gameWave = forceWave;
+    if (forceWave === 1) gameScore = 0;
+  } else if (nextWave) {
     gameWave += 1;
   } else {
     gameWave = 1;
@@ -1776,6 +1809,9 @@ function startGregGame(nextWave = false) {
   repairAllDamage();
   clearClones();
   gregDistractedUntil = 0;
+  gregDamageBoost = 1;
+  const w6b = document.getElementById("gameWave6Btn");
+  if (w6b) w6b.hidden = true;
   siteHp = siteMaxHp;
   gregMaxHp = 100 + (gameWave - 1) * 45;
   gregHp = gregMaxHp;
@@ -1790,6 +1826,7 @@ function startGregGame(nextWave = false) {
   playSound("airhorn");
   showToast(`🎮 ${GREG_FORMS[Math.min(GREG_FORMS.length - 1, gameWave - 1)].title} appeared!`);
   window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "greg_wave_start", wave: gameWave } }));
+  if (window.GoonGregAI && window.GoonGregAI.onWaveStart) window.GoonGregAI.onWaveStart(gameWave);
 
   if (gregTimer) clearInterval(gregTimer);
   const speed = Math.round(Math.max(1500, 2600 - gameWave * 180) * gregSlowFactor);
@@ -1809,6 +1846,7 @@ function stopGregGame() {
   gameHud.hidden = true;
   if (bossVignette) bossVignette.hidden = true;
   clearClones();
+  if (window.GoonGregAI && window.GoonGregAI.onBattleEnd) window.GoonGregAI.onBattleEnd(false);
 }
 
 function endGame(won) {
@@ -1823,6 +1861,9 @@ function endGame(won) {
   clearClones();
   gregChar.hidden = true;
   gameEndOverlay.hidden = false;
+  if (window.GoonGregAI && window.GoonGregAI.onBattleEnd) window.GoonGregAI.onBattleEnd(won);
+  const w6b = document.getElementById("gameWave6Btn");
+  if (w6b) w6b.hidden = !(won && gameWave < 6);
 
   if (won) {
     playSound("win");
@@ -1915,6 +1956,10 @@ document.getElementById("repairSiteBtn").addEventListener("click", () => {
 document.getElementById("gameReplayBtn").addEventListener("click", () => {
   rebuildAllShattered();
   startGregGame(gregHp <= 0);
+});
+document.getElementById("gameWave6Btn").addEventListener("click", () => {
+  rebuildAllShattered();
+  startGregGame(false, 6);
 });
 document.getElementById("gameEndCloseBtn").addEventListener("click", () => {
   gameEndOverlay.hidden = true;
@@ -2801,6 +2846,31 @@ window.GoonAPI = {
   pushStock,
   startGregGame,
   hitGreg,
+  healGreg: (amt, label = "HEALED!") => {
+    if (!gameActive) return;
+    gregHp = Math.min(gregMaxHp, gregHp + amt);
+    updateGameHud();
+    const r = gregChar.getBoundingClientRect();
+    spawnFloatPop(r.left + r.width / 2, Math.max(70, r.top), `+${amt} ${label}`, "#4ade80");
+  },
+  buffGregNextAttack: (mult = 1.8) => {
+    gregDamageBoost = Math.max(gregDamageBoost, mult);
+    const r = gregChar.getBoundingClientRect();
+    spawnFloatPop(r.left + r.width / 2, Math.max(70, r.top + 10), "⚡ POWERED UP!", "#ef4444");
+  },
+  damageSite: (amt) => {
+    if (!gameActive) return;
+    siteHp = Math.max(0, siteHp - amt);
+    updateGameHud();
+    if (siteHp <= 0) endGame(false);
+  },
+  getBonkDamage: () => bonkDamage,
+  addGameScore: (n) => { gameScore += n; updateGameHud(); },
+  setGregPos: (x, y) => { gregChar.style.left = `${x}px`; gregChar.style.top = `${y}px`; },
+  setGregBubble: (txt) => { gregBubble.textContent = txt; },
+  spawnExplosion,
+  getShieldActive: () => shieldActive,
+  getGregHp: () => ({ hp: gregHp, max: gregMaxHp }),
   activateShield,
   distractGreg,
   clearClones,

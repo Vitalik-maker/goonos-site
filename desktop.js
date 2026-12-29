@@ -138,6 +138,7 @@
     let dino = { x: 48, y: GROUND, vy: 0, duck: false };
     let obstacles = [];
     let rewardPaid = false;
+    let dino150Sent = false;
 
     function resetGame() {
       score = 0;
@@ -148,6 +149,7 @@
       gameOver = false;
       running = true;
       rewardPaid = false;
+      dino150Sent = false;
       scoreEl.textContent = "0";
       activeGameKey = "dino";
       API.playSound("levelup");
@@ -183,6 +185,10 @@
         scoreEl.textContent = String(intScore);
         speed = Math.min(9.5, 4.6 + intScore * 0.008);
 
+        if (intScore >= 150 && !dino150Sent) {
+          dino150Sent = true;
+          window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "dino_150" } }));
+        }
         if (intScore >= 300) {
           window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "dino_300" } }));
         }
@@ -398,6 +404,9 @@
         if (WALLET) WALLET.add("brisket", 3);
         API.playSound("chaching");
         placeFood();
+        if (score >= 5) {
+          window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "snake_5" } }));
+        }
         if (score >= 8) {
           window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "snake_8" } }));
         }

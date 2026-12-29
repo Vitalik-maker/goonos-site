@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="porkboy.css" />
   <link rel="stylesheet" href="nexus.css" />
   <link rel="stylesheet" href="desktop.css" />
+  <link rel="stylesheet" href="greg-ai.css" />
 </head>
 <body>
   <!-- Interactive Starfield Canvas -->
@@ -77,7 +78,7 @@
       </nav>
       <div class="header-cta">
         <button id="openOsBtn" class="btn-pivot">🖥️ GoonOS</button>
-        <button id="trophyBtn" class="icon-btn trophy-pill" title="Billionaire Achievements">🏆 <span id="trophyCount">0/52</span></button>
+        <button id="trophyBtn" class="icon-btn trophy-pill" title="Billionaire Achievements">🏆 <span id="trophyCount">0/60</span></button>
         <button id="resetChaosBtn" class="icon-btn" title="Restore Dark Mode & Fix All Chaos">🌙</button>
         <button id="chillModeBtn" class="icon-btn" title="Pause/Resume Auto-Chaos">🤪</button>
         <button id="soundToggle" class="icon-btn" title="Toggle comedy sound effects">🔊</button>
@@ -395,6 +396,13 @@
           <div class="shop-cost">🪙 100 + 💎 40 Equity</div>
           <button class="btn-primary full-btn shop-buy-btn" data-upgrade="loaded_dice">Buy Upgrade</button>
         </div>
+        <div class="glass-card shop-card" data-upgrade="pb_aegis">
+          <span class="shop-ico">🛡️</span>
+          <h3>Pork Boy Parry Aegis</h3>
+          <p>Upgrades Pork Boy to <strong>95% Parry (55 DMG)</strong> &amp; auto-disarms Greg's trap buttons!</p>
+          <div class="shop-cost">🪙 120 + 🔥 4 Shards</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="pb_aegis">Upgrade Hero</button>
+        </div>
       </div>
     </section>
 
@@ -603,8 +611,11 @@
           <div class="pork-msg pork-bot"><strong>Mark Pork AI:</strong> Greeting acknowledged, fellow mammal. Ask me about startups, smoked meats, or why your div will not center.</div>
         </div>
         <div id="porkBoyStatus" class="porkboy-status">🔒 Hero Ally Locked — Ask Mark Pork AI to <strong>"Summon Pork Boy"</strong> to unlock him!</div>
+        <div id="porkBoyUpgrades" class="pb-upgrades-panel"></div>
         <div class="pork-chips">
           <button class="pork-chip chip-hero" data-prompt="Summon Pork Boy">🦸 Summon Pork Boy</button>
+          <button class="pork-chip" data-prompt="Upgrade Pork Boy Omega">💎 Upgrade Pork Boy Omega</button>
+          <button class="pork-chip" data-prompt="Greg tactical report">🧠 Greg Tactical Report</button>
           <button class="pork-chip" data-prompt="Send me VC funding">💰 Send VC Funding</button>
           <button class="pork-chip" data-prompt="Audit my startup stats">📊 Audit My Startup</button>
           <button class="pork-chip" data-prompt="Check my brisket smoker">🥩 Check My Smoker</button>
@@ -643,6 +654,7 @@
             <button id="stokeFireBtn" class="btn-danger">🔥 Stoke +18°F</button>
             <button id="ventSmokeBtn" class="btn-secondary">💨 Vent -16°F</button>
           </div>
+          <button id="forgeSpatulaBtn" class="btn-primary full-btn" style="margin-top:8px;">🔥 Forge Pork Boy Spatula (25 🥩)</button>
         </div>
 
         <!-- Card B: Blink-O-Meter -->
@@ -1011,6 +1023,7 @@
           <button class="rack-switch" data-rack="6"><span class="led"></span><strong>RACK 06</strong><small>Doomsday Confetti</small></button>
         </div>
         <div id="rackLog" class="rack-log">&gt; Basement idle. Flip any switch to earn 🔥 Chaos Shards &amp; 🪙 GoonCoins.</div>
+        <button id="uploadMinionAiBtn" class="btn-secondary" style="margin-top:10px;">⚡ Upload Minion AI to Pork Boy (3+ Racks ON)</button>
       </div>
     </section>
 
@@ -1105,6 +1118,8 @@
   <div id="gameHud" class="game-hud" hidden>
     <div class="gh-title">⚔️ DEFEND GOONOS™</div>
     <div id="gregFormTitle" class="gh-form">Wave 1: Mischievous Gremlin</div>
+    <div id="gregPlanBadge" class="gh-plan">🧠 Plan: Assessing Target…</div>
+    <div id="gregThreatCount" class="gh-threats">Minions: 0 • Illusions: 0 • Traps: 0</div>
     <div class="gh-bars">
       <div class="gh-bar-row">
         <span>Site HP</span>
@@ -1326,6 +1341,7 @@
       <h2 id="dnpTitle">WHOA, STOP RIGHT THERE!</h2>
       <p id="dnpBody" class="modal-copy">Pressing this button wakes up Greg. He throws fireballs and smashes your CSS with a hammer.</p>
       <div class="dnp-progress"><div id="dnpProgressFill" class="dnp-progress-fill" style="width:20%"></div></div>
+      <label class="dnp-wave6-opt"><input type="checkbox" id="dnpWave6Check" /> 🔥 Overlord Mode: Jump to Wave 6+ (Minions!)</label>
       <div class="dnp-actions">
         <button id="dnpNextBtn" class="btn-danger btn-lg">I don't care →</button>
         <button id="dnpCancelBtn" class="btn-ghost">Run Away Safely</button>
@@ -1339,6 +1355,7 @@
       <h2 id="gameEndTitle">WEBSITE SAVED!</h2>
       <p id="gameEndBody">You bonked Greg out of the DOM!</p>
       <button id="gameReplayBtn" class="btn-primary btn-lg">🔄 Play Next Wave</button>
+      <button id="gameWave6Btn" class="btn-danger btn-lg" hidden>👾 Skip to Wave 6 (Minion Raid)</button>
       <button id="gameEndCloseBtn" class="btn-ghost btn-lg">Return to Site</button>
     </div>
   </div>
@@ -1409,7 +1426,7 @@
       <button id="closeTrophyBtn" class="modal-close" aria-label="Close trophy room">✕</button>
       <span class="section-kicker">FOUNDER HALL OF FAME</span>
       <h2 id="trophyTitle">🏆 Billionaire Trophy Room</h2>
-      <p class="modal-copy">Progress auto-saves in your browser. Collect all 52 badges of questionable genius.</p>
+      <p class="modal-copy">Progress auto-saves in your browser. Collect all 60 badges of questionable genius.</p>
       <div id="trophyList" class="trophy-grid"></div>
     </div>
   </div>
@@ -1423,6 +1440,8 @@
   <!-- Non-blocking Horror Wave Vignette & Shadow Clone Layer -->
   <div id="bossVignette" class="boss-vignette" hidden></div>
   <div id="cloneLayer" class="clone-layer"></div>
+  <div id="minionLayer" class="minion-layer"></div>
+  <div id="trapLayer" class="trap-layer"></div>
 
   <!-- GoonOS Full Interactive Desktop Overlay -->
   <div id="osOverlay" class="os-overlay wp-aurora" hidden role="dialog" aria-modal="true" aria-label="GoonOS Desktop">
@@ -1485,5 +1504,6 @@
   <script src="porkboy.js"></script>
   <script src="nexus.js"></script>
   <script src="desktop.js"></script>
+  <script src="greg-ai.js"></script>
 </body>
 </html>
