@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="nexus.css" />
   <link rel="stylesheet" href="desktop.css" />
   <link rel="stylesheet" href="greg-ai.css" />
+  <link rel="stylesheet" href="os-tycoon.css" />
 </head>
 <body>
   <!-- Interactive Starfield Canvas -->
@@ -78,7 +79,7 @@
       </nav>
       <div class="header-cta">
         <button id="openOsBtn" class="btn-pivot">🖥️ GoonOS</button>
-        <button id="trophyBtn" class="icon-btn trophy-pill" title="Billionaire Achievements">🏆 <span id="trophyCount">0/64</span></button>
+        <button id="trophyBtn" class="icon-btn trophy-pill" title="Billionaire Achievements">🏆 <span id="trophyCount">0/68</span></button>
         <button id="resetChaosBtn" class="icon-btn" title="Restore Dark Mode & Fix All Chaos">🌙</button>
         <button id="chillModeBtn" class="icon-btn" title="Pause/Resume Auto-Chaos">🤪</button>
         <button id="soundToggle" class="icon-btn" title="Toggle comedy sound effects">🔊</button>
@@ -302,6 +303,7 @@
           <button id="launchDinoBtn" class="btn-secondary">🦖 Play Chrome Dino</button>
           <button id="launchSnakeBtn" class="btn-secondary">🐍 Play Pork Snake</button>
           <button id="launchTermBtn" class="btn-secondary">💻 GoonTerm.exe</button>
+          <button id="launchTycoonBtn" class="btn-secondary">🏢 Startup Tycoon</button>
           <button id="launchDesktopBtn" class="btn-primary">🖥️ Open GoonOS Desktop</button>
         </div>
       </div>
@@ -1485,7 +1487,7 @@
       <button id="closeTrophyBtn" class="modal-close" aria-label="Close trophy room">✕</button>
       <span class="section-kicker">FOUNDER HALL OF FAME</span>
       <h2 id="trophyTitle">🏆 Billionaire Trophy Room</h2>
-      <p class="modal-copy">Progress auto-saves in your browser. Collect all 64 badges of questionable genius.</p>
+      <p class="modal-copy">Progress auto-saves in your browser. Collect all 68 badges of questionable genius.</p>
       <div id="trophyList" class="trophy-grid"></div>
     </div>
   </div>
@@ -1506,6 +1508,10 @@
   <div id="osOverlay" class="os-overlay wp-aurora" hidden role="dialog" aria-modal="true" aria-label="GoonOS Desktop">
     <div class="os-wallpaper"></div>
     <div class="os-icons" id="osIcons">
+      <button class="os-icon" data-app="tycoon"><span>🏢</span><small>Tycoon.exe</small></button>
+      <button class="os-icon" data-app="buddies"><span>🤝</span><small>Buddies.exe</small></button>
+      <button class="os-icon" data-app="browser"><span>🌐</span><small>GoonNet.exe</small></button>
+      <button class="os-icon" data-app="music"><span>🎵</span><small>GoonTunes.exe</small></button>
       <button class="os-icon" data-app="terminal"><span>💻</span><small>GoonTerm.exe</small></button>
       <button class="os-icon" data-app="radar"><span>📡</span><small>GregRadar.exe</small></button>
       <button class="os-icon" data-app="miner"><span>⚡</span><small>CoinMiner.exe</small></button>
@@ -1521,6 +1527,7 @@
       <button class="os-icon" data-app="settings"><span>⚙️</span><small>Settings</small></button>
     </div>
     <div id="osWindows" class="os-windows"></div>
+    <div id="osBuddyLayer" class="os-buddy-layer"></div>
     <div id="osContextMenu" class="os-context-menu" hidden>
       <button data-ctx="terminal">💻 Open GoonTerm.exe</button>
       <button data-ctx="repair">🛠️ Repair Website</button>
@@ -1534,6 +1541,10 @@
         <div><strong>GoonOS™ Desktop</strong><small>13 Apps &amp; Working .exe Binaries</small></div>
       </div>
       <div class="os-start-grid">
+        <button class="os-start-app" data-app="tycoon">🏢 Tycoon.exe</button>
+        <button class="os-start-app" data-app="buddies">🤝 Buddies.exe</button>
+        <button class="os-start-app" data-app="browser">🌐 GoonNet.exe</button>
+        <button class="os-start-app" data-app="music">🎵 GoonTunes.exe</button>
         <button class="os-start-app" data-app="terminal">💻 GoonTerm.exe</button>
         <button class="os-start-app" data-app="radar">📡 GregRadar.exe</button>
         <button class="os-start-app" data-app="miner">⚡ CoinMiner.exe</button>
@@ -1554,6 +1565,7 @@
       <button id="osQuickTermBtn" class="os-quick-btn" title="Open GoonTerm.exe">💻</button>
       <div id="osTaskTabs" class="os-task-tabs"></div>
       <div class="os-tray">
+        <span id="osTycoonRate" class="os-tycoon-pill">🏢 +0/5s</span>
         <span id="osGregStatus" class="os-greg-pill">🟢 Calm</span>
         <span id="osWalletMini" class="os-wallet-mini">🪙 100 • 🥩 10</span>
         <span id="osClock" class="os-clock">12:00</span>
@@ -1562,7 +1574,8 @@
     </div>
   </div>
 
-  <!-- Floating Prank Popups & Overtime Ads Layers -->
+  <!-- Floating Desktop Helper Buddies (Main Site), Overtime Ads & Popups -->
+  <div id="siteBuddyLayer" class="site-buddy-layer"></div>
   <div id="overtimeAdLayer" class="overtime-ad-layer"></div>
   <div id="prankLayer" class="prank-layer"></div>
 
@@ -1586,5 +1599,6 @@
   <script src="nexus.js"></script>
   <script src="desktop.js"></script>
   <script src="greg-ai.js"></script>
+  <script src="os-tycoon.js"></script>
 </body>
 </html>

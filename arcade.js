@@ -183,7 +183,11 @@
     { id: "term_hacker", icon: "💻", name: "Root Access", desc: "Executed 3 commands in GoonTerm.exe." },
     { id: "exe_runner", icon: "💾", name: "Double-Click Pro", desc: "Ran a working .exe app inside GoonOS." },
     { id: "shop_tycoon", icon: "🛍️", name: "Mall Billionaire", desc: "Owned 10 upgrades from the Billionaire Shop." },
-    { id: "ad_survivor", icon: "📺", name: "Ad-Apocalypse Vet", desc: "Interacted with 5 overtime ads." }
+    { id: "ad_survivor", icon: "📺", name: "Ad-Apocalypse Vet", desc: "Interacted with 5 overtime ads." },
+    { id: "tycoon_founder", icon: "🏢", name: "Idle Unicorn", desc: "Upgraded 5 total Startup Tycoon departments." },
+    { id: "ipo_prestige", icon: "🦄", name: "Serial IPO Founder", desc: "Completed an IPO Prestige in StartupTycoon.exe." },
+    { id: "buddy_squad", icon: "🤝", name: "Dream Team", desc: "Hired all 4 Animated Desktop Helper Buddies." },
+    { id: "net_surfer", icon: "🌐", name: "Chronically Online", desc: "Visited 3 parody websites inside GoonNet.exe." }
   ];
 
   const STORAGE_KEY = "goonos_trophies";
@@ -419,6 +423,10 @@
     else if (d.type === "exe_launched") unlockTrophy("exe_runner");
     else if (d.type === "shop_count_10") unlockTrophy("shop_tycoon");
     else if (d.type === "ad_interacted" && d.count >= 5) unlockTrophy("ad_survivor");
+    else if (d.type === "tycoon_5") unlockTrophy("tycoon_founder");
+    else if (d.type === "ipo_prestige") unlockTrophy("ipo_prestige");
+    else if (d.type === "buddy_squad_full") unlockTrophy("buddy_squad");
+    else if (d.type === "net_surfer_3") unlockTrophy("net_surfer");
   });
   let popupWrangledCount = 0;
   let synergyHits = 0;

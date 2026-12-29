@@ -1,0 +1,401 @@
+/* ==========================================
+   GoonOS™ os-tycoon.css — Startup Tycoon,
+   4 Animated SVG Helper Buddies, GoonNet
+   Browser & GoonTunes Beatbox
+   (Zero transform/filter on body or html!)
+   ========================================== */
+
+.os-tycoon-pill {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(168, 255, 53, 0.14);
+  border: 1px solid rgba(168, 255, 53, 0.45);
+  color: #a8ff35;
+  font-weight: 800;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   FLOATING ANIMATED SVG HELPER BUDDIES
+   ========================================== */
+.os-buddy-layer {
+  position: absolute;
+  inset: 0 0 48px 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.site-buddy-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 885;
+}
+
+.buddy-char {
+  position: fixed;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: left 1.4s ease, top 1.4s ease, transform 0.18s ease;
+  animation: buddyBob 2.2s ease-in-out infinite alternate;
+}
+
+.buddy-char:hover {
+  transform: scale(1.1);
+}
+
+.buddy-bubble {
+  max-width: 160px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: rgba(9, 14, 26, 0.94);
+  border: 1px solid rgba(56, 189, 248, 0.65);
+  color: #e0f2fe;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.buddy-svg-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 6px 14px rgba(56, 189, 248, 0.42));
+  transition: transform 0.2s ease;
+}
+
+.buddy-char.buddy-acting .buddy-svg-wrap {
+  transform: scale(1.2) translateY(-6px);
+  filter: drop-shadow(0 0 18px rgba(168, 255, 53, 0.9));
+}
+
+.buddy-name-pill {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(168, 255, 53, 0.55);
+  color: #a8ff35;
+  font-size: 0.6rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.duck-prop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: propSpin 0.45s linear infinite;
+}
+
+@keyframes propSpin {
+  from { transform: scaleX(1); }
+  50% { transform: scaleX(0.2); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes buddyBob {
+  from { margin-top: 0; }
+  to { margin-top: -7px; }
+}
+
+/* ==========================================
+   STARTUPTYCOON.EXE
+   ========================================== */
+.tyc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tyc-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tyc-stats > div {
+  padding: 7px 6px;
+  border-radius: 9px;
+  background: #020617;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  text-align: center;
+  font-size: 0.68rem;
+  color: #94a3b8;
+}
+
+.tyc-stats strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #a8ff35;
+}
+
+.tyc-click-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid #a8ff35;
+  background: linear-gradient(135deg, rgba(168, 255, 53, 0.22), rgba(56, 189, 248, 0.22));
+  color: #f8fafc;
+  font-size: 0.9rem;
+  font-weight: 900;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: transform 0.08s ease;
+}
+
+.tyc-click-btn:active {
+  transform: scale(0.97);
+}
+
+.tyc-event-box {
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  background: rgba(120, 53, 15, 0.28);
+  margin-bottom: 10px;
+  font-size: 0.76rem;
+}
+
+.tyc-event-box strong {
+  display: block;
+  color: #fde047;
+  margin-bottom: 6px;
+}
+
+.tyc-event-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.tyc-event-btns button {
+  flex: 1;
+  font-size: 0.72rem;
+  padding: 6px 8px;
+}
+
+.tyc-depts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.tyc-dept {
+  padding: 8px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.85);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.72rem;
+}
+
+.tyc-dept strong {
+  color: #f8fafc;
+  font-size: 0.78rem;
+}
+
+.tyc-dept small {
+  color: #94a3b8;
+  font-size: 0.66rem;
+}
+
+.tyc-dept button {
+  margin-top: 2px;
+  padding: 5px 7px;
+  font-size: 0.7rem;
+}
+
+.tyc-prestige-bar {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(126, 34, 206, 0.3), rgba(234, 88, 12, 0.25));
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+}
+
+/* ==========================================
+   BUDDIES.EXE
+   ========================================== */
+.bud-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bud-card {
+  padding: 10px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  font-size: 0.72rem;
+}
+
+.bud-card.hired {
+  border-color: #a8ff35;
+  background: linear-gradient(150deg, rgba(16, 185, 129, 0.16), rgba(15, 23, 42, 0.92));
+}
+
+.bud-svg-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 76px;
+}
+
+.bud-card small {
+  color: #94a3b8;
+  font-size: 0.66rem;
+  line-height: 1.3;
+}
+
+/* ==========================================
+   GOONNET.EXE PARODY BROWSER
+   ========================================== */
+.net-bar {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #020617;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: #7dd3fc;
+  margin-bottom: 8px;
+}
+
+.net-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 9px;
+}
+
+.net-tabs button {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.85);
+  color: #cbd5e1;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.net-tabs button.active {
+  border-color: #a8ff35;
+  color: #a8ff35;
+  background: rgba(168, 255, 53, 0.14);
+}
+
+.net-page {
+  min-height: 190px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #020617;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.net-post,
+.net-vc-card {
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.9);
+}
+
+/* ==========================================
+   GOONTUNES.EXE BEATBOX
+   ========================================== */
+.tunes-eq {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  height: 76px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #020617;
+  border: 1px solid rgba(192, 132, 252, 0.4);
+  margin-bottom: 10px;
+}
+
+.eq-bar {
+  width: 14px;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #a8ff35, #38bdf8, #c084fc);
+  transition: height 0.12s ease;
+}
+
+.tunes-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tunes-tracks button {
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.8);
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tunes-tracks button.active {
+  border-color: #c084fc;
+  color: #f3e8ff;
+  background: rgba(126, 34, 206, 0.35);
+}
+
+.tunes-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+}
+
+@media (max-width: 640px) {
+  .tyc-depts,
+  .bud-grid {
+    grid-template-columns: 1fr;
+  }
+  .os-tycoon-pill {
+    display: none;
+  }
+}

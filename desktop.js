@@ -1409,6 +1409,7 @@
   document.getElementById("launchDinoBtn")?.addEventListener("click", () => openOS("dino"));
   document.getElementById("launchSnakeBtn")?.addEventListener("click", () => openOS("snake"));
   document.getElementById("launchTermBtn")?.addEventListener("click", () => openOS("terminal"));
+  document.getElementById("launchTycoonBtn")?.addEventListener("click", () => openOS("tycoon"));
 
   // Escape closes OS overlay
   document.addEventListener("keydown", (e) => {
@@ -1416,4 +1417,18 @@
       closeOS();
     }
   });
+
+  window.GoonOS = {
+    registerApp: (id, meta, mounter) => {
+      APP_META[id] = meta;
+      MOUNTERS[id] = mounter;
+    },
+    addRunAlias: (alias, appId) => {
+      RUN_ALIASES[alias.toLowerCase()] = appId;
+    },
+    openOS,
+    openApp,
+    closeOS,
+    isOpen: () => !overlay.hidden
+  };
 })();
