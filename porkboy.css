@@ -169,3 +169,163 @@
   font-weight: 800;
   white-space: nowrap;
 }
+
+/* ==========================================
+   PORK BOY 9-LAYER VISUAL SVG EVOLUTION
+   ========================================== */
+.pb-fx-flame,
+.pb-fx-aegis,
+.pb-fx-visor,
+.pb-fx-boots,
+.pb-fx-armor,
+.pb-fx-storm,
+.pb-fx-dome,
+.pb-fx-cosmic,
+.pb-fx-omega {
+  display: none;
+}
+
+.porkboy-char.pb-u-flame_spatula .pb-fx-flame {
+  display: inline;
+  animation: pbFlicker 0.25s ease-in-out infinite alternate;
+}
+.porkboy-char.pb-u-parry_aegis .pb-fx-aegis { display: inline; }
+.porkboy-char.pb-u-cyber_visor .pb-fx-visor { display: inline; }
+.porkboy-char.pb-u-arcade_boots .pb-fx-boots {
+  display: inline;
+  animation: pbFlicker 0.2s ease-in-out infinite alternate;
+}
+.porkboy-char.pb-u-brisket_armor .pb-fx-armor { display: inline; }
+.porkboy-char.pb-u-thunder_cape .pb-fx-storm {
+  display: inline;
+  animation: pbFlicker 0.3s ease-in-out infinite alternate;
+}
+.porkboy-char.pb-u-twin_clones .pb-fx-dome { display: inline; }
+.porkboy-char.pb-u-gravity_hammer .pb-fx-cosmic { display: inline; }
+.porkboy-char.pb-u-omega_nova .pb-fx-omega { display: inline; }
+
+@keyframes pbFlicker {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
+}
+
+/* Locked Next-Wave Popup Nudge */
+.modal-locked-nudge {
+  animation: lockedNudge 0.32s ease;
+}
+
+@keyframes lockedNudge {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  75% { transform: translateX(-6px); }
+}
+
+/* ==========================================
+   FOLLOWING LIVE FOUNDER STATUS DOCK
+   ========================================== */
+.status-dock {
+  position: fixed;
+  right: 16px;
+  bottom: 44px;
+  z-index: 640;
+  width: 224px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(9, 14, 26, 0.92);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(168, 255, 53, 0.42);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+  color: #f8fafc;
+  font-size: 0.74rem;
+}
+
+.sd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.sd-title {
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #a8ff35;
+}
+
+.sd-head-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.sd-mini-btn {
+  width: 23px;
+  height: 21px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(30, 41, 59, 0.85);
+  color: #f8fafc;
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.sd-mini-btn:hover {
+  border-color: #a8ff35;
+  color: #a8ff35;
+}
+
+.sd-currencies {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 8px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: rgba(2, 6, 23, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.sd-currencies strong {
+  color: #facc15;
+}
+
+.sd-details {
+  margin-top: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.status-dock.collapsed .sd-details {
+  display: none;
+}
+
+.sd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.7rem;
+  color: #cbd5e1;
+}
+
+.sd-row strong {
+  color: #7dd3fc;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .status-dock {
+    width: 178px;
+    right: 8px;
+    bottom: 42px;
+    padding: 7px 9px;
+  }
+}

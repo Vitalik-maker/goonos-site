@@ -1387,19 +1387,50 @@
   <div id="porkBoyChar" class="porkboy-char" hidden aria-live="polite">
     <span class="porkboy-bubble" id="porkBoyBubble">PORK BOY IS HERE!</span>
     <svg class="porkboy-svg" viewBox="0 0 160 175" width="122" height="134" aria-hidden="true">
+      <!-- Upgrade Layer: Shield Dome Ring -->
+      <g class="pb-fx-dome">
+        <ellipse cx="80" cy="92" rx="74" ry="74" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" stroke-width="3" stroke-dasharray="10 6" />
+      </g>
+      <!-- Upgrade Layer: Omega Wings & Crown -->
+      <g class="pb-fx-omega">
+        <path d="M52 72 Q6 24 4 68 Q26 74 16 102 Q38 96 52 94 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="2.5" />
+        <path d="M108 72 Q154 24 156 68 Q134 74 144 102 Q122 96 108 94 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="2.5" />
+        <polygon points="56,22 64,2 76,16 80,0 84,16 96,2 104,22" fill="#facc15" stroke="#92400e" stroke-width="2" />
+      </g>
+      <!-- Upgrade Layer: Storm Cape Lightning -->
+      <g class="pb-fx-storm">
+        <polyline points="22,68 10,88 26,96 14,122" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+        <polyline points="42,126 30,148 48,152 38,170" fill="none" stroke="#a855f7" stroke-width="3.5" stroke-linecap="round" />
+      </g>
       <!-- Fluttering Hero Cape -->
       <path class="pb-cape" d="M52 68 Q12 96 18 148 Q58 134 78 118 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5" />
       <!-- Golden Brisket Shield -->
       <g class="pb-shield">
+        <g class="pb-fx-aegis">
+          <polygon points="34,62 56,74 58,108 36,128 12,110 12,76" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="3" />
+        </g>
         <path d="M18 82 L48 74 L52 108 Q36 124 20 110 Z" fill="#facc15" stroke="#713f12" stroke-width="3" />
         <text x="35" y="102" text-anchor="middle" font-size="14" font-weight="900" fill="#7f1d1d">🥩</text>
       </g>
       <!-- Heroic Body -->
       <rect x="52" y="72" width="56" height="58" rx="18" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="3.5" />
+      <!-- Upgrade Layer: Brisket Armor Pauldrons & Plate -->
+      <g class="pb-fx-armor">
+        <path d="M44 74 Q54 60 66 74 L60 88 L46 84 Z" fill="#facc15" stroke="#713f12" stroke-width="2.2" />
+        <path d="M116 74 Q106 60 94 74 L100 88 L114 84 Z" fill="#facc15" stroke="#713f12" stroke-width="2.2" />
+        <rect x="54" y="114" width="52" height="10" rx="5" fill="#facc15" stroke="#713f12" stroke-width="2" />
+      </g>
       <text x="80" y="106" text-anchor="middle" fill="#fef08a" font-size="18" font-weight="900" font-family="sans-serif">P</text>
       <!-- Legs -->
       <rect x="58" y="126" width="16" height="28" rx="8" fill="#1e293b" />
       <rect x="86" y="126" width="16" height="28" rx="8" fill="#1e293b" />
+      <!-- Upgrade Layer: Arcade Jet Boots -->
+      <g class="pb-fx-boots">
+        <rect x="54" y="144" width="22" height="12" rx="4" fill="#a8ff35" stroke="#14532d" stroke-width="2" />
+        <rect x="84" y="144" width="22" height="12" rx="4" fill="#a8ff35" stroke="#14532d" stroke-width="2" />
+        <polygon points="58,156 65,172 72,156" fill="#38bdf8" />
+        <polygon points="88,156 95,172 102,156" fill="#38bdf8" />
+      </g>
       <!-- Head -->
       <ellipse cx="80" cy="46" rx="34" ry="30" fill="#fbcfe8" stroke="#831843" stroke-width="3" />
       <!-- Cute Pig Ears -->
@@ -1408,12 +1439,27 @@
       <!-- Glowing Hero Visor -->
       <rect x="54" y="34" width="52" height="15" rx="7" fill="#05070c" stroke="#38bdf8" stroke-width="2" />
       <rect x="59" y="38" width="42" height="7" rx="3.5" fill="#38bdf8" />
+      <!-- Upgrade Layer: Cyber Minion Visor -->
+      <g class="pb-fx-visor">
+        <line x1="112" y1="42" x2="120" y2="24" stroke="#a8ff35" stroke-width="2.5" />
+        <circle cx="120" cy="22" r="4" fill="#a8ff35" />
+        <circle cx="94" cy="41.5" r="7" fill="none" stroke="#a8ff35" stroke-width="2" />
+        <line x1="86" y1="41.5" x2="102" y2="41.5" stroke="#a8ff35" stroke-width="1.5" />
+      </g>
       <!-- Snout -->
       <ellipse cx="80" cy="58" rx="12" ry="8" fill="#f472b6" stroke="#831843" stroke-width="2" />
       <circle cx="76" cy="58" r="2" fill="#831843" />
       <circle cx="84" cy="58" r="2" fill="#831843" />
       <!-- Spatula Sword -->
       <g class="pb-sword">
+        <g class="pb-fx-cosmic">
+          <ellipse cx="120" cy="30" rx="22" ry="8" fill="none" stroke="#c084fc" stroke-width="3" transform="rotate(-24 120 30)" />
+          <circle cx="102" cy="18" r="3" fill="#fef08a" />
+          <circle cx="139" cy="24" r="3" fill="#38bdf8" />
+        </g>
+        <g class="pb-fx-flame">
+          <path d="M106 24 Q112 2 120 14 Q126 0 134 24 Z" fill="#f97316" stroke="#fef08a" stroke-width="1.6" />
+        </g>
         <rect x="116" y="42" width="7" height="58" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
         <rect x="108" y="20" width="24" height="26" rx="5" fill="#facc15" stroke="#713f12" stroke-width="2.5" />
         <line x1="114" y1="26" x2="114" y2="40" stroke="#713f12" stroke-width="2" />
@@ -1449,7 +1495,7 @@
       <p id="gameEndBody">You bonked Greg out of the DOM!</p>
       <button id="gameReplayBtn" class="btn-primary btn-lg">🔄 Play Next Wave</button>
       <button id="gameWave6Btn" class="btn-danger btn-lg" hidden>👾 Skip to Wave 6 (Minion Raid)</button>
-      <button id="gameEndCloseBtn" class="btn-ghost btn-lg">Return to Site</button>
+      <button id="gameEndCloseBtn" class="btn-ghost btn-lg">✕ Cancel / Return to Site</button>
     </div>
   </div>
 
@@ -1613,6 +1659,31 @@
 
   <!-- Toast Stack -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Following Live Founder Status Dock -->
+  <aside id="founderStatusDock" class="status-dock" aria-label="Live Founder Status">
+    <div class="sd-head">
+      <span class="sd-title">📊 LIVE STATUS</span>
+      <div class="sd-head-btns">
+        <button id="sdOsBtn" class="sd-mini-btn" title="Open GoonOS">🖥️</button>
+        <button id="sdShopBtn" class="sd-mini-btn" title="Jump to Shop">🏪</button>
+        <button id="statusDockToggle" class="sd-mini-btn" title="Collapse/Expand">−</button>
+      </div>
+    </div>
+    <div class="sd-currencies">
+      <span>🪙 <strong id="sdCoins">100</strong></span>
+      <span>🥩 <strong id="sdBrisket">10</strong></span>
+      <span>💎 <strong id="sdEquity">15</strong></span>
+      <span>🔥 <strong id="sdShards">2</strong></span>
+    </div>
+    <div class="sd-details" id="sdDetails">
+      <div class="sd-row"><span>Valuation</span><strong id="sdVal">$14.20B</strong></div>
+      <div class="sd-row"><span>$GOON Stock</span><strong id="sdStock">$421</strong></div>
+      <div class="sd-row"><span>Tycoon</span><strong id="sdTycoon">+0 🪙/5s</strong></div>
+      <div class="sd-row"><span>Pork Boy</span><strong id="sdPork">🔒 Locked</strong></div>
+      <div class="sd-row"><span>Trophies</span><strong id="sdTrophies">0/70</strong></div>
+    </div>
+  </aside>
 
   <footer class="site-footer">
     <div class="container footer-inner">

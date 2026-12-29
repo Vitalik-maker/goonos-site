@@ -1910,8 +1910,15 @@ function endGame(won) {
 
 gameEndOverlay.addEventListener("click", (e) => {
   if (e.target === gameEndOverlay) {
-    gameEndOverlay.hidden = true;
-    stopGregGame();
+    const box = gameEndOverlay.querySelector(".game-end-box");
+    playSound("duck");
+    showToast("Use the Cancel / Return to Site button to close this popup.");
+    if (box) {
+      box.classList.remove("modal-locked-nudge");
+      void box.offsetWidth;
+      box.classList.add("modal-locked-nudge");
+      setTimeout(() => box.classList.remove("modal-locked-nudge"), 320);
+    }
   }
 });
 

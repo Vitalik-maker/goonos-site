@@ -124,6 +124,16 @@
     "BEGONE, CHAOS GREMLIN!"
   ];
 
+  function getPorkBoyTitle() {
+    const n = pbUpgrades.size;
+    if (n >= 9) return "MYTHIC SERIES-Ω PORK BOY";
+    if (n >= 7) return "Storm Champion";
+    if (n >= 5) return "Cyber Paladin";
+    if (n >= 3) return "Armored Hero";
+    if (n >= 1) return "Spatula Knight";
+    return "Rookie Piglet";
+  }
+
   function renderPorkBoyUpgrades() {
     if (porkBoyUpgradesEl) {
       porkBoyUpgradesEl.innerHTML = PB_UPGRADE_DEFS.map((u) => {
@@ -132,6 +142,9 @@
       }).join("");
     }
     if (porkBoyChar) {
+      PB_UPGRADE_DEFS.forEach((u) => {
+        porkBoyChar.classList.toggle(`pb-u-${u.id}`, pbUpgrades.has(u.id));
+      });
       porkBoyChar.classList.toggle("pb-upgraded", pbUpgrades.size >= 2);
       porkBoyChar.classList.toggle("pb-omega", pbUpgrades.has("omega_nova") || pbUpgrades.size >= 5);
     }
@@ -187,7 +200,7 @@
     if (porkBoyUnlocked) {
       if (porkBoyStatus) {
         porkBoyStatus.classList.add("unlocked");
-        porkBoyStatus.innerHTML = `✅ <strong>PORK BOY UNLOCKED (Lv.${1 + pbUpgrades.size})!</strong> Auto-rescues below 45% HP &amp; callable in the Greg HUD!`;
+        porkBoyStatus.innerHTML = `✅ <strong>${getPorkBoyTitle()} (Lv.${1 + pbUpgrades.size})!</strong> Auto-rescues below 45% HP &amp; callable in the Greg HUD!`;
       }
       if (callPorkBoyBtn) callPorkBoyBtn.hidden = false;
     }
@@ -755,4 +768,62 @@
       }
     });
   }
+
+  // ==========================================
+  // FOLLOWING LIVE FOUNDER STATUS DOCK
+  // ==========================================
+  const statusDock = document.getElementById("founderStatusDock");
+  const statusDockToggle = document.getElementById("statusDockToggle");
+  if (statusDockToggle && statusDock) {
+    statusDockToggle.addEventListener("click", () => {
+      statusDock.classList.toggle("collapsed");
+      statusDockToggle.textContent = statusDock.classList.contains("collapsed") ? "+" : "−";
+    });
+  }
+  document.getElementById("sdOsBtn")?.addEventListener("click", () => {
+    if (window.GoonOS && window.GoonOS.openOS) window.GoonOS.openOS();
+  });
+  document.getElementById("sdShopBtn")?.addEventListener("click", () => {
+    document.getElementById("shopSection")?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  function updateFounderStatusDock() {
+    if (WALLET && WALLET.get) {
+      const w = WALLET.get();
+      const c = document.getElementById("sdCoins");
+      const b = document.getElementById("sdBrisket");
+      const e = document.getElementById("sdEquity");
+      const s = document.getElementById("sdShards");
+      if (c) c.textContent = Math.floor(w.coins).toLocaleString();
+      if (b) b.textContent = Math.floor(w.brisket).toLocaleString();
+      if (e) e.textContent = Math.floor(w.equity).toLocaleString();
+      if (s) s.textContent = Math.floor(w.shards).toLocaleString();
+    }
+    const valEl = document.getElementById("sdVal");
+    if (valEl && API.getValuation) {
+      const v = API.getValuation();
+      valEl.textContent = v >= 1000 ? `$${(v / 1000).toFixed(2)}T` : `$${v.toFixed(2)}B`;
+    }
+    const stkEl = document.getElementById("sdStock");
+    if (stkEl && API.getStockPrice) stkEl.textContent = `$${Math.round(API.getStockPrice())}`;
+    const tycEl = document.getElementById("sdTycoon");
+    const tycPill = document.getElementById("osTycoonRate");
+    if (tycEl && tycPill) tycEl.textContent = tycPill.textContent.replace(/^🏢\s*/, "");
+    const porkEl = document.getElementById("sdPork");
+    if (porkEl) {
+      if (porkBoyUnlocked) {
+        const st = computePbStats();
+        porkEl.textContent = `Lv.${1 + pbUpgrades.size} • ${Math.round(pbHp)}/${st.maxHp} • ${st.strikeDmg}⚔️`;
+      } else {
+        porkEl.textContent = "🔒 Locked";
+      }
+    }
+    const trEl = document.getElementById("sdTrophies");
+    const trCount = document.getElementById("trophyCount");
+    if (trEl && trCount) trEl.textContent = trCount.textContent;
+  }
+
+  updateFounderStatusDock();
+  setInterval(updateFounderStatusDock, 800);
+  window.addEventListener("goon:event", updateFounderStatusDock);
 })();

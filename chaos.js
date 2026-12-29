@@ -393,7 +393,7 @@
       if (!updateOverlay.hidden) closeOsUpdate();
       [
         "fullscreenAd", "screamerOverlay", "dnpModal",
-        "termModal", "trophyModal", "gameEndOverlay"
+        "termModal", "trophyModal"
       ].forEach((id) => {
         const el = document.getElementById(id);
         if (el && !el.hidden) el.hidden = true;

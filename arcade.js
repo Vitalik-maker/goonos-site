@@ -622,6 +622,7 @@
     const strong = document.createElement("strong");
     strong.textContent = "Mark Pork AI: ";
     const textSpan = document.createElement("span");
+
     botEl.appendChild(strong);
     botEl.appendChild(textSpan);
     porkLog.appendChild(botEl);
