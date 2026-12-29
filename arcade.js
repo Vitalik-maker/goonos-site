@@ -187,7 +187,9 @@
     { id: "tycoon_founder", icon: "🏢", name: "Idle Unicorn", desc: "Upgraded 5 total Startup Tycoon departments." },
     { id: "ipo_prestige", icon: "🦄", name: "Serial IPO Founder", desc: "Completed an IPO Prestige in StartupTycoon.exe." },
     { id: "buddy_squad", icon: "🤝", name: "Dream Team", desc: "Hired all 4 Animated Desktop Helper Buddies." },
-    { id: "net_surfer", icon: "🌐", name: "Chronically Online", desc: "Visited 3 parody websites inside GoonNet.exe." }
+    { id: "net_surfer", icon: "🌐", name: "Chronically Online", desc: "Visited 3 parody websites inside GoonNet.exe." },
+    { id: "minion_collector", icon: "🧬", name: "Bestiary Slayer", desc: "Defeated 3 different Greg minion types." },
+    { id: "pork_legend", icon: "👑", name: "Mythic Pork Boy", desc: "Unlocked 7+ Pork Boy upgrades." }
   ];
 
   const STORAGE_KEY = "goonos_trophies";
@@ -405,7 +407,13 @@
     else if (d.type === "os_booted") unlockTrophy("os_boot");
     else if (d.type === "dino_300") unlockTrophy("dino_runner");
     else if (d.type === "snake_8") unlockTrophy("snake_chef");
-    else if (d.type === "minion_defeated") unlockTrophy("minion_slayer");
+    else if (d.type === "minion_defeated") {
+      unlockTrophy("minion_slayer");
+      if (d.kind) {
+        defeatedMinionKinds.add(d.kind);
+        if (defeatedMinionKinds.size >= 3) unlockTrophy("minion_collector");
+      }
+    }
     else if (d.type === "wave6_reached") unlockTrophy("wave6_survivor");
     else if (d.type === "illusion_busted") {
       illusionBustedCount += 1;
@@ -427,11 +435,13 @@
     else if (d.type === "ipo_prestige") unlockTrophy("ipo_prestige");
     else if (d.type === "buddy_squad_full") unlockTrophy("buddy_squad");
     else if (d.type === "net_surfer_3") unlockTrophy("net_surfer");
+    else if (d.type === "pb_legend") unlockTrophy("pork_legend");
   });
   let popupWrangledCount = 0;
   let synergyHits = 0;
   let illusionBustedCount = 0;
   let termCmdCount = 0;
+  const defeatedMinionKinds = new Set();
 
   window.GoonArcade = {
     unlockTrophy,

@@ -79,7 +79,7 @@
       </nav>
       <div class="header-cta">
         <button id="openOsBtn" class="btn-pivot">🖥️ GoonOS</button>
-        <button id="trophyBtn" class="icon-btn trophy-pill" title="Billionaire Achievements">🏆 <span id="trophyCount">0/68</span></button>
+        <button id="trophyBtn" class="icon-btn trophy-pill" title="Billionaire Achievements">🏆 <span id="trophyCount">0/70</span></button>
         <button id="resetChaosBtn" class="icon-btn" title="Restore Dark Mode & Fix All Chaos">🌙</button>
         <button id="chillModeBtn" class="icon-btn" title="Pause/Resume Auto-Chaos">🤪</button>
         <button id="soundToggle" class="icon-btn" title="Toggle comedy sound effects">🔊</button>
@@ -464,6 +464,27 @@
           <div class="shop-cost">🪙 60 GoonCoins</div>
           <button class="btn-secondary full-btn shop-buy-btn" data-upgrade="confetti_nuke">Fire Nuke!</button>
         </div>
+        <div class="glass-card shop-card" data-upgrade="pb_armor">
+          <span class="shop-ico">🥩</span>
+          <h3>Pork Boy Brisket Armor</h3>
+          <p>Grants Pork Boy <strong>+80 Max HP</strong>, <strong>-35% dmg taken</strong> &amp; +10 HP regen/turn!</p>
+          <div class="shop-cost">🪙 130 + 🥩 30 Brisket</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="pb_armor">Equip Armor</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="pb_storm">
+          <span class="shop-ico">🌩️</span>
+          <h3>Pork Boy Storm Cape</h3>
+          <p><strong>+16 DMG</strong> &amp; unlocks <strong>Chain Lightning</strong> hitting Greg &amp; all minions!</p>
+          <div class="shop-cost">🪙 150 + 🔥 3 Shards</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="pb_storm">Equip Cape</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="pb_holo">
+          <span class="shop-ico">🛡️</span>
+          <h3>Pork Boy Shield Dome</h3>
+          <p>Deploys a <strong>Shield Dome</strong> every 3rd turn (+15 Site HP, +20 Pork HP, blocks hit).</p>
+          <div class="shop-cost">🪙 180 + 💎 20 Equity</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="pb_holo">Install Dome</button>
+        </div>
       </div>
     </section>
 
@@ -752,6 +773,7 @@
           <input id="sunscreenSlider" type="range" min="30" max="9999" value="30" class="hype-slider" />
           <p id="sunscreenCaption" class="bunker-caption">SPF 30 — Mildly sunlit human.</p>
           <button id="surfClaimBtn" class="btn-secondary full-btn">🏄 Catch Wave (+8 🥩)</button>
+          <button id="forgeCosmicBtn" class="btn-secondary full-btn" style="margin-top:8px;">🔨 Forge Cosmic Spatula (160 🪙 + 40 🥩)</button>
         </div>
       </div>
     </section>
@@ -1192,6 +1214,12 @@
         <div class="gh-bar"><div id="gregHpFill" class="gh-fill greg-fill" style="width:100%"></div></div>
         <strong id="gregHpText">100</strong>
       </div>
+      <div class="gh-bar-row" id="pbHudRow" hidden>
+        <span>Pork HP</span>
+        <div class="gh-bar"><div id="pbHpFill" class="gh-fill pb-hud-fill" style="width:100%"></div></div>
+        <strong id="pbHpText">100/100</strong>
+        <span id="pbDmgBadge" class="pb-dmg-badge">⚔️ 25 DMG</span>
+      </div>
     </div>
     <div class="gh-meta">
       <span>Score: <strong id="gameScore">0</strong></span>
@@ -1393,6 +1421,10 @@
         <line x1="126" y1="26" x2="126" y2="40" stroke="#713f12" stroke-width="2" />
       </g>
     </svg>
+    <div id="pbCharStats" class="pb-char-stats">
+      <div class="pb-hp-bar"><div id="pbCharHpFill" class="pb-hp-fill" style="width:100%"></div></div>
+      <span id="pbCharStatText">HP 100/100 • ⚔️ 25 DMG</span>
+    </div>
   </div>
 
   <!-- 5-Step "DO NOT PRESS" Warning Gauntlet Modal -->
@@ -1487,7 +1519,7 @@
       <button id="closeTrophyBtn" class="modal-close" aria-label="Close trophy room">✕</button>
       <span class="section-kicker">FOUNDER HALL OF FAME</span>
       <h2 id="trophyTitle">🏆 Billionaire Trophy Room</h2>
-      <p class="modal-copy">Progress auto-saves in your browser. Collect all 68 badges of questionable genius.</p>
+      <p class="modal-copy">Progress auto-saves in your browser. Collect all 70 badges of questionable genius.</p>
       <div id="trophyList" class="trophy-grid"></div>
     </div>
   </div>

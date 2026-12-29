@@ -1599,6 +1599,10 @@ function throwElementAtPorkBoy() {
       return;
     }
 
+    if (window.GoonPorkBoy && window.GoonPorkBoy.isActive() && window.GoonPorkBoy.damagePorkBoy) {
+      window.GoonPorkBoy.damagePorkBoy(18, "THROWN CARD!");
+    }
+
     spawnExplosion(dx, dy, 28, ["#facc15", "#f97316", "#ef4444", "#e2e8f0"]);
     spawnShockwave(dx, dy, "#f97316");
     spawnFloatPop(dx, dy - 18, "💥 THROWN CARD!", "#fb923c");

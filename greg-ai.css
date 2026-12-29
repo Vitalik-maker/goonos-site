@@ -102,6 +102,36 @@
   filter: drop-shadow(0 0 12px rgba(74, 222, 128, 0.7));
 }
 
+.greg-minion.mini-frost .minion-svg-wrap {
+  filter: drop-shadow(0 0 12px rgba(125, 211, 252, 0.8));
+}
+
+.greg-minion.mini-bomber .minion-svg-wrap {
+  filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.75));
+}
+
+.greg-minion.mini-vamp .minion-svg-wrap {
+  filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.8));
+}
+
+.vamp-wing-l,
+.vamp-wing-r {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wingFlap 0.42s ease-in-out infinite alternate;
+}
+
+.vamp-wing-r { animation-direction: alternate-reverse; }
+
+.bomb-pack {
+  animation: bombBlink 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes bombBlink {
+  from { opacity: 0.78; }
+  to { opacity: 1; }
+}
+
 .greg-minion.minion-acting .minion-svg-wrap {
   transform: scale(1.18) translateY(-4px);
 }
@@ -153,6 +183,9 @@
 .greg-minion.mini-pyro .minion-name { border-color: #f97316; color: #fed7aa; }
 .greg-minion.mini-sab .minion-name { border-color: #38bdf8; color: #bae6fd; }
 .greg-minion.mini-heal .minion-name { border-color: #4ade80; color: #bbf7d0; }
+.greg-minion.mini-frost .minion-name { border-color: #7dd3fc; color: #e0f2fe; }
+.greg-minion.mini-bomber .minion-name { border-color: #facc15; color: #fef08a; }
+.greg-minion.mini-vamp .minion-name { border-color: #ef4444; color: #fecaca; }
 
 .minion-hp {
   width: 82%;
@@ -175,6 +208,18 @@
 
 .greg-minion.mini-heal .minion-hp-fill {
   background: linear-gradient(90deg, #22c55e, #86efac);
+}
+
+.greg-minion.mini-frost .minion-hp-fill {
+  background: linear-gradient(90deg, #0284c7, #bae6fd);
+}
+
+.greg-minion.mini-bomber .minion-hp-fill {
+  background: linear-gradient(90deg, #dc2626, #facc15);
+}
+
+.greg-minion.mini-vamp .minion-hp-fill {
+  background: linear-gradient(90deg, #7f1d1d, #f472b6);
 }
 
 .minion-hit .minion-svg-wrap {

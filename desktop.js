@@ -808,8 +808,10 @@
           return;
         }
         if (arg === "minion") {
-          if (window.GoonGregAI) window.GoonGregAI.spawnMinion("pyro");
-          print("🔥 Spawned Pyro Imp minion!", "term-line-err");
+          const valid = ["pyro", "sab", "heal", "frost", "bomber", "vamp"];
+          const req = valid.includes(parts[2]) ? parts[2] : valid[Math.floor(Math.random() * valid.length)];
+          if (window.GoonGregAI) window.GoonGregAI.spawnMinion(req);
+          print(`👾 Spawned '${req}' minion! (types: ${valid.join(", ")})`, "term-line-err");
           return;
         }
         if (arg === "trap") {

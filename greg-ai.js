@@ -102,6 +102,55 @@
         <line x1="78" y1="84" x2="84" y2="28" stroke="#713f12" stroke-width="4" stroke-linecap="round"/>
         <polygon points="84,12 93,24 84,36 75,24" fill="#4ade80" stroke="#dcfce7" stroke-width="1.8"/>
       </g>
+    </svg>`,
+    frost: `<svg viewBox="0 0 100 106" width="86" height="92" aria-hidden="true">
+      <ellipse cx="50" cy="96" rx="22" ry="6" fill="rgba(0,0,0,0.4)"/>
+      <path d="M30 50 C30 38,70 38,70 50 L74 84 C74 91,26 91,26 84 Z" fill="#0369a1" stroke="#e0f2fe" stroke-width="2.2"/>
+      <path d="M34 52 Q50 62 66 52 L64 60 Q50 68 36 60 Z" fill="#7dd3fc"/>
+      <polygon points="36,28 28,6 44,20" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+      <polygon points="64,28 72,6 56,20" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+      <circle cx="50" cy="39" r="18" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="2.2"/>
+      <ellipse cx="42" cy="37" rx="5" ry="6" fill="#e0f2fe"/>
+      <ellipse cx="58" cy="37" rx="5" ry="6" fill="#e0f2fe"/>
+      <circle cx="43" cy="38" r="2.2" fill="#0c4a6e"/>
+      <circle cx="57" cy="38" r="2.2" fill="#0c4a6e"/>
+      <g class="frost-staff">
+        <line x1="78" y1="84" x2="84" y2="26" stroke="#bae6fd" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="84,8 92,24 84,34 76,24" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.8"/>
+      </g>
+    </svg>`,
+    bomber: `<svg viewBox="0 0 100 106" width="86" height="92" aria-hidden="true">
+      <ellipse cx="50" cy="96" rx="22" ry="6" fill="rgba(0,0,0,0.4)"/>
+      <g class="bomb-pack">
+        <rect x="20" y="42" width="12" height="32" rx="4" fill="#dc2626" stroke="#fef08a" stroke-width="1.8"/>
+        <circle cx="26" cy="48" r="3" fill="#fef08a"/>
+      </g>
+      <path d="M32 50 C32 40,68 40,68 50 L72 82 C72 89,28 89,28 82 Z" fill="#b45309" stroke="#451a03" stroke-width="2.5"/>
+      <text x="50" y="72" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="900" font-family="sans-serif">TNT</text>
+      <circle cx="50" cy="38" r="18" fill="#f59e0b" stroke="#451a03" stroke-width="2.5"/>
+      <rect x="31" y="28" width="38" height="14" rx="7" fill="#1e293b" stroke="#fef08a" stroke-width="2"/>
+      <circle cx="42" cy="35" r="5" fill="#fef08a"/>
+      <circle cx="58" cy="35" r="5" fill="#fef08a"/>
+      <circle cx="42" cy="35" r="2" fill="#dc2626"/>
+      <circle cx="58" cy="35" r="2" fill="#dc2626"/>
+      <circle cx="80" cy="56" r="11" fill="#0f172a" stroke="#f97316" stroke-width="2"/>
+      <path d="M84 46 Q92 38 88 30" fill="none" stroke="#fef08a" stroke-width="2.5"/>
+      <circle cx="88" cy="28" r="4" fill="#ef4444"/>
+    </svg>`,
+    vamp: `<svg viewBox="0 0 100 106" width="86" height="92" aria-hidden="true">
+      <g class="vamp-wing-l"><path d="M28 52 Q4 28 2 56 Q16 62 8 78 Q22 72 28 76 Z" fill="#450a0a" stroke="#ef4444" stroke-width="2"/></g>
+      <g class="vamp-wing-r"><path d="M72 52 Q96 28 98 56 Q84 62 92 78 Q78 72 72 76 Z" fill="#450a0a" stroke="#ef4444" stroke-width="2"/></g>
+      <ellipse cx="50" cy="96" rx="22" ry="6" fill="rgba(0,0,0,0.4)"/>
+      <path d="M28 46 L50 34 L72 46 L68 58 L32 58 Z" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
+      <path d="M32 52 C32 42,68 42,68 52 L72 86 C72 92,28 92,28 86 Z" fill="#1e1b4b" stroke="#ef4444" stroke-width="2.2"/>
+      <circle cx="50" cy="37" r="17" fill="#581c87" stroke="#ef4444" stroke-width="2"/>
+      <ellipse cx="42" cy="35" rx="4.5" ry="5.5" fill="#fecaca"/>
+      <ellipse cx="58" cy="35" rx="4.5" ry="5.5" fill="#fecaca"/>
+      <circle cx="43" cy="36" r="2.2" fill="#dc2626"/>
+      <circle cx="57" cy="36" r="2.2" fill="#dc2626"/>
+      <path d="M40 46 Q50 52 60 46" fill="none" stroke="#1e1b4b" stroke-width="2"/>
+      <polygon points="43,46 45,54 47,46" fill="#fff"/>
+      <polygon points="53,46 55,54 57,46" fill="#fff"/>
     </svg>`
   };
 
@@ -127,7 +176,10 @@
   const MINION_DEFS = {
     pyro: { ico: "🔥", name: "Pyro Imp", hp: 40, cls: "mini-pyro", interval: 6200 },
     sab: { ico: "🛠️", name: "Saboteur Bot", hp: 45, cls: "mini-sab", interval: 7200 },
-    heal: { ico: "💉", name: "Heal Gremlin", hp: 40, cls: "mini-heal", interval: 6500 }
+    heal: { ico: "💉", name: "Heal Gremlin", hp: 40, cls: "mini-heal", interval: 6500 },
+    frost: { ico: "❄️", name: "Frost Gremlin", hp: 50, cls: "mini-frost", interval: 6600 },
+    bomber: { ico: "💣", name: "Popup Bomber", hp: 45, cls: "mini-bomber", interval: 7000 },
+    vamp: { ico: "🧛", name: "Equity Vampire", hp: 55, cls: "mini-vamp", interval: 6400 }
   };
 
   function destroyMinion(m, defeated = true) {
@@ -178,7 +230,7 @@
       <div class="minion-hp"><div class="minion-hp-fill" style="width:100%"></div></div>
     `;
 
-    const m = { kind, hp: def.hp, maxHp: def.hp, el, dead: false, timer: null, moveTimer: null };
+    const m = { kind, hp: def.hp, maxHp: def.hp, el, dead: false, alt: false, timer: null, moveTimer: null };
     el.addEventListener("click", (e) => {
       e.stopPropagation();
       if (!API.isGameActive()) return;
@@ -203,38 +255,128 @@
       if (m.dead || !API.isGameActive()) return;
       el.classList.add("minion-acting");
       setTimeout(() => el.classList.remove("minion-acting"), 450);
+      m.alt = !m.alt;
       const mr = el.getBoundingClientRect();
       const mx = mr.left + mr.width / 2;
       const my = mr.top + mr.height / 2;
+      const pbActive = !!(window.GoonPorkBoy && window.GoonPorkBoy.isActive());
 
       if (kind === "pyro") {
-        const targets = API.getVisibleTargetCards();
-        const victim = targets[Math.floor(Math.random() * targets.length)];
-        if (victim) {
-          const vr = victim.getBoundingClientRect();
-          const vx = vr.left + vr.width / 2;
-          const vy = Math.max(95, Math.min(window.innerHeight - 85, vr.top + 30));
-          API.drawLightning(mx, my, vx, vy, "#f97316");
-          if (API.isFireproof && !API.isFireproof()) {
-            victim.classList.add("on-fire");
-            API.burningEls.add(victim);
+        if (m.alt && pbActive && window.GoonPorkBoy.damagePorkBoy) {
+          const pr = window.GoonPorkBoy.getRect();
+          API.drawLightning(mx, my, pr.left + pr.width / 2, pr.top + pr.height / 2, "#f97316");
+          window.GoonPorkBoy.damagePorkBoy(10, "IMP FIRE!");
+        } else {
+          const targets = API.getVisibleTargetCards();
+          const victim = targets[Math.floor(Math.random() * targets.length)];
+          if (victim) {
+            const vr = victim.getBoundingClientRect();
+            const vx = vr.left + vr.width / 2;
+            const vy = Math.max(95, Math.min(window.innerHeight - 85, vr.top + 30));
+            API.drawLightning(mx, my, vx, vy, "#f97316");
+            if (API.isFireproof && !API.isFireproof()) {
+              victim.classList.add("on-fire");
+              API.burningEls.add(victim);
+            }
+            if (API.damageSite) API.damageSite(m.alt ? 4 : 3);
+            API.spawnFloatPop(vx, vy - 12, m.alt ? "🔥 CINDER VOLLEY!" : "🔥 IMP SPARK!", "#fb923c");
           }
-          if (API.damageSite) API.damageSite(3);
-          API.spawnFloatPop(vx, vy - 12, "🔥 IMP SPARK!", "#fb923c");
         }
       } else if (kind === "sab") {
-        if (WALLET && WALLET.spend("coins", 5)) {
-          API.spawnFloatPop(mx, Math.max(75, my - 10), "-5 🪙 STOLEN!", "#38bdf8");
-        } else if (API.damageSite) {
-          API.damageSite(2);
-        }
-        if (Math.random() < 0.35 && activeTraps.length < 2) {
-          spawnGregTrapElement();
+        if (m.alt) {
+          const targets = API.getVisibleTargetCards();
+          const victim = targets[Math.floor(Math.random() * targets.length)];
+          if (victim) {
+            victim.classList.add("glitch-card");
+            const vr = victim.getBoundingClientRect();
+            API.drawLightning(mx, my, vr.left + vr.width / 2, Math.max(95, vr.top + 30), "#38bdf8");
+            API.spawnFloatPop(vr.left + vr.width / 2, Math.max(90, vr.top + 16), "💻 GLITCH BEAM!", "#38bdf8");
+          }
+          API.pushStock(-35, "🛠️ Saboteur Bot glitched $GOON!");
+        } else {
+          if (WALLET && WALLET.spend("coins", 5)) {
+            API.spawnFloatPop(mx, Math.max(75, my - 10), "-5 🪙 STOLEN!", "#38bdf8");
+          } else if (API.damageSite) {
+            API.damageSite(2);
+          }
+          if (Math.random() < 0.35 && activeTraps.length < 2) {
+            spawnGregTrapElement();
+          }
         }
       } else if (kind === "heal") {
-        const gr = API.getGregRect();
-        API.drawLightning(mx, my, gr.left + gr.width / 2, gr.top + gr.height / 2, "#4ade80");
-        if (API.healGreg) API.healGreg(12, "MINION HEAL!");
+        if (m.alt) {
+          const injured = activeMinions.find((o) => o !== m && !o.dead && o.hp < o.maxHp);
+          if (injured) {
+            injured.hp = Math.min(injured.maxHp, injured.hp + 15);
+            const f = injured.el.querySelector(".minion-hp-fill");
+            if (f) f.style.width = `${(injured.hp / injured.maxHp) * 100}%`;
+            const ir = injured.el.getBoundingClientRect();
+            API.drawLightning(mx, my, ir.left + ir.width / 2, ir.top + ir.height / 2, "#4ade80");
+            API.spawnFloatPop(ir.left + ir.width / 2, Math.max(75, ir.top), "+15 💚 HEAL!", "#4ade80");
+          } else {
+            m.hp = Math.min(m.maxHp, m.hp + 10);
+            const f = m.el.querySelector(".minion-hp-fill");
+            if (f) f.style.width = `${(m.hp / m.maxHp) * 100}%`;
+            if (API.healGreg) API.healGreg(8, "PULSE HEAL!");
+          }
+        } else {
+          const gr = API.getGregRect();
+          API.drawLightning(mx, my, gr.left + gr.width / 2, gr.top + gr.height / 2, "#4ade80");
+          if (API.healGreg) API.healGreg(12, "MINION HEAL!");
+        }
+      } else if (kind === "frost") {
+        if (m.alt && pbActive && window.GoonPorkBoy.damagePorkBoy) {
+          const pr = window.GoonPorkBoy.getRect();
+          API.drawLightning(mx, my, pr.left + pr.width / 2, pr.top + pr.height / 2, "#7dd3fc");
+          window.GoonPorkBoy.damagePorkBoy(12, "CHILL BLAST!");
+        } else {
+          const targets = API.getVisibleTargetCards();
+          const victim = targets[Math.floor(Math.random() * targets.length)];
+          if (victim) {
+            const vr = victim.getBoundingClientRect();
+            const vx = vr.left + vr.width / 2;
+            const vy = Math.max(95, Math.min(window.innerHeight - 85, vr.top + 30));
+            API.drawLightning(mx, my, vx, vy, "#7dd3fc");
+            victim.classList.remove("on-fire");
+            API.burningEls.delete(victim);
+            victim.classList.add("frozen-card");
+            victim.setAttribute("data-ice", "2");
+            API.spawnExplosion(vx, vy, 14, ["#e0f2fe", "#7dd3fc", "#38bdf8"]);
+            API.spawnFloatPop(vx, vy - 12, "❄️ FROSTBOLT!", "#7dd3fc");
+            if (API.damageSite) API.damageSite(m.alt ? 4 : 3);
+          }
+        }
+      } else if (kind === "bomber") {
+        if (m.alt) {
+          API.spawnShockwave(mx, my, "#f97316");
+          API.triggerQuake();
+          API.playSound("boom");
+          API.spawnFloatPop(mx, Math.max(75, my - 10), "💣 BOOM!", "#facc15");
+          if (API.damageSite) API.damageSite(4);
+        } else {
+          if (activeTraps.length < 2) spawnGregTrapElement();
+          else API.spawnPrankPopup();
+          API.spawnFloatPop(mx, Math.max(75, my - 10), "💣 AD BOMB!", "#facc15");
+        }
+      } else if (kind === "vamp") {
+        if (m.alt && pbActive && window.GoonPorkBoy.damagePorkBoy) {
+          const pr = window.GoonPorkBoy.getRect();
+          API.drawLightning(mx, my, pr.left + pr.width / 2, pr.top + pr.height / 2, "#ef4444");
+          window.GoonPorkBoy.damagePorkBoy(14, "SIPHON!");
+          m.hp = Math.min(m.maxHp, m.hp + 12);
+          const f = m.el.querySelector(".minion-hp-fill");
+          if (f) f.style.width = `${(m.hp / m.maxHp) * 100}%`;
+        } else {
+          const targets = API.getVisibleTargetCards();
+          const victim = targets[Math.floor(Math.random() * targets.length)];
+          if (victim) {
+            const vr = victim.getBoundingClientRect();
+            API.drawLightning(mx, my, vr.left + vr.width / 2, Math.max(95, vr.top + 30), "#dc2626");
+            API.spawnFloatPop(vr.left + vr.width / 2, Math.max(85, vr.top + 16), "🧛 LIFE DRAIN!", "#f87171");
+          }
+          if (API.damageSite) API.damageSite(4);
+          if (API.healGreg) API.healGreg(m.alt ? 10 : 14, "DRAINED!");
+        }
       }
     }, def.interval);
 
@@ -542,7 +684,8 @@
     updateThreatHud();
 
     if (step === "spawn_minion") {
-      const kind = ctx.gregHp < ctx.gregMaxHp * 0.65 ? "heal" : (Math.random() < 0.5 ? "pyro" : "sab");
+      const pool = ["pyro", "sab", "frost", "bomber", "vamp"];
+      const kind = ctx.gregHp < ctx.gregMaxHp * 0.65 ? "heal" : pool[Math.floor(Math.random() * pool.length)];
       spawnMinion(kind);
       API.setGregBubble(`ARISE, ${MINION_DEFS[kind].name.toUpperCase()}!`);
       return { handled: true, siteDmg: 0 };
@@ -625,9 +768,14 @@
       window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "wave6_reached", wave } }));
       postSlack("Greg (Boss)", "GR", "#9333ea", `WAVE ${wave} STARTED. Summoning my Minion Army!!`);
       API.showToast(`👑 WAVE ${wave}: Greg summoned his Minion Army!`);
+      const starters = ["pyro", "frost", "bomber", "vamp"];
+      const pick1 = starters[Math.floor(Math.random() * starters.length)];
       spawnMinion("heal");
-      spawnMinion("pyro");
-      if (wave >= 7) spawnMinion("sab");
+      spawnMinion(pick1);
+      if (wave >= 7) {
+        const rest = starters.filter((k) => k !== pick1);
+        spawnMinion(rest[Math.floor(Math.random() * rest.length)]);
+      }
     }
   }
 
@@ -657,6 +805,16 @@
       damageMinionObj(target, dmg, label, color);
       return r;
     },
+    damageAllMinions: (dmg, label = "SLAM!", color = "#facc15") => {
+      const rects = [];
+      [...activeMinions].forEach((target) => {
+        if (target.dead) return;
+        rects.push(target.el.getBoundingClientRect());
+        damageMinionObj(target, dmg, label, color);
+      });
+      return rects;
+    },
+    hasMinions: () => activeMinions.length > 0,
     clearOneIllusion: () => {
       if (activeIllusions.length === 0) return null;
       const ill = activeIllusions[0];
