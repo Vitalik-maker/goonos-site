@@ -2047,17 +2047,137 @@ document.getElementById("cornerSticker").addEventListener("click", () => {
   });
 });
 
-// Automatic popups appear on their own WITHOUT clicking anything (gently capped at 3)
+// Escalating Overtime Popups & Ads Engine
+const overtimeAdLayer = document.getElementById("overtimeAdLayer");
+let overtimeSeconds = 0;
+let adBlockerOwned = false;
+let blockedAdCount = 0;
+let lastPopupAt = 0;
+let lastBannerAdAt = 0;
+let lastFullAdAt = 14;
+let lastSideReviveAt = 0;
+let adInteractCount = 0;
+
+const OVERTIME_ADS = [
+  { tag: "SPONSORED", title: "Buy 1 Div, Get 1 Centering Free!", body: "Limited Silicon Valley flex.", cta: "Claim +15 🪙", rewardCoins: 15, style: "ot-neon" },
+  { tag: "FLASH DEAL", title: "Mark Pork's Mystery Brisket Box", body: "Includes 1 slightly suspicious lid.", cta: "Open Box", rewardCoins: 10, style: "ot-gold" },
+  { tag: "URGENT AD", title: "Download 64GB More Confidence!", body: "Compatible with zero interviews.", cta: "Install Now", rewardCoins: 0, style: "ot-danger" },
+  { tag: "VC ALERT", title: "Hot Angel Investors In Your Zip Code", body: "Wire $12M in imaginary vibes.", cta: "Match +15 🪙", rewardCoins: 15, style: "ot-neon" },
+  { tag: "MEATA ADS", title: "Upgrade To Blinking Pro v3.0", body: "Guaranteed vertical eyelids.", cta: "Try Free", rewardCoins: 0, style: "ot-gold" },
+  { tag: "PARODY AD", title: "Rent-a-Patagonia Vest ($999/hr)", body: "Look 400% more Series A instantly.", cta: "Rent Vibe", rewardCoins: 12, style: "ot-neon" },
+  { tag: "CRYPTO-ISH", title: "GoonCoin To The Moon (Maybe)", body: "Source: Intern Kevin's napkin.", cta: "Claim +20 🪙", rewardCoins: 20, style: "ot-gold" },
+  { tag: "HR NOTICE", title: "Mandatory 3:14 AM Quick Sync", body: "Agenda: rename 1 button again.", cta: "Accept Chaos", rewardCoins: 0, style: "ot-danger" },
+  { tag: "HOT OFFER", title: "CSS Earthquake Insurance", body: "Covers Greg hammer dents.", cta: "Get Covered", rewardCoins: 10, style: "ot-neon" },
+  { tag: "EXCLUSIVE", title: "Y-Combinator Waitlist Fast Pass", body: "Skips line #99,412 to #99,411.", cta: "Boost +15 🪙", rewardCoins: 15, style: "ot-gold" }
+];
+
+function spawnOvertimeAdBanner() {
+  if (!overtimeAdLayer) return;
+  const ad = OVERTIME_ADS[Math.floor(Math.random() * OVERTIME_ADS.length)];
+  const card = document.createElement("div");
+  card.className = `overtime-ad-card ${ad.style}`;
+  card.innerHTML = `
+    <div class="ot-head">
+      <span>${ad.tag}</span>
+      <button class="ot-close" aria-label="Close ad">✕</button>
+    </div>
+    <strong>${ad.title}</strong>
+    <p>${ad.body}</p>
+    <div class="ot-actions">
+      <button class="btn-primary ot-cta">${ad.cta}</button>
+    </div>
+  `;
+  const recordInteract = () => {
+    adInteractCount += 1;
+    window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "ad_interacted", count: adInteractCount } }));
+  };
+  card.querySelector(".ot-close").addEventListener("click", () => {
+    recordInteract();
+    card.remove();
+  });
+  card.querySelector(".ot-cta").addEventListener("click", () => {
+    recordInteract();
+    if (ad.rewardCoins > 0 && window.GoonWallet) {
+      window.GoonWallet.add("coins", ad.rewardCoins);
+      playSound("chaching");
+      showToast(`🎁 Ad bonus: +${ad.rewardCoins} 🪙 GoonCoins!`);
+    } else if (window.triggerRandomChaos) {
+      window.triggerRandomChaos(`📺 Overtime Ad: ${ad.title}`);
+    }
+    launchConfetti(28);
+    card.remove();
+  });
+  overtimeAdLayer.appendChild(card);
+  setTimeout(() => card.remove(), 16000);
+}
+
+// Initial gentle popup
 setTimeout(() => {
   if (autoChaos && prankLayer.children.length < 2) spawnPrankPopup();
 }, 2600);
 
+// Dynamic 1-second overtime escalation ticker
 setInterval(() => {
   if (!autoChaos) return;
-  if (prankLayer.children.length < 3) {
-    spawnPrankPopup();
+  overtimeSeconds += 1;
+  const tier = overtimeSeconds >= 135 ? 4 : overtimeSeconds >= 75 ? 3 : overtimeSeconds >= 30 ? 2 : 1;
+
+  // Escalating popup cadence
+  const basePopupCd = tier === 4 ? 3.5 : tier === 3 ? 4.5 : tier === 2 ? 6 : 8;
+  const popupCd = adBlockerOwned ? basePopupCd * 2.2 : basePopupCd;
+  const maxPopups = adBlockerOwned ? 2 : (tier === 4 ? 6 : tier === 3 ? 5 : tier === 2 ? 4 : 3);
+  if (overtimeSeconds - lastPopupAt >= popupCd) {
+    lastPopupAt = overtimeSeconds;
+    if (prankLayer.children.length < maxPopups) {
+      spawnPrankPopup();
+    } else if (adBlockerOwned) {
+      blockedAdCount += 1;
+      if (window.GoonWallet) window.GoonWallet.add("coins", 8);
+      if (blockedAdCount % 3 === 0) showToast(`🛡️ GoonBlock Pro blocked ${blockedAdCount} popups (+8 🪙 each)!`);
+    }
   }
-}, 9000);
+
+  // Overtime floating bottom-left ad banners (tier 2+)
+  if (tier >= 2) {
+    const bannerCd = tier === 4 ? 9 : tier === 3 ? 12 : 16;
+    if (overtimeSeconds - lastBannerAdAt >= bannerCd) {
+      lastBannerAdAt = overtimeSeconds;
+      if (adBlockerOwned) {
+        blockedAdCount += 1;
+        if (window.GoonWallet) window.GoonWallet.add("coins", 8);
+        if (blockedAdCount % 3 === 0) showToast(`🛡️ GoonBlock Pro blocked ${blockedAdCount} ads (+8 🪙 each)!`);
+      } else {
+        const maxBanners = tier >= 4 ? 3 : 2;
+        if (overtimeAdLayer && overtimeAdLayer.children.length < maxBanners) {
+          spawnOvertimeAdBanner();
+        }
+      }
+    }
+  }
+
+  // Tier 3+: gently revive hidden side-rail ads every 35s
+  if (tier >= 3 && !adBlockerOwned && overtimeSeconds - lastSideReviveAt >= 35) {
+    lastSideReviveAt = overtimeSeconds;
+    const leftAd = document.getElementById("sideAdLeft");
+    const rightAd = document.getElementById("sideAdRight");
+    if (leftAd && leftAd.style.display === "none") leftAd.style.display = "";
+    else if (rightAd && rightAd.style.display === "none") rightAd.style.display = "";
+  }
+
+  // Tier 4: periodic fullscreen ad when idle (never interrupts Greg boss or GoonOS!)
+  const osEl = document.getElementById("osOverlay");
+  if (
+    tier >= 4 &&
+    !adBlockerOwned &&
+    overtimeSeconds - lastFullAdAt >= 48 &&
+    fullscreenAd.hidden &&
+    !gameActive &&
+    (!osEl || osEl.hidden)
+  ) {
+    lastFullAdAt = overtimeSeconds;
+    showFullscreenAd();
+  }
+}, 1000);
 
 // Subtle runaway cursor effect on a couple buttons inside the Escape Arena even before hover
 setInterval(() => {
@@ -2680,7 +2800,8 @@ function spawnPrankPopup(custom) {
 document.getElementById("spawnPopupBtn").addEventListener("click", () => spawnPrankPopup());
 document.getElementById("clearPopupsBtn").addEventListener("click", () => {
   prankLayer.innerHTML = "";
-  showToast("🧹 All prank popups banished.");
+  if (overtimeAdLayer) overtimeAdLayer.innerHTML = "";
+  showToast("🧹 All prank popups & ads banished.");
 });
 
 // ==========================================
@@ -2911,5 +3032,12 @@ window.GoonAPI = {
   PRANK_POPUPS,
   renderMegaSubs,
   triggerScreamer: () => document.getElementById("screamerBtn").click(),
-  clearPopups: () => { prankLayer.innerHTML = ""; }
+  enableAdBlocker: () => {
+    adBlockerOwned = true;
+    if (overtimeAdLayer) overtimeAdLayer.innerHTML = "";
+  },
+  clearPopups: () => {
+    prankLayer.innerHTML = "";
+    if (overtimeAdLayer) overtimeAdLayer.innerHTML = "";
+  }
 };

@@ -181,7 +181,9 @@
     { id: "pb_maxed", icon: "🌟", name: "Omega Pork Boy", desc: "Unlocked all 5 Pork Boy upgrades across the website." },
     { id: "outsmarted_greg", icon: "🧠", name: "4D Chess Founder", desc: "Defeated Greg after countering his tactical plans." },
     { id: "term_hacker", icon: "💻", name: "Root Access", desc: "Executed 3 commands in GoonTerm.exe." },
-    { id: "exe_runner", icon: "💾", name: "Double-Click Pro", desc: "Ran a working .exe app inside GoonOS." }
+    { id: "exe_runner", icon: "💾", name: "Double-Click Pro", desc: "Ran a working .exe app inside GoonOS." },
+    { id: "shop_tycoon", icon: "🛍️", name: "Mall Billionaire", desc: "Owned 10 upgrades from the Billionaire Shop." },
+    { id: "ad_survivor", icon: "📺", name: "Ad-Apocalypse Vet", desc: "Interacted with 5 overtime ads." }
   ];
 
   const STORAGE_KEY = "goonos_trophies";
@@ -415,6 +417,8 @@
       if (termCmdCount >= 3) unlockTrophy("term_hacker");
     }
     else if (d.type === "exe_launched") unlockTrophy("exe_runner");
+    else if (d.type === "shop_count_10") unlockTrophy("shop_tycoon");
+    else if (d.type === "ad_interacted" && d.count >= 5) unlockTrophy("ad_survivor");
   });
   let popupWrangledCount = 0;
   let synergyHits = 0;

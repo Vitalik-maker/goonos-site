@@ -98,7 +98,7 @@
     else if (d.type === "element_rebuilt") addCurrency("coins", 25);
     else if (d.type === "wheel_spun") addCurrency("coins", 25);
     else if (d.type === "pivot") addCurrency("equity", 15);
-    else if (d.type === "chaos") addCurrency("shards", 2);
+    else if (d.type === "chaos") addCurrency("shards", shardBonus);
     else if (d.type === "brisket_pass") addCurrency("brisket", 15);
     else if (d.type === "pork_whisperer") addCurrency("brisket", 5);
   });
@@ -115,6 +115,15 @@
   // ==========================================
   // 2. BLACK MARKET BILLIONAIRE UPGRADE SHOP
   // ==========================================
+  let clickMintOn = false;
+  let lastClickMint = 0;
+  let hyperZapIv = null;
+  let dividendIv = null;
+  let droneIv = null;
+  let jammerIv = null;
+  let shardIv = null;
+  let shardBonus = 2;
+
   const UPGRADES = {
     titanium: {
       cost: { coins: 150 },
@@ -158,6 +167,101 @@
       reusable: false,
       apply: () => API.setGoldenCursor(true),
       msg: "👑 Golden Cursor Crown unlocked! Click anywhere for royalty!"
+    },
+    ad_blocker: {
+      cost: { coins: 140, shards: 4 },
+      reusable: false,
+      apply: () => { if (API.enableAdBlocker) API.enableAdBlocker(); },
+      msg: "🛡️ GoonBlock Pro active! Ads cut by 55% & blocked ads pay +8 🪙!"
+    },
+    click_mint: {
+      cost: { coins: 90 },
+      reusable: false,
+      apply: () => {
+        if (clickMintOn) return;
+        clickMintOn = true;
+        document.addEventListener("click", () => {
+          const now = Date.now();
+          if (now - lastClickMint < 1200) return;
+          lastClickMint = now;
+          addCurrency("coins", 2);
+        });
+      },
+      msg: "💰 Click Mint active! Earn +2 🪙 on every click (throttled 1.2s)!"
+    },
+    hyper_zap: {
+      cost: { coins: 160, equity: 35 },
+      reusable: false,
+      apply: () => {
+        if (hyperZapIv) return;
+        hyperZapIv = setInterval(() => {
+          if (!API.isGameActive()) return;
+          const gr = API.getGregRect();
+          API.drawLightning(window.innerWidth * 0.5, 50, gr.left + gr.width / 2, gr.top + gr.height / 2, "#38bdf8");
+          API.hitGreg(15, "⚡ COIL ZAP!", "#38bdf8");
+        }, 7000);
+      },
+      msg: "⚡ Tesla Defense Coil online! Auto-zaps Greg for 15 DMG every 7s!"
+    },
+    vc_dividend: {
+      cost: { equity: 80 },
+      reusable: false,
+      apply: () => {
+        if (dividendIv) return;
+        dividendIv = setInterval(() => {
+          addCurrency("coins", 18);
+          addCurrency("equity", 3);
+        }, 9000);
+      },
+      msg: "💸 VC Dividend Desk live! Pays +18 🪙 & +3 💎 every 9 seconds!"
+    },
+    brisket_drone: {
+      cost: { brisket: 50 },
+      reusable: false,
+      apply: () => {
+        if (droneIv) return;
+        droneIv = setInterval(() => {
+          addCurrency("brisket", 6);
+          if (API.isGameActive() && API.healSite) API.healSite(10);
+        }, 10000);
+      },
+      msg: "🚁 Brisket Delivery Drone launched! +6 🥩 & +10 Site HP every 10s!"
+    },
+    trap_scanner: {
+      cost: { coins: 130, shards: 3 },
+      reusable: false,
+      apply: () => {
+        if (jammerIv) return;
+        jammerIv = setInterval(() => {
+          if (API.isGameActive() && window.GoonGregAI && window.GoonGregAI.disarmOneTrap) {
+            window.GoonGregAI.disarmOneTrap();
+          }
+        }, 4500);
+      },
+      msg: "✂️ Trap Jammer online! Auto-disarms Greg's fake buttons every 4.5s!"
+    },
+    shard_forge: {
+      cost: { coins: 110, brisket: 20 },
+      reusable: false,
+      apply: () => {
+        shardBonus = 4;
+        if (shardIv) return;
+        shardIv = setInterval(() => addCurrency("shards", 1), 12000);
+      },
+      msg: "🔥 Shard Forge ignited! +1 🔥 every 12s & 2× Chaos shards!"
+    },
+    confetti_nuke: {
+      cost: { coins: 60 },
+      reusable: true,
+      apply: () => {
+        API.launchConfetti(180);
+        API.clearPopups();
+        if (window.GoonGregAI && window.GoonGregAI.clearAllIllusions) window.GoonGregAI.clearAllIllusions();
+        API.pushStock(90, "🎉 Confetti Nuke boosted investor morale!");
+        API.updateValuation(40);
+        if (API.isGameActive()) API.hitGreg(55, "🎉 CONFETTI NUKE!", "#facc15");
+      },
+      msg: "🎉 CONFETTI NUKE! Cleared ads & illusions, +$90 $GOON, +$40B & 55 DMG vs Greg!"
     }
   };
 
@@ -201,6 +305,9 @@
       unlock("shopaholic");
       if (owned.size >= 5) {
         window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "shop_count_5" } }));
+      }
+      if (owned.size >= 10) {
+        window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "shop_count_10" } }));
       }
       if (key === "algo_bot" || key === "auto_smoker") {
         window.dispatchEvent(new CustomEvent("goon:event", { detail: { type: "passive_upgrade" } }));

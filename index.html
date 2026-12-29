@@ -78,7 +78,7 @@
       </nav>
       <div class="header-cta">
         <button id="openOsBtn" class="btn-pivot">🖥️ GoonOS</button>
-        <button id="trophyBtn" class="icon-btn trophy-pill" title="Billionaire Achievements">🏆 <span id="trophyCount">0/62</span></button>
+        <button id="trophyBtn" class="icon-btn trophy-pill" title="Billionaire Achievements">🏆 <span id="trophyCount">0/64</span></button>
         <button id="resetChaosBtn" class="icon-btn" title="Restore Dark Mode & Fix All Chaos">🌙</button>
         <button id="chillModeBtn" class="icon-btn" title="Pause/Resume Auto-Chaos">🤪</button>
         <button id="soundToggle" class="icon-btn" title="Toggle comedy sound effects">🔊</button>
@@ -405,6 +405,62 @@
           <p>Upgrades Pork Boy to <strong>95% Parry (55 DMG)</strong> &amp; auto-disarms Greg's trap buttons!</p>
           <div class="shop-cost">🪙 120 + 🔥 4 Shards</div>
           <button class="btn-primary full-btn shop-buy-btn" data-upgrade="pb_aegis">Upgrade Hero</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="ad_blocker">
+          <span class="shop-ico">🛑</span>
+          <h3>GoonBlock Pro</h3>
+          <p>Cuts overtime ads &amp; popups by <strong>55%</strong> — blocked ads pay <strong>+8 🪙</strong>!</p>
+          <div class="shop-cost">🪙 140 + 🔥 4 Shards</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="ad_blocker">Block Ads</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="click_mint">
+          <span class="shop-ico">💰</span>
+          <h3>Click Mint</h3>
+          <p>Mints <strong>+2 🪙 GoonCoins</strong> passively on every click across the site.</p>
+          <div class="shop-cost">🪙 90 GoonCoins</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="click_mint">Buy Upgrade</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="hyper_zap">
+          <span class="shop-ico">⚡</span>
+          <h3>Tesla Defense Coil</h3>
+          <p>Auto-zaps Greg for <strong>15 DMG</strong> with lightning every 7 seconds.</p>
+          <div class="shop-cost">🪙 160 + 💎 35 Equity</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="hyper_zap">Deploy Coil</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="vc_dividend">
+          <span class="shop-ico">💸</span>
+          <h3>VC Dividend Desk</h3>
+          <p>Automatically pays <strong>+18 🪙 &amp; +3 💎</strong> every 9 seconds forever.</p>
+          <div class="shop-cost">💎 80 Equity</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="vc_dividend">Buy Upgrade</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="brisket_drone">
+          <span class="shop-ico">🚁</span>
+          <h3>Brisket Delivery Drone</h3>
+          <p>Drops <strong>+6 🥩</strong> &amp; heals <strong>+10 Site HP</strong> every 10 seconds.</p>
+          <div class="shop-cost">🥩 50 Brisket</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="brisket_drone">Launch Drone</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="trap_scanner">
+          <span class="shop-ico">✂️</span>
+          <h3>Trap Jammer</h3>
+          <p>Auto-disarms Greg's fake <strong>"Destroy Greg"</strong> buttons every 4.5s.</p>
+          <div class="shop-cost">🪙 130 + 🔥 3 Shards</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="trap_scanner">Install Jammer</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="shard_forge">
+          <span class="shop-ico">🔥</span>
+          <h3>Chaos Shard Forge</h3>
+          <p>Forges <strong>+1 🔥 Shard</strong> every 12s &amp; grants <strong>2× Chaos shards</strong>.</p>
+          <div class="shop-cost">🪙 110 + 🥩 20 Brisket</div>
+          <button class="btn-primary full-btn shop-buy-btn" data-upgrade="shard_forge">Ignite Forge</button>
+        </div>
+        <div class="glass-card shop-card" data-upgrade="confetti_nuke">
+          <span class="shop-ico">🎉</span>
+          <h3>Confetti Nuke (Reusable)</h3>
+          <p>Wipes ads &amp; illusions, <strong>+$90 $GOON</strong>, <strong>+$40B</strong> &amp; <strong>55 DMG</strong> vs Greg!</p>
+          <div class="shop-cost">🪙 60 GoonCoins</div>
+          <button class="btn-secondary full-btn shop-buy-btn" data-upgrade="confetti_nuke">Fire Nuke!</button>
         </div>
       </div>
     </section>
@@ -1429,7 +1485,7 @@
       <button id="closeTrophyBtn" class="modal-close" aria-label="Close trophy room">✕</button>
       <span class="section-kicker">FOUNDER HALL OF FAME</span>
       <h2 id="trophyTitle">🏆 Billionaire Trophy Room</h2>
-      <p class="modal-copy">Progress auto-saves in your browser. Collect all 62 badges of questionable genius.</p>
+      <p class="modal-copy">Progress auto-saves in your browser. Collect all 64 badges of questionable genius.</p>
       <div id="trophyList" class="trophy-grid"></div>
     </div>
   </div>
@@ -1506,7 +1562,8 @@
     </div>
   </div>
 
-  <!-- Floating Prank Popups Layer -->
+  <!-- Floating Prank Popups & Overtime Ads Layers -->
+  <div id="overtimeAdLayer" class="overtime-ad-layer"></div>
   <div id="prankLayer" class="prank-layer"></div>
 
   <!-- Toast Stack -->

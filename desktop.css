@@ -1004,6 +1004,92 @@
   cursor: crosshair;
 }
 
+/* ==========================================
+   OVERTIME ESCALATING AD BANNERS
+   ========================================== */
+.overtime-ad-layer {
+  position: fixed;
+  left: 16px;
+  bottom: 54px;
+  z-index: 945;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+  max-width: 310px;
+}
+
+.overtime-ad-card {
+  pointer-events: auto;
+  padding: 11px 12px;
+  border-radius: 13px;
+  border: 2px solid #38bdf8;
+  background: rgba(9, 14, 26, 0.95);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  color: #f8fafc;
+  animation: otSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.overtime-ad-card.ot-neon { border-color: #a8ff35; }
+.overtime-ad-card.ot-gold { border-color: #facc15; }
+.overtime-ad-card.ot-danger { border-color: #f97316; }
+
+.overtime-ad-card strong {
+  display: block;
+  font-size: 0.86rem;
+  margin: 4px 0 3px;
+  color: #fef08a;
+}
+
+.overtime-ad-card p {
+  margin: 0 0 8px;
+  font-size: 0.74rem;
+  color: #cbd5e1;
+}
+
+.ot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+}
+
+.ot-close {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ot-close:hover {
+  background: #dc2626;
+  color: #fff;
+}
+
+.ot-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.ot-actions .ot-cta {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 0.76rem;
+}
+
+@keyframes otSlideIn {
+  from { transform: translateX(-40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
 @media (max-width: 640px) {
   .os-icons {
     grid-template-columns: repeat(3, 86px);
